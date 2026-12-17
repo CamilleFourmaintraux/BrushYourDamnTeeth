@@ -22,7 +22,8 @@ function BYDT_FlossTeethAction:perform()
 end
 
 function BYDT_FlossTeethAction:new(character, floss)
-    local o = BYDT_TeethAction.new(self, character, BYDT.sandbox("FlossActionTime", 200))
+    local o = BYDT_TeethAction.new(self, character, BYDT.sandbox("FlossActionTime", 200),
+                                  BYDT.sandbox("WalkingCancelsFlossing", true))
     o.floss = floss
     return o
 end

@@ -8,5 +8,11 @@
   "Sandbox_BYDT_FlossActionTime": "Duración del uso de hilo dental",
   "Sandbox_BYDT_FlossActionTime_tooltip": "Cuánto se tarda en usar el hilo dental, en unidades de tiempo de acción. Cuanto más bajo, más rápido.",
   "Sandbox_BYDT_CheckTeethActionTime": "Duración de la revisión de los dientes",
-  "Sandbox_BYDT_CheckTeethActionTime_tooltip": "Cuánto se tarda en revisarse los dientes, en unidades de tiempo de acción. Cuanto más bajo, más rápido."
+  "Sandbox_BYDT_CheckTeethActionTime_tooltip": "Cuánto se tarda en revisarse los dientes, en unidades de tiempo de acción. Cuanto más bajo, más rápido.",
+  "Sandbox_BYDT_WalkingCancelsBrushing": "Caminar cancela el cepillado de dientes",
+  "Sandbox_BYDT_WalkingCancelsBrushing_tooltip": "Si está activado, caminar interrumpe el cepillado de dientes. Correr siempre lo interrumpe. Desactivado por defecto.",
+  "Sandbox_BYDT_WalkingCancelsFlossing": "Caminar cancela el uso del hilo dental",
+  "Sandbox_BYDT_WalkingCancelsFlossing_tooltip": "Si está activado, caminar interrumpe el uso del hilo dental. Correr siempre lo interrumpe. Activado por defecto.",
+  "Sandbox_BYDT_WalkingCancelsCheckTeeth": "Caminar cancela la revisión de los dientes",
+  "Sandbox_BYDT_WalkingCancelsCheckTeeth_tooltip": "Si está activado, caminar interrumpe la revisión de los dientes. Correr siempre la interrumpe. Activado por defecto."
 }

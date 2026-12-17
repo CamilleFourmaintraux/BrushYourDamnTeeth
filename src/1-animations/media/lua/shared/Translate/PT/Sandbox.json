@@ -8,5 +8,11 @@
   "Sandbox_BYDT_FlossActionTime": "Duração do fio dental",
   "Sandbox_BYDT_FlossActionTime_tooltip": "Quanto tempo leva para passar fio dental, em unidades de tempo de ação. Quanto menor, mais rápido.",
   "Sandbox_BYDT_CheckTeethActionTime": "Duração de examinar os dentes",
-  "Sandbox_BYDT_CheckTeethActionTime_tooltip": "Quanto tempo leva para examinar os dentes, em unidades de tempo de ação. Quanto menor, mais rápido."
+  "Sandbox_BYDT_CheckTeethActionTime_tooltip": "Quanto tempo leva para examinar os dentes, em unidades de tempo de ação. Quanto menor, mais rápido.",
+  "Sandbox_BYDT_WalkingCancelsBrushing": "Andar cancela a escovação",
+  "Sandbox_BYDT_WalkingCancelsBrushing_tooltip": "Se ativado, andar interrompe a escovação dos dentes. Correr sempre a interrompe. Desativado por padrão.",
+  "Sandbox_BYDT_WalkingCancelsFlossing": "Andar cancela o fio dental",
+  "Sandbox_BYDT_WalkingCancelsFlossing_tooltip": "Se ativado, andar interrompe o uso do fio dental. Correr sempre o interrompe. Ativado por padrão.",
+  "Sandbox_BYDT_WalkingCancelsCheckTeeth": "Andar cancela examinar os dentes",
+  "Sandbox_BYDT_WalkingCancelsCheckTeeth_tooltip": "Se ativado, andar interrompe o exame dos dentes. Correr sempre o interrompe. Ativado por padrão."
 }

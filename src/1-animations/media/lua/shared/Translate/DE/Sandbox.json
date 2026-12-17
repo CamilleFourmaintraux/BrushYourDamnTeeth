@@ -8,5 +8,11 @@
   "Sandbox_BYDT_FlossActionTime": "Dauer der Zahnseide",
   "Sandbox_BYDT_FlossActionTime_tooltip": "Wie lange die Benutzung von Zahnseide dauert, in Aktionszeiteinheiten. Niedriger ist schneller.",
   "Sandbox_BYDT_CheckTeethActionTime": "Dauer von Zähne prüfen",
-  "Sandbox_BYDT_CheckTeethActionTime_tooltip": "Wie lange das Prüfen der Zähne dauert, in Aktionszeiteinheiten. Niedriger ist schneller."
+  "Sandbox_BYDT_CheckTeethActionTime_tooltip": "Wie lange das Prüfen der Zähne dauert, in Aktionszeiteinheiten. Niedriger ist schneller.",
+  "Sandbox_BYDT_WalkingCancelsBrushing": "Gehen bricht das Zähneputzen ab",
+  "Sandbox_BYDT_WalkingCancelsBrushing_tooltip": "Wenn aktiviert, bricht Gehen das Zähneputzen ab. Rennen bricht es immer ab. Standardmäßig deaktiviert.",
+  "Sandbox_BYDT_WalkingCancelsFlossing": "Gehen bricht die Zahnseide ab",
+  "Sandbox_BYDT_WalkingCancelsFlossing_tooltip": "Wenn aktiviert, bricht Gehen die Benutzung von Zahnseide ab. Rennen bricht sie immer ab. Standardmäßig aktiviert.",
+  "Sandbox_BYDT_WalkingCancelsCheckTeeth": "Gehen bricht das Prüfen der Zähne ab",
+  "Sandbox_BYDT_WalkingCancelsCheckTeeth_tooltip": "Wenn aktiviert, bricht Gehen das Prüfen der Zähne ab. Rennen bricht es immer ab. Standardmäßig aktiviert."
 }

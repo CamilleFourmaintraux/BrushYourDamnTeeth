@@ -29,7 +29,8 @@ function BYDT_CheckTeethAction:perform()
 end
 
 function BYDT_CheckTeethAction:new(character, mirrorItem, faceObject)
-    local o = BYDT_TeethAction.new(self, character, BYDT.sandbox("CheckTeethActionTime", 160))
+    local o = BYDT_TeethAction.new(self, character, BYDT.sandbox("CheckTeethActionTime", 160),
+                                  BYDT.sandbox("WalkingCancelsCheckTeeth", true))
     o.mirrorItem = mirrorItem
     o.faceObject = faceObject
     return o
@@ -138,23 +139,6 @@ local function objectIsMirror(obj)
     return false
 end
 
-local function findWorldMirror(worldobjects)
-    for _, object in ipairs(worldobjects) do
-        local square = object.getSquare and object:getSquare() or nil
-        if square then
-            local objs = square:getObjects()
-            for i = 1, objs:size() do
-                local obj = objs:get(i - 1)
-                if objectIsMirror(obj) then
-                    return obj
-                end
-            end
-        end
-    end
-
-    return nil
-end
-
 local function mirrorFrontSquare(mirror)
     local square = mirror.getSquare and mirror:getSquare() or nil
     if not square then
@@ -172,6 +156,72 @@ local function mirrorFrontSquare(mirror)
         elseif facing == "W" then return square:getW() end
     end
     return nil
+end
+
+local function roomOf(square)
+    if not square then return nil end
+    local ok, id = pcall(function() return square:getRoomID() end)
+    if ok then return id end
+    return nil
+end
+
+local function mirrorsAround(square, visit)
+    local cell = getCell()
+    for dx = -1, 1 do
+        for dy = -1, 1 do
+            local sq = cell:getGridSquare(square:getX() + dx, square:getY() + dy, square:getZ())
+            if sq then
+                local objs = sq:getObjects()
+                for i = 0, objs:size() - 1 do
+                    visit(sq, objs:get(i), dx * dx + dy * dy)
+                end
+            end
+        end
+    end
+end
+
+-- Debug mode only: what was around the click, to diagnose a mirror that isn't detected.
+local function printSquaresAround(square)
+    print(string.format("[BYDT] No mirror near %d,%d,%d. Objects around:", square:getX(), square:getY(), square:getZ()))
+    mirrorsAround(square, function(sq, obj)
+        local sprite = obj.getSprite and obj:getSprite()
+        local line = string.format("  %d,%d %s", sq:getX(), sq:getY(), tostring(sprite and sprite:getName()))
+        local attached = obj.getAttachedAnimSprite and obj:getAttachedAnimSprite()
+        if attached then
+            for n = 0, attached:size() - 1 do
+                local parent = attached:get(n) and attached:get(n):getParentSprite()
+                line = line .. " +" .. tostring(parent and parent:getName())
+            end
+        end
+        print(line)
+    end)
+end
+
+-- Tall wall mirrors are drawn over the squares in front of them, so the click often lands
+-- on a neighbouring square: search one square around it, in the same room, nearest first.
+local function findWorldMirror(worldobjects)
+    local seen, best, bestDistance = {}, nil, nil
+    local firstSquare = nil
+    for _, object in ipairs(worldobjects) do
+        local clicked = object.getSquare and object:getSquare() or nil
+        if clicked and not seen[clicked] then
+            seen[clicked] = true
+            firstSquare = firstSquare or clicked
+            local room = roomOf(clicked)
+            mirrorsAround(clicked, function(sq, obj, distance)
+                if (bestDistance == nil or distance < bestDistance) and objectIsMirror(obj) then
+                    local front = mirrorFrontSquare(obj)
+                    if roomOf(sq) == room or (front and roomOf(front) == room) then
+                        best, bestDistance = obj, distance
+                    end
+                end
+            end)
+        end
+    end
+    if not best and firstSquare and getDebug and getDebug() then
+        printSquaresAround(firstSquare)
+    end
+    return best
 end
 
 local function walkToMirror(player, mirror)
@@ -277,12 +327,8 @@ local function onFillWorldMenu(playerNum, context, worldobjects, test)
         return
     end
 
+    -- Inside a car the character can't be seen, so there is nothing to animate.
     if player:getVehicle() then
-        context:addOption(
-            checkLabel("Car"),
-            player,
-            queueCheckTeeth
-        )
         return
     end
 

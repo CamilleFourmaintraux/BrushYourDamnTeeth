@@ -8,5 +8,11 @@
   "Sandbox_BYDT_FlossActionTime": "Flossing duration",
   "Sandbox_BYDT_FlossActionTime_tooltip": "How long flossing takes, in action time units. Lower is faster.",
   "Sandbox_BYDT_CheckTeethActionTime": "Check teeth duration",
-  "Sandbox_BYDT_CheckTeethActionTime_tooltip": "How long checking your teeth takes, in action time units. Lower is faster."
+  "Sandbox_BYDT_CheckTeethActionTime_tooltip": "How long checking your teeth takes, in action time units. Lower is faster.",
+  "Sandbox_BYDT_WalkingCancelsBrushing": "Walking cancels brushing teeth",
+  "Sandbox_BYDT_WalkingCancelsBrushing_tooltip": "If on, walking stops brushing your teeth. Running always stops it. Off by default.",
+  "Sandbox_BYDT_WalkingCancelsFlossing": "Walking cancels flossing",
+  "Sandbox_BYDT_WalkingCancelsFlossing_tooltip": "If on, walking stops flossing. Running always stops it. On by default.",
+  "Sandbox_BYDT_WalkingCancelsCheckTeeth": "Walking cancels checking teeth",
+  "Sandbox_BYDT_WalkingCancelsCheckTeeth_tooltip": "If on, walking stops checking your teeth. Running always stops it. On by default."
 }

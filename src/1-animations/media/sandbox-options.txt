@@ -37,3 +37,27 @@ option BYDT.CheckTeethActionTime
     page = BYDT_ActionTime,
     translation = BYDT_CheckTeethActionTime,
 }
+
+option BYDT.WalkingCancelsBrushing
+{
+    type = boolean,
+    default = false,
+    page = BYDT_ActionTime,
+    translation = BYDT_WalkingCancelsBrushing,
+}
+
+option BYDT.WalkingCancelsFlossing
+{
+    type = boolean,
+    default = true,
+    page = BYDT_ActionTime,
+    translation = BYDT_WalkingCancelsFlossing,
+}
+
+option BYDT.WalkingCancelsCheckTeeth
+{
+    type = boolean,
+    default = true,
+    page = BYDT_ActionTime,
+    translation = BYDT_WalkingCancelsCheckTeeth,
+}

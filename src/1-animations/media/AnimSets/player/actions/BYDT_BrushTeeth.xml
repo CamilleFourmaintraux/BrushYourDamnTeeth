@@ -8,6 +8,35 @@
     <m_EarlyBlendOut>false</m_EarlyBlendOut>
     <m_SpeedScale>1.00</m_SpeedScale>
     <m_BlendTime>0.20</m_BlendTime>
+    <m_SubStateBoneWeights>
+        <boneName>Bip01_Spine</boneName>
+        <weight>0.50</weight>
+        <includeDescendants>false</includeDescendants>
+    </m_SubStateBoneWeights>
+    <m_SubStateBoneWeights>
+        <boneName>Bip01_Spine1</boneName>
+        <weight>0.50</weight>
+        <includeDescendants>false</includeDescendants>
+    </m_SubStateBoneWeights>
+    <m_SubStateBoneWeights>
+        <boneName>Bip01_R_Clavicle</boneName>
+    </m_SubStateBoneWeights>
+    <m_SubStateBoneWeights>
+        <boneName>Bip01_L_Clavicle</boneName>
+    </m_SubStateBoneWeights>
+    <m_SubStateBoneWeights>
+        <boneName>Bip01_Neck</boneName>
+        <includeDescendants>false</includeDescendants>
+    </m_SubStateBoneWeights>
+    <m_SubStateBoneWeights>
+        <boneName>Bip01_Head</boneName>
+    </m_SubStateBoneWeights>
+    <m_SubStateBoneWeights>
+        <boneName>Bip01_Prop1</boneName>
+    </m_SubStateBoneWeights>
+    <m_SubStateBoneWeights>
+        <boneName>Bip01_Prop2</boneName>
+    </m_SubStateBoneWeights>
     <m_Conditions>
         <m_Name>PerformingAction</m_Name>
         <m_Type>STRING</m_Type>

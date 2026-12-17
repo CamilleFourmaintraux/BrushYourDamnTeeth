@@ -27,6 +27,10 @@ function BYDT_TeethAction:finish()
     end
     self.sound = nil
     BYDT.Core.restoreHands(self.character)
+    -- Without this the inventory keeps showing the item as equipped until clicked.
+    if ISInventoryPage and ISInventoryPage.dirtyUI then
+        ISInventoryPage.dirtyUI()
+    end
 end
 
 function BYDT_TeethAction:stop()
@@ -34,11 +38,11 @@ function BYDT_TeethAction:stop()
     ISBaseTimedAction.stop(self)
 end
 
-function BYDT_TeethAction:new(character, maxTime)
+function BYDT_TeethAction:new(character, maxTime, stopOnWalk)
     local o = ISBaseTimedAction.new(self, character)
     o.character = character
     o.maxTime = maxTime
-    o.stopOnWalk = true
+    o.stopOnWalk = stopOnWalk ~= false
     o.stopOnRun = true
     return o
 end

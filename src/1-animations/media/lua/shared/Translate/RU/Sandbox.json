@@ -8,5 +8,11 @@
   "Sandbox_BYDT_FlossActionTime": "Длительность чистки зубной нитью",
   "Sandbox_BYDT_FlossActionTime_tooltip": "Сколько длится чистка зубной нитью, в единицах времени действия. Меньше - быстрее.",
   "Sandbox_BYDT_CheckTeethActionTime": "Длительность осмотра зубов",
-  "Sandbox_BYDT_CheckTeethActionTime_tooltip": "Сколько длится осмотр зубов, в единицах времени действия. Меньше - быстрее."
+  "Sandbox_BYDT_CheckTeethActionTime_tooltip": "Сколько длится осмотр зубов, в единицах времени действия. Меньше - быстрее.",
+  "Sandbox_BYDT_WalkingCancelsBrushing": "Ходьба прерывает чистку зубов",
+  "Sandbox_BYDT_WalkingCancelsBrushing_tooltip": "Если включено, ходьба прерывает чистку зубов. Бег прерывает её всегда. По умолчанию выключено.",
+  "Sandbox_BYDT_WalkingCancelsFlossing": "Ходьба прерывает чистку зубной нитью",
+  "Sandbox_BYDT_WalkingCancelsFlossing_tooltip": "Если включено, ходьба прерывает чистку зубной нитью. Бег прерывает её всегда. По умолчанию включено.",
+  "Sandbox_BYDT_WalkingCancelsCheckTeeth": "Ходьба прерывает осмотр зубов",
+  "Sandbox_BYDT_WalkingCancelsCheckTeeth_tooltip": "Если включено, ходьба прерывает осмотр зубов. Бег прерывает его всегда. По умолчанию включено."
 }

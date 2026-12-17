@@ -8,5 +8,11 @@
   "Sandbox_BYDT_FlossActionTime": "Durata del filo interdentale",
   "Sandbox_BYDT_FlossActionTime_tooltip": "Quanto tempo richiede usare il filo interdentale, in unità di tempo azione. Più è basso, più è veloce.",
   "Sandbox_BYDT_CheckTeethActionTime": "Durata del controllo dei denti",
-  "Sandbox_BYDT_CheckTeethActionTime_tooltip": "Quanto tempo richiede controllarsi i denti, in unità di tempo azione. Più è basso, più è veloce."
+  "Sandbox_BYDT_CheckTeethActionTime_tooltip": "Quanto tempo richiede controllarsi i denti, in unità di tempo azione. Più è basso, più è veloce.",
+  "Sandbox_BYDT_WalkingCancelsBrushing": "Camminare interrompe il lavaggio dei denti",
+  "Sandbox_BYDT_WalkingCancelsBrushing_tooltip": "Se attivo, camminare interrompe il lavaggio dei denti. Correre lo interrompe sempre. Disattivo per impostazione predefinita.",
+  "Sandbox_BYDT_WalkingCancelsFlossing": "Camminare interrompe il filo interdentale",
+  "Sandbox_BYDT_WalkingCancelsFlossing_tooltip": "Se attivo, camminare interrompe l'uso del filo interdentale. Correre lo interrompe sempre. Attivo per impostazione predefinita.",
+  "Sandbox_BYDT_WalkingCancelsCheckTeeth": "Camminare interrompe il controllo dei denti",
+  "Sandbox_BYDT_WalkingCancelsCheckTeeth_tooltip": "Se attivo, camminare interrompe il controllo dei denti. Correre lo interrompe sempre. Attivo per impostazione predefinita."
 }

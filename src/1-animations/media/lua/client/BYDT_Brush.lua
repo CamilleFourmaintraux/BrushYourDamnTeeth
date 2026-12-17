@@ -31,7 +31,8 @@ end
 
 -- toothbrush may be nil: brushing with a finger.
 function BYDT_BrushTeethAction:new(character, toothbrush, toothpaste)
-    local o = BYDT_TeethAction.new(self, character, BYDT.sandbox("BrushActionTime", 320))
+    local o = BYDT_TeethAction.new(self, character, BYDT.sandbox("BrushActionTime", 320),
+                                  BYDT.sandbox("WalkingCancelsBrushing", false))
     o.toothbrush = toothbrush
     o.toothpaste = toothpaste
     return o
