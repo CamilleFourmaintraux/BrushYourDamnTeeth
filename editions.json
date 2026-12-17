@@ -1,0 +1,15 @@
+{
+  "mods": {
+    "BYDT_AnimationsOnly": {
+      "name": "Brush Your Damn Teeth - Animations Only",
+      "description": "Roleplay animations for brushing, flossing and checking your teeth. No gameplay impact, no new items, nothing is used up.",
+      "version": "1.0.0",
+      "layers": ["1-animations"],
+      "require": [],
+      "incompatible": ["BrushYourDamnTeeth", "BrushYourDamnTeethExperimental", "BYDTLight_AnimationsOnly", "BYDTLight_Variants"]
+    }
+  },
+  "pages": {
+    "BrushYourDamnTeeth_AnimationsOnly": ["BYDT_AnimationsOnly"]
+  }
+}

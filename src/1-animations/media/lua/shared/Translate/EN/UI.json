@@ -1,0 +1,7 @@
+{
+  "UI_options_BYDT_title": "Brush Your Damn Teeth",
+  "UI_options_BYDT_soundBrush": "Enable brushing teeth sound effect",
+  "UI_options_BYDT_soundBrush_tooltip": "Play the sound effect while brushing your teeth.",
+  "UI_options_BYDT_soundFloss": "Enable flossing sound effect",
+  "UI_options_BYDT_soundFloss_tooltip": "Play the sound effect while flossing."
+}

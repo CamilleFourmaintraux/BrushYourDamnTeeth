@@ -1,0 +1,12 @@
+{
+  "Sandbox_BYDT_General": "Brush Your Damn Teeth - Allgemein",
+  "Sandbox_BYDT_ActionTime": "Brush Your Damn Teeth - Aktionsdauer",
+  "Sandbox_BYDT_WindowReflectionCheckTeeth": "Zähne in Fensterspiegelungen prüfen",
+  "Sandbox_BYDT_WindowReflectionCheckTeeth_tooltip": "Wenn aktiviert, kannst du Zähne prüfen auch per Rechtsklick auf ein Fenster über dessen Spiegelung nutzen, nicht nur mit Spiegeln. Standardmäßig deaktiviert.",
+  "Sandbox_BYDT_BrushActionTime": "Dauer des Zähneputzens",
+  "Sandbox_BYDT_BrushActionTime_tooltip": "Wie lange das Zähneputzen dauert, in Aktionszeiteinheiten. Niedriger ist schneller.",
+  "Sandbox_BYDT_FlossActionTime": "Dauer der Zahnseide",
+  "Sandbox_BYDT_FlossActionTime_tooltip": "Wie lange die Benutzung von Zahnseide dauert, in Aktionszeiteinheiten. Niedriger ist schneller.",
+  "Sandbox_BYDT_CheckTeethActionTime": "Dauer von Zähne prüfen",
+  "Sandbox_BYDT_CheckTeethActionTime_tooltip": "Wie lange das Prüfen der Zähne dauert, in Aktionszeiteinheiten. Niedriger ist schneller."
+}

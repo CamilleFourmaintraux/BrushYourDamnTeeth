@@ -1,0 +1,7 @@
+{
+  "UI_options_BYDT_title": "Brush Your Damn Teeth",
+  "UI_options_BYDT_soundBrush": "Включить звук чистки зубов",
+  "UI_options_BYDT_soundBrush_tooltip": "Воспроизводить звуковой эффект во время чистки зубов.",
+  "UI_options_BYDT_soundFloss": "Включить звук чистки зубной нитью",
+  "UI_options_BYDT_soundFloss_tooltip": "Воспроизводить звуковой эффект во время чистки зубов нитью."
+}

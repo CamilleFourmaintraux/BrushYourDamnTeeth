@@ -1,0 +1,331 @@
+-- Check teeth: timed action, mirrors, car and window reflections.
+require "BYDT_TeethAction"
+
+BYDT_CheckTeethAction = BYDT_TeethAction:derive("BYDT_CheckTeethAction")
+
+function BYDT_CheckTeethAction:isValid()
+    return self.mirrorItem == nil or self.character:getInventory():contains(self.mirrorItem)
+end
+
+function BYDT_CheckTeethAction:start()
+    BYDT.Core.saveAndClearHands(self.character, self.mirrorItem)
+
+    if self.faceObject then
+        self.character:faceThisObject(self.faceObject)
+    end
+
+    if self.mirrorItem then
+        self:setActionAnim("CheckTeethWithMirror")
+        self:setOverrideHandModelsString("BYDT_MirrorHand", nil, true)
+    else
+        self:setActionAnim("CheckTeeth")
+    end
+end
+
+function BYDT_CheckTeethAction:perform()
+    self:finish()
+    BYDT.fire("checkPerform", self.character)
+    ISBaseTimedAction.perform(self)
+end
+
+function BYDT_CheckTeethAction:new(character, mirrorItem, faceObject)
+    local o = BYDT_TeethAction.new(self, character, BYDT.sandbox("CheckTeethActionTime", 160))
+    o.mirrorItem = mirrorItem
+    o.faceObject = faceObject
+    return o
+end
+
+local function checkLabel(suffix)
+    return getText("ContextMenu_BYDT_CheckTeeth" .. suffix)
+end
+
+local function queueCheckTeeth(player, mirrorItem, faceObject)
+    local mirrorFrom = BYDT.Core.queueTake(player, mirrorItem)
+    ISTimedActionQueue.add(BYDT_CheckTeethAction:new(player, mirrorItem, faceObject))
+    BYDT.Core.queueReturn(player, mirrorItem, mirrorFrom)
+end
+
+local function nameLooksLikeMirror(s)
+    if type(s) ~= "string" then return false end
+    return string.find(string.lower(s), "mirror", 1, true) ~= nil
+end
+
+-- Picked-up mirrors are generic Moveables: match by type or name, not sprite.
+local function isMirrorInventoryItem(item)
+
+    if not item then
+        return false
+    end
+
+    if item:getType() == "Mirror" then
+        return true
+    end
+
+    if instanceof(item, "Moveable") then
+        if item.getCustomName and nameLooksLikeMirror(item:getCustomName()) then
+            return true
+        end
+        if item.getName and nameLooksLikeMirror(item:getName()) then
+            return true
+        end
+        if item.getWorldSprite and nameLooksLikeMirror(item:getWorldSprite()) then
+            return true
+        end
+    end
+
+    return false
+end
+
+local function onFillInventoryMenu(playerNum, context, items)
+    local player = getSpecificPlayer(playerNum)
+    if not player then return end
+
+    local mirror = BYDT.Core.pickItem(items, isMirrorInventoryItem)
+    if mirror then
+        context:addOption(checkLabel(""), player, queueCheckTeeth, mirror)
+    end
+end
+
+Events.OnFillInventoryObjectContextMenu.Add(onFillInventoryMenu)
+
+local function spriteIsMirror(sprite)
+    if not sprite then
+        return false
+    end
+
+    local props = sprite:getProperties()
+    if not props then
+        return false
+    end
+
+    if props:has("IsMirror") then
+        return true
+    end
+
+    if props:has("CustomName") and props:get("CustomName") == "Mirror" then
+        return true
+    end
+
+    return false
+end
+
+-- Wall mirrors aren't in worldobjects: they hang as attached walls_decoration sprites.
+local function objectIsMirror(obj)
+    if not obj then
+        return false
+    end
+
+    if obj.getSprite and spriteIsMirror(obj:getSprite()) then
+        return true
+    end
+
+    if obj.getAttachedAnimSprite then
+        local attached = obj:getAttachedAnimSprite()
+        if attached then
+            for n = 1, attached:size() do
+                local spr = attached:get(n - 1)
+                local parent = spr and spr:getParentSprite() or nil
+                if parent and parent:getName()
+                    and luautils.stringStarts(parent:getName(), "walls_decoration")
+                    and spriteIsMirror(parent)
+                then
+                    return true
+                end
+            end
+        end
+    end
+
+    return false
+end
+
+local function findWorldMirror(worldobjects)
+    for _, object in ipairs(worldobjects) do
+        local square = object.getSquare and object:getSquare() or nil
+        if square then
+            local objs = square:getObjects()
+            for i = 1, objs:size() do
+                local obj = objs:get(i - 1)
+                if objectIsMirror(obj) then
+                    return obj
+                end
+            end
+        end
+    end
+
+    return nil
+end
+
+local function mirrorFrontSquare(mirror)
+    local square = mirror.getSquare and mirror:getSquare() or nil
+    if not square then
+        return nil
+    end
+
+    local sprite = mirror:getSprite()
+    local props = sprite and sprite:getProperties() or nil
+
+    if props and props:has("Facing") then
+        local facing = props:get("Facing")
+        if facing == "S" then return square:getS()
+        elseif facing == "N" then return square:getN()
+        elseif facing == "E" then return square:getE()
+        elseif facing == "W" then return square:getW() end
+    end
+    return nil
+end
+
+local function walkToMirror(player, mirror)
+    local square = mirror.getSquare and mirror:getSquare() or nil
+    if not square then
+        return
+    end
+
+    local target = mirrorFrontSquare(mirror)
+
+    if target and AdjacentFreeTileFinder.privTrySquare(square, target) then
+        ISTimedActionQueue.add(ISWalkToTimedAction:new(player, target))
+    else
+        luautils.walkAdj(player, square, true)
+    end
+end
+
+local function onCheckTeethAtMirror(worldobjects, player, mirror)
+    if mirror then
+        walkToMirror(player, mirror)
+    end
+    queueCheckTeeth(player, nil, mirror)
+end
+
+local function windowReflectionUsable(window, player)
+    if not window then
+        return false
+    end
+
+    if window.isDestroyed and window:isDestroyed() then return false end
+    if window.isSmashed and window:isSmashed() then return false end
+    if window.isGlassRemoved and window:isGlassRemoved() then return false end
+
+    if window.getBarricadeForCharacter and window:getBarricadeForCharacter(player) then
+        return false
+    end
+
+    if window.HasCurtains then
+        local curtain = window:HasCurtains()
+        if curtain and curtain.IsOpen and (not curtain:IsOpen()) then
+            return false
+        end
+    end
+
+    return true
+end
+
+local function asReflectiveWindow(obj)
+    if not obj then return nil end
+    if instanceof(obj, "IsoWindow") then return obj end
+    return nil
+end
+
+-- Window reflections: only from the window's square or its opposite one.
+local function findWorldWindow(worldobjects, player)
+    local pSquare = player:getSquare()
+    if not pSquare then
+        return nil
+    end
+
+    for _, object in ipairs(worldobjects) do
+        local candidates = {}
+
+        local direct = asReflectiveWindow(object)
+        if direct then candidates[#candidates + 1] = direct end
+
+        local square = object.getSquare and object:getSquare() or nil
+        if square then
+            local objs = square:getObjects()
+            for i = 1, objs:size() do
+                local w = asReflectiveWindow(objs:get(i - 1))
+                if w then candidates[#candidates + 1] = w end
+            end
+        end
+
+        for _, w in ipairs(candidates) do
+            local wSquare = w.getSquare and w:getSquare() or nil
+            local wOpposite = w.getOppositeSquare and w:getOppositeSquare() or nil
+            if (wSquare == pSquare or wOpposite == pSquare)
+                and windowReflectionUsable(w, player)
+            then
+                return w
+            end
+        end
+    end
+
+    return nil
+end
+
+local function onCheckTeethAtWindow(worldobjects, player, window)
+    queueCheckTeeth(player, nil, window)
+end
+
+local function onFillWorldMenu(playerNum, context, worldobjects, test)
+
+    if test then
+        return
+    end
+
+    local player = getSpecificPlayer(playerNum)
+
+    if not player then
+        return
+    end
+
+    if player:getVehicle() then
+        context:addOption(
+            checkLabel("Car"),
+            player,
+            queueCheckTeeth
+        )
+        return
+    end
+
+    local mirror = findWorldMirror(worldobjects)
+    if mirror then
+        context:addOption(
+            checkLabel("Mirror"),
+            worldobjects,
+            onCheckTeethAtMirror,
+            player,
+            mirror
+        )
+        return
+    end
+
+    if not BYDT.sandbox("WindowReflectionCheckTeeth", false) then
+        return
+    end
+
+    local clickedVehicle = nil
+    if ISVehicleMenu and ISVehicleMenu.getVehicleToInteractWith then
+        clickedVehicle = ISVehicleMenu.getVehicleToInteractWith(player)
+    end
+
+    if clickedVehicle then
+        context:addOption(
+            checkLabel("CarWindow"),
+            player,
+            queueCheckTeeth
+        )
+        return
+    end
+
+    local window = findWorldWindow(worldobjects, player)
+    if window then
+        context:addOption(
+            checkLabel("Window"),
+            worldobjects,
+            onCheckTeethAtWindow,
+            player,
+            window
+        )
+    end
+end
+
+Events.OnFillWorldObjectContextMenu.Add(onFillWorldMenu)

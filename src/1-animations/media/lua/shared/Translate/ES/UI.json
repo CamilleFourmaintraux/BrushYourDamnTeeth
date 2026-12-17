@@ -1,0 +1,7 @@
+{
+  "UI_options_BYDT_title": "Brush Your Damn Teeth",
+  "UI_options_BYDT_soundBrush": "Activar el efecto de sonido del cepillado de dientes",
+  "UI_options_BYDT_soundBrush_tooltip": "Reproduce el efecto de sonido mientras te cepillas los dientes.",
+  "UI_options_BYDT_soundFloss": "Activar el efecto de sonido del hilo dental",
+  "UI_options_BYDT_soundFloss_tooltip": "Reproduce el efecto de sonido mientras usas el hilo dental."
+}

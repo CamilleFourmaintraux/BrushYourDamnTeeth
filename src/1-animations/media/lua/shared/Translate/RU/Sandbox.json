@@ -1,0 +1,12 @@
+{
+  "Sandbox_BYDT_General": "Brush Your Damn Teeth - Общее",
+  "Sandbox_BYDT_ActionTime": "Brush Your Damn Teeth - Время действий",
+  "Sandbox_BYDT_WindowReflectionCheckTeeth": "Осмотр зубов в отражении окон",
+  "Sandbox_BYDT_WindowReflectionCheckTeeth_tooltip": "Если включено, осмотреть зубы можно не только в зеркале, но и в отражении окна, нажав на него правой кнопкой мыши. По умолчанию выключено.",
+  "Sandbox_BYDT_BrushActionTime": "Длительность чистки зубов",
+  "Sandbox_BYDT_BrushActionTime_tooltip": "Сколько длится чистка зубов, в единицах времени действия. Меньше - быстрее.",
+  "Sandbox_BYDT_FlossActionTime": "Длительность чистки зубной нитью",
+  "Sandbox_BYDT_FlossActionTime_tooltip": "Сколько длится чистка зубной нитью, в единицах времени действия. Меньше - быстрее.",
+  "Sandbox_BYDT_CheckTeethActionTime": "Длительность осмотра зубов",
+  "Sandbox_BYDT_CheckTeethActionTime_tooltip": "Сколько длится осмотр зубов, в единицах времени действия. Меньше - быстрее."
+}

@@ -1,0 +1,39 @@
+VERSION = 1,
+
+option BYDT.WindowReflectionCheckTeeth
+{
+    type = boolean,
+    default = false,
+    page = BYDT_General,
+    translation = BYDT_WindowReflectionCheckTeeth,
+}
+
+option BYDT.BrushActionTime
+{
+    type = integer,
+    min = 10,
+    max = 2000,
+    default = 320,
+    page = BYDT_ActionTime,
+    translation = BYDT_BrushActionTime,
+}
+
+option BYDT.FlossActionTime
+{
+    type = integer,
+    min = 10,
+    max = 2000,
+    default = 200,
+    page = BYDT_ActionTime,
+    translation = BYDT_FlossActionTime,
+}
+
+option BYDT.CheckTeethActionTime
+{
+    type = integer,
+    min = 10,
+    max = 2000,
+    default = 160,
+    page = BYDT_ActionTime,
+    translation = BYDT_CheckTeethActionTime,
+}

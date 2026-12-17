@@ -1,0 +1,10 @@
+{
+  "ContextMenu_BYDT_BrushTeeth": "Brush Teeth",
+  "ContextMenu_BYDT_BrushTeethFinger": "Brush Teeth (with finger)",
+  "ContextMenu_BYDT_CheckTeeth": "Check Teeth",
+  "ContextMenu_BYDT_CheckTeethMirror": "Check teeth in the mirror",
+  "ContextMenu_BYDT_CheckTeethWindow": "Check teeth in the window's reflection",
+  "ContextMenu_BYDT_CheckTeethCar": "Check teeth in the car's mirror",
+  "ContextMenu_BYDT_CheckTeethCarWindow": "Check teeth in the car window's reflection",
+  "ContextMenu_BYDT_FlossTeeth": "Floss Teeth"
+}

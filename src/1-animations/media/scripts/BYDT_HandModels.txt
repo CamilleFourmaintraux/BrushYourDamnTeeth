@@ -1,0 +1,41 @@
+module Base
+{
+    /* In-hand models shown only during their action. */
+    model BYDT_ToothbrushHand
+    {
+        mesh = WorldItems/Toothbrush,
+        texture = WorldItems/Toothbrush,
+        scale = 0.6,
+        attachment Bip01_Prop1
+        {
+            offset = 0.01 0.04 0.02,
+            rotate = 72.0 0.0 0.0,
+            scale = 0.8,
+        }
+        attachment Bip01_Prop2
+        {
+            offset = -0.01 0.05 0.02,
+            rotate = 72.0 0.0 0.0,
+            scale = 0.8,
+        }
+    }
+
+    model BYDT_MirrorHand
+    {
+        mesh = WorldItems/Mirror,
+        texture = WorldItems/Mirror,
+        scale = 0.5,
+        attachment Bip01_Prop1
+        {
+            offset = 0.075 0.00 0.00,
+            rotate = 50.0 40.0 -20.0,
+            scale = 1.0,
+        }
+        attachment Bip01_Prop2
+        {
+            offset = 0.075 0.00 0.00,
+            rotate = 50.0 40.0 -20.0,
+            scale = 1.0,
+        }
+    }
+}

@@ -1,0 +1,7 @@
+{
+  "UI_options_BYDT_title": "Brush Your Damn Teeth",
+  "UI_options_BYDT_soundBrush": "Soundeffekt beim Zähneputzen aktivieren",
+  "UI_options_BYDT_soundBrush_tooltip": "Spielt den Soundeffekt ab, während du dir die Zähne putzt.",
+  "UI_options_BYDT_soundFloss": "Soundeffekt bei Zahnseide aktivieren",
+  "UI_options_BYDT_soundFloss_tooltip": "Spielt den Soundeffekt ab, während du Zahnseide benutzt."
+}

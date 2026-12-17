@@ -1,0 +1,10 @@
+{
+  "ContextMenu_BYDT_BrushTeeth": "Почистить зубы",
+  "ContextMenu_BYDT_BrushTeethFinger": "Почистить зубы (пальцем)",
+  "ContextMenu_BYDT_CheckTeeth": "Осмотреть зубы",
+  "ContextMenu_BYDT_CheckTeethMirror": "Осмотреть зубы в зеркале",
+  "ContextMenu_BYDT_CheckTeethWindow": "Осмотреть зубы в отражении окна",
+  "ContextMenu_BYDT_CheckTeethCar": "Осмотреть зубы в зеркале машины",
+  "ContextMenu_BYDT_CheckTeethCarWindow": "Осмотреть зубы в отражении окна машины",
+  "ContextMenu_BYDT_FlossTeeth": "Почистить зубы нитью"
+}

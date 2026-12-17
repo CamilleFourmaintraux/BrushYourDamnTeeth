@@ -1,0 +1,12 @@
+{
+  "Sandbox_BYDT_General": "Brush Your Damn Teeth - Generale",
+  "Sandbox_BYDT_ActionTime": "Brush Your Damn Teeth - Durata delle azioni",
+  "Sandbox_BYDT_WindowReflectionCheckTeeth": "Controlla i denti nei riflessi delle finestre",
+  "Sandbox_BYDT_WindowReflectionCheckTeeth_tooltip": "Se attivo, puoi usare Controlla i denti anche facendo clic destro su una finestra e sfruttandone il riflesso, non solo con gli specchi. Disattivo per impostazione predefinita.",
+  "Sandbox_BYDT_BrushActionTime": "Durata del lavaggio dei denti",
+  "Sandbox_BYDT_BrushActionTime_tooltip": "Quanto tempo richiede lavarsi i denti, in unità di tempo azione. Più è basso, più è veloce.",
+  "Sandbox_BYDT_FlossActionTime": "Durata del filo interdentale",
+  "Sandbox_BYDT_FlossActionTime_tooltip": "Quanto tempo richiede usare il filo interdentale, in unità di tempo azione. Più è basso, più è veloce.",
+  "Sandbox_BYDT_CheckTeethActionTime": "Durata del controllo dei denti",
+  "Sandbox_BYDT_CheckTeethActionTime_tooltip": "Quanto tempo richiede controllarsi i denti, in unità di tempo azione. Più è basso, più è veloce."
+}

@@ -1,0 +1,12 @@
+{
+  "Sandbox_BYDT_General": "Brush Your Damn Teeth - General",
+  "Sandbox_BYDT_ActionTime": "Brush Your Damn Teeth - Action Time",
+  "Sandbox_BYDT_WindowReflectionCheckTeeth": "Check teeth in window reflections",
+  "Sandbox_BYDT_WindowReflectionCheckTeeth_tooltip": "If on, you can also Check Teeth by right-clicking a window and using its reflection, not just mirrors. Off by default.",
+  "Sandbox_BYDT_BrushActionTime": "Brushing teeth duration",
+  "Sandbox_BYDT_BrushActionTime_tooltip": "How long brushing your teeth takes, in action time units. Lower is faster.",
+  "Sandbox_BYDT_FlossActionTime": "Flossing duration",
+  "Sandbox_BYDT_FlossActionTime_tooltip": "How long flossing takes, in action time units. Lower is faster.",
+  "Sandbox_BYDT_CheckTeethActionTime": "Check teeth duration",
+  "Sandbox_BYDT_CheckTeethActionTime_tooltip": "How long checking your teeth takes, in action time units. Lower is faster."
+}

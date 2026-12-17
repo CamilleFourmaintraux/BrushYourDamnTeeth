@@ -1,0 +1,88 @@
+-- Brush teeth: timed action and inventory menu.
+require "BYDT_TeethAction"
+
+BYDT_BrushTeethAction = BYDT_TeethAction:derive("BYDT_BrushTeethAction")
+
+function BYDT_BrushTeethAction:isValid()
+    local inv = self.character:getInventory()
+    return inv:contains(self.toothpaste)
+        and (self.toothbrush == nil or inv:contains(self.toothbrush))
+end
+
+function BYDT_BrushTeethAction:start()
+    BYDT.Core.saveAndClearHands(self.character, self.toothbrush, self.toothpaste)
+    self:setActionAnim("BrushTeeth")
+
+    local model = self.toothbrush and BYDT.Core.TOOTHBRUSH_HAND_MODELS[self.toothbrush:getType()]
+    if model then
+        self:setOverrideHandModelsString(model, nil, true)
+    end
+
+    self.character:reportEvent("EventWashClothing")
+    self:startSound("BYDT_Brushing", "soundBrush")
+    BYDT.fire("brushStart", self.character, self.toothbrush, self.toothpaste)
+end
+
+function BYDT_BrushTeethAction:perform()
+    self:finish()
+    BYDT.fire("brushPerform", self.character, self.toothbrush, self.toothpaste)
+    ISBaseTimedAction.perform(self)
+end
+
+-- toothbrush may be nil: brushing with a finger.
+function BYDT_BrushTeethAction:new(character, toothbrush, toothpaste)
+    local o = BYDT_TeethAction.new(self, character, BYDT.sandbox("BrushActionTime", 320))
+    o.toothbrush = toothbrush
+    o.toothpaste = toothpaste
+    return o
+end
+
+local function onBrush(player, toothbrush, toothpaste)
+    local brushFrom = BYDT.Core.queueTake(player, toothbrush)
+    local pasteFrom = BYDT.Core.queueTake(player, toothpaste)
+    ISTimedActionQueue.add(BYDT_BrushTeethAction:new(player, toothbrush, toothpaste))
+    BYDT.Core.queueReturn(player, toothbrush, brushFrom)
+    BYDT.Core.queueReturn(player, toothpaste, pasteFrom)
+end
+
+local function setTooltip(option, label, text)
+    local tooltip = ISToolTip:new()
+    tooltip:initialise()
+    tooltip:setName(label)
+    tooltip.description = text
+    option.toolTip = tooltip
+end
+
+local function onFillInventoryMenu(playerNum, context, items)
+    local player = getSpecificPlayer(playerNum)
+    if not player then return end
+
+    local label = getText("ContextMenu_BYDT_BrushTeeth")
+
+    local brush = BYDT.Core.pickItem(items, BYDT.Core.isToothbrush)
+    if brush then
+        local paste = BYDT.Core.findToothpaste(player, brush:getContainer())
+        if paste then
+            context:addOption(label, player, onBrush, brush, paste)
+        else
+            local option = context:addOption(label, nil, nil)
+            option.notAvailable = true
+            setTooltip(option, label, getText("Tooltip_BYDT_NeedToothpaste"))
+        end
+        return
+    end
+
+    local paste = BYDT.Core.pickItem(items, BYDT.Core.isToothpaste)
+    if not paste then return end
+
+    brush = BYDT.Core.findToothbrush(player, paste:getContainer())
+    if brush then
+        context:addOption(label, player, onBrush, brush, paste)
+    else
+        local fingerLabel = getText("ContextMenu_BYDT_BrushTeethFinger")
+        local option = context:addOption(fingerLabel, player, onBrush, nil, paste)
+        setTooltip(option, fingerLabel, getText("Tooltip_BYDT_NoBrushFinger"))
+    end
+end
+
+Events.OnFillInventoryObjectContextMenu.Add(onFillInventoryMenu)

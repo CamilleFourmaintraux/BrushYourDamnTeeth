@@ -1,0 +1,12 @@
+{
+  "Sandbox_BYDT_General": "Brush Your Damn Teeth - General",
+  "Sandbox_BYDT_ActionTime": "Brush Your Damn Teeth - Tiempo de acción",
+  "Sandbox_BYDT_WindowReflectionCheckTeeth": "Revisar dientes en el reflejo de las ventanas",
+  "Sandbox_BYDT_WindowReflectionCheckTeeth_tooltip": "Si está activado, también puedes usar Revisar dientes haciendo clic derecho en una ventana y usando su reflejo, no solo en los espejos. Desactivado por defecto.",
+  "Sandbox_BYDT_BrushActionTime": "Duración del cepillado de dientes",
+  "Sandbox_BYDT_BrushActionTime_tooltip": "Cuánto se tarda en cepillarse los dientes, en unidades de tiempo de acción. Cuanto más bajo, más rápido.",
+  "Sandbox_BYDT_FlossActionTime": "Duración del uso de hilo dental",
+  "Sandbox_BYDT_FlossActionTime_tooltip": "Cuánto se tarda en usar el hilo dental, en unidades de tiempo de acción. Cuanto más bajo, más rápido.",
+  "Sandbox_BYDT_CheckTeethActionTime": "Duración de la revisión de los dientes",
+  "Sandbox_BYDT_CheckTeethActionTime_tooltip": "Cuánto se tarda en revisarse los dientes, en unidades de tiempo de acción. Cuanto más bajo, más rápido."
+}

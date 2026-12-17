@@ -1,0 +1,12 @@
+[ ALERT_CONFIG ]
+link1 = Workshop = https://steamcommunity.com/profiles/76561198166686168/myworkshopfiles/?appid=108600,
+[ ------ ]
+
+[ 12/17/26 v1.0.0 ]
+Added
+- First release: brush, floss and check your teeth with animations and sound effects.
+- Purely cosmetic: no gameplay effect, no new items, and the toothbrush, toothpaste and dental floss are never used up.
+- Check your teeth with a mirror item, a wall or furniture mirror, a car mirror and, if enabled in Sandbox, window reflections.
+- Sandbox settings for the duration of each animation.
+- Mod Options to turn the brushing and flossing sounds off.
+[ ------ ]

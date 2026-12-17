@@ -1,0 +1,27 @@
+module BrushYourDamnTeeth
+{
+    /* Played from Lua with playSoundLocal(). */
+    sound BYDT_Brushing
+    {
+        category = Item,
+        maxInstancesPerEmitter = 2,
+        clip
+        {
+            file = media/sound/BYDT_Brushing.ogg,
+            volume = 1.0,
+            distanceMax = 40,
+        }
+    }
+
+    sound BYDT_Flossing
+    {
+        category = Item,
+        maxInstancesPerEmitter = 2,
+        clip
+        {
+            file = media/sound/BYDT_Flossing.ogg,
+            volume = 1.0,
+            distanceMax = 40,
+        }
+    }
+}

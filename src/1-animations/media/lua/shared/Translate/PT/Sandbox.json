@@ -1,0 +1,12 @@
+{
+  "Sandbox_BYDT_General": "Brush Your Damn Teeth - Geral",
+  "Sandbox_BYDT_ActionTime": "Brush Your Damn Teeth - Tempo de Ação",
+  "Sandbox_BYDT_WindowReflectionCheckTeeth": "Examinar os dentes no reflexo das janelas",
+  "Sandbox_BYDT_WindowReflectionCheckTeeth_tooltip": "Se ativado, você também pode Examinar os dentes clicando com o botão direito em uma janela e usando seu reflexo, não só espelhos. Desativado por padrão.",
+  "Sandbox_BYDT_BrushActionTime": "Duração da escovação",
+  "Sandbox_BYDT_BrushActionTime_tooltip": "Quanto tempo leva para escovar os dentes, em unidades de tempo de ação. Quanto menor, mais rápido.",
+  "Sandbox_BYDT_FlossActionTime": "Duração do fio dental",
+  "Sandbox_BYDT_FlossActionTime_tooltip": "Quanto tempo leva para passar fio dental, em unidades de tempo de ação. Quanto menor, mais rápido.",
+  "Sandbox_BYDT_CheckTeethActionTime": "Duração de examinar os dentes",
+  "Sandbox_BYDT_CheckTeethActionTime_tooltip": "Quanto tempo leva para examinar os dentes, em unidades de tempo de ação. Quanto menor, mais rápido."
+}
