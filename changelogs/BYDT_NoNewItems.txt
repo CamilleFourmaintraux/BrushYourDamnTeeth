@@ -10,6 +10,7 @@ Added
 - Mouth state, cavity, mouth infection and phantom pain moodles (MoodleFramework).
 - Treat a cavity yourself: scrape it away with a scalpel while it is early, or pull the tooth with pliers.
 - Antibiotics fight a mouth infection.
+- Nothing is ever blocked: if brushing, flossing or antibiotics won't help right now, you are told when you start, so you can cancel, and told again if you finish anyway.
 Fairer cavities
 - The risk of a cavity or infection now grows with how low your hygiene is, instead of being the same just below the threshold as at rock bottom.
 - After a cavity is treated, no new cavity can start for 72 in-game hours (Sandbox: Cavity grace period).

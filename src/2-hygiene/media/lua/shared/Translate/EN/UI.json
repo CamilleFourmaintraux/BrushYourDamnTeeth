@@ -6,9 +6,6 @@
   "UI_BYDT_CheckTeeth_bad": "Yuck, it's bad. My gums are inflamed and my teeth are stained. I have to brush more often.",
   "UI_BYDT_CheckTeeth_rotting": "My mouth is in a dire state, my teeth look like they're rotting. I've really let this go.",
   "UI_BYDT_Floss_Done": "That feels better. My gums are cleaner.",
-  "UI_BYDT_Floss_NoEffect": "Didn't do much, my teeth were already flossed.",
-  "UI_BYDT_Brush_NoEffect": "Didn't do much, my teeth were already brushed.",
-  "UI_BYDT_CleanMouth_NoEffect": "Didn't do much, my mouth was already brushed.",
   "UI_options_BYDT_soundScrape": "Enable scrape tooth sound effect",
   "UI_options_BYDT_soundScrape_tooltip": "Play the sound effect while the Scrape Tooth operation.",
   "UI_BYDT_MissingTeeth_one": "I'm also missing one tooth.",
@@ -36,11 +33,16 @@
   "UI_BYDT_Infection_cured": "The infection's clearing up. What a relief.",
   "UI_BYDT_Infection_improved": "The infection's easing off, it's not as bad as it was.",
   "UI_BYDT_Infection_treat_effective": "That should help fight the infection.",
-  "UI_BYDT_Infection_treat_ineffective": "Wasn't as effective since I already did that recently.",
+  "UI_BYDT_Infection_treat_ineffective": "That dose didn't help my mouth infection, I had taken some too recently.",
   "UI_BYDT_Trend_better": "They've been getting better lately.",
   "UI_BYDT_Trend_worse": "They've been getting worse lately.",
   "UI_BYDT_Rollover_better": "My mouth feels healthier than yesterday.",
   "UI_BYDT_Rollover_worse": "My teeth feel worse than yesterday. I should brush more often.",
   "UI_BYDT_Cavity_started": "Ow... one of my teeth has started to ache.",
-  "UI_BYDT_Infection_started": "My gums are sore and swollen."
+  "UI_BYDT_Infection_started": "My gums are sore and swollen.",
+  "UI_BYDT_Brush_Already": "I've already brushed my teeth recently, this won't be useful.",
+  "UI_BYDT_CleanMouth_Already": "I've already cleaned my mouth recently, this won't be useful.",
+  "UI_BYDT_Floss_Already": "I've already flossed today, this won't be useful.",
+  "UI_BYDT_NoEffect_Recent": "That was useless, I had already done it recently.",
+  "UI_BYDT_Infection_antibiotics_warn": "I took antibiotics recently, another dose won't help my mouth infection yet."
 }

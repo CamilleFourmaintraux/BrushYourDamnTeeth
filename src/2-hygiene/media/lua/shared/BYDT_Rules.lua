@@ -107,10 +107,15 @@ function R.brush(d, now, effectiveness)
 end
 
 -- ================================================================== floss
--- Returns true if it improved hygiene (limited per day).
+-- Whether flossing now would still help (the gain is limited per day).
+function R.flossHelps(d, day)
+    return d.flossDay ~= day or (d.flossGainToday or 0) < C.flossGainPerDay
+end
+
+-- Returns true if it improved hygiene.
 function R.floss(d, day)
+    if not R.flossHelps(d, day) then return false end
     if d.flossDay ~= day then d.flossDay, d.flossGainToday = day, 0 end
-    if (d.flossGainToday or 0) >= C.flossGainPerDay then return false end
     d.dentalHygiene = clamp01((d.dentalHygiene or 1) + C.flossGain)
     d.flossGainToday = (d.flossGainToday or 0) + C.flossGain
     return true

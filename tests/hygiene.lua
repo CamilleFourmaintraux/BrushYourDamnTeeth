@@ -96,6 +96,8 @@ function newPlayer_give(p, kind, fields)
     local it = item(kind, fields); it.container = p.inv; table.insert(p.items, it); return it
 end
 
+ISTakePillAction = { start = function() end, complete = function() return true end }
+ISEatFoodAction = { start = function() end, complete = function() return true end }
 local onlinePlayers = {}
 IsoPlayer = { getPlayers = function() return list(onlinePlayers) end }
 getOnlinePlayers = function() return list(onlinePlayers) end
@@ -204,14 +206,14 @@ check(p.inv:getItemWithIDRecursiv(brush.id) == nil, "a worn-out toothbrush is re
 
 local paste2 = newPlayer_give(p, "Toothpaste")
 S.brush(p, { paste = paste2.id })
-check(notes[#notes] == "UI_BYDT_Brush_NoEffect", "brushing again too soon says it did nothing")
+check(notes[#notes] == "UI_BYDT_NoEffect_Recent", "brushing again too soon says it did nothing")
 
 local floss = newPlayer_give(p, "DentalFloss")
 notes = {}
 S.floss(p, { floss = floss.id })
 check(notes[1] == "UI_BYDT_Floss_Done" and near(floss.uses, 1 - 1 / 15), "floss helps once and uses 1/15")
 S.floss(p, { floss = floss.id })
-check(notes[2] == "UI_BYDT_Floss_NoEffect", "floss limited per day")
+check(notes[2] == "UI_BYDT_NoEffect_Recent", "floss limited per day")
 
 -- Operations are decided by the server, with its own checks.
 d.cavityStage, d.cavityStageTime = 2, hours
@@ -286,5 +288,40 @@ Capability = { AddItem = "AddItem" }
 local h = d.dentalHygiene
 S.debug(p, { what = "hygiene", value = 1 })
 check(d.dentalHygiene == h, "players without rights can't use debug commands")
+
+-- ------------------------------------------------------------ client warnings
+mp = false
+package.path = "dist/BrushYourDamnTeeth/Contents/mods/BYDT_NoNewItems/42/media/lua/client/?.lua;" .. package.path
+getText = function(k) return k end
+getSpecificPlayer = function() return p end
+sendClientCommand = noop
+require "BYDT_Client"
+local said = {}
+p.getPlayerNum = function() return 0 end
+p.setHaloNote = function(_, text) table.insert(said, text) end
+BYDT.Client.receive = BYDT.Client.receive -- real client handlers from here on
+S.pushState(p) -- single player: the server hands the state straight to the client
+local function start(event, ...) said = {}; BYDT.fire(event, p, ...); return said[1] end
+
+hours = hours + 10
+BYDT.Client.states[0] = nil; S.pushState(p)
+check(start("brushStart") == nil, "no warning when brushing will help")
+local paste4 = newPlayer_give(p, "Toothpaste")
+S.brush(p, { paste = paste4.id })
+check(start("brushStart") == "UI_BYDT_Brush_Already", "warned at the start of a useless brush")
+check(start("flossStart") == nil, "no warning when flossing will help")
+S.floss(p, { floss = floss.id })
+check(start("flossStart") == "UI_BYDT_Floss_Already", "warned at the start of a useless floss")
+nights = nights + 1
+check(start("flossStart") == nil, "flossing helps again the next day")
+
+d.infectionStage, d.infectionLastAntibiotics = 2, hours - 1
+S.pushState(p)
+said = {}
+ISTakePillAction.start({ character = p, item = item("PillsAntibiotics") })
+check(said[1] == "UI_BYDT_Infection_antibiotics_warn", "warned when antibiotics are taken too soon")
+said = {}
+ISTakePillAction.start({ character = p, item = item("Pills") })
+check(said[1] == nil, "no warning for other pills")
 
 if failures == 0 then print("hygiene: all checks passed") else os.exit(1) end

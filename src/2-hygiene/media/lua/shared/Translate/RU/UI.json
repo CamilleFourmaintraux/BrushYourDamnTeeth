@@ -6,9 +6,6 @@
   "UI_BYDT_CheckTeeth_bad": "Фу, всё плохо. Дёсны воспалены, зубы в пятнах. Надо чистить зубы чаще.",
   "UI_BYDT_CheckTeeth_rotting": "Во рту всё ужасно, зубы будто гниют. Как же я всё запустил(а).",
   "UI_BYDT_Floss_Done": "Так-то лучше. Дёсны стали чище.",
-  "UI_BYDT_Floss_NoEffect": "Толку мало, зубы уже были почищены нитью.",
-  "UI_BYDT_Brush_NoEffect": "Толку мало, зубы уже были почищены.",
-  "UI_BYDT_CleanMouth_NoEffect": "Толку мало, рот уже был почищен.",
   "UI_options_BYDT_soundScrape": "Включить звук зачистки зуба",
   "UI_options_BYDT_soundScrape_tooltip": "Воспроизводить звуковой эффект во время операции «Зачистить зуб».",
   "UI_BYDT_MissingTeeth_one": "А ещё у меня не хватает одного зуба.",
@@ -36,11 +33,16 @@
   "UI_BYDT_Infection_cured": "Инфекция проходит. Какое облегчение.",
   "UI_BYDT_Infection_improved": "Инфекция отступает, уже не так плохо, как было.",
   "UI_BYDT_Infection_treat_effective": "Это должно помочь в борьбе с инфекцией.",
-  "UI_BYDT_Infection_treat_ineffective": "Не так эффективно, ведь я уже делал(а) это недавно.",
+  "UI_BYDT_Infection_treat_ineffective": "Эта доза не помогла от инфекции во рту: я принимал антибиотики слишком недавно.",
   "UI_BYDT_Trend_better": "В последнее время им стало лучше.",
   "UI_BYDT_Trend_worse": "В последнее время им стало хуже.",
   "UI_BYDT_Rollover_better": "Во рту ощущается здоровее, чем вчера.",
   "UI_BYDT_Rollover_worse": "Зубы ощущаются хуже, чем вчера. Надо чистить их чаще.",
   "UI_BYDT_Cavity_started": "Ой... заныл один из зубов.",
-  "UI_BYDT_Infection_started": "Дёсны болят и опухли."
+  "UI_BYDT_Infection_started": "Дёсны болят и опухли.",
+  "UI_BYDT_Brush_Already": "Я недавно уже чистил зубы, толку от этого не будет.",
+  "UI_BYDT_CleanMouth_Already": "Я недавно уже чистил рот, толку от этого не будет.",
+  "UI_BYDT_Floss_Already": "Я сегодня уже пользовался зубной нитью, толку от этого не будет.",
+  "UI_BYDT_NoEffect_Recent": "Толку не было: я уже делал это недавно.",
+  "UI_BYDT_Infection_antibiotics_warn": "Я недавно принимал антибиотики, ещё одна доза пока не поможет от инфекции во рту."
 }

@@ -6,9 +6,6 @@
   "UI_BYDT_CheckTeeth_bad": "Igitt, das ist übel. Mein Zahnfleisch ist entzündet und meine Zähne sind verfärbt. Ich muss öfter putzen.",
   "UI_BYDT_CheckTeeth_rotting": "Mein Mund ist in einem katastrophalen Zustand, meine Zähne sehen aus, als würden sie verfaulen. Ich habe das wirklich schleifen lassen.",
   "UI_BYDT_Floss_Done": "Das fühlt sich besser an. Mein Zahnfleisch ist sauberer.",
-  "UI_BYDT_Floss_NoEffect": "Hat nicht viel gebracht, ich hatte schon Zahnseide benutzt.",
-  "UI_BYDT_Brush_NoEffect": "Hat nicht viel gebracht, meine Zähne waren schon geputzt.",
-  "UI_BYDT_CleanMouth_NoEffect": "Hat nicht viel gebracht, mein Mund war schon geputzt.",
   "UI_options_BYDT_soundScrape": "Soundeffekt bei Zahn auskratzen aktivieren",
   "UI_options_BYDT_soundScrape_tooltip": "Spielt den Soundeffekt während des Eingriffs Zahn auskratzen ab.",
   "UI_BYDT_MissingTeeth_one": "Mir fehlt außerdem ein Zahn.",
@@ -36,11 +33,16 @@
   "UI_BYDT_Infection_cured": "Die Infektion klingt ab. Was für eine Erleichterung.",
   "UI_BYDT_Infection_improved": "Die Infektion lässt nach, es ist nicht mehr so schlimm wie vorher.",
   "UI_BYDT_Infection_treat_effective": "Das sollte helfen, die Infektion zu bekämpfen.",
-  "UI_BYDT_Infection_treat_ineffective": "Hat nicht so gut gewirkt, da ich das vor Kurzem schon gemacht habe.",
+  "UI_BYDT_Infection_treat_ineffective": "Diese Dosis hat meiner Mundinfektion nicht geholfen, ich hatte erst vor Kurzem welche genommen.",
   "UI_BYDT_Trend_better": "In letzter Zeit sind sie besser geworden.",
   "UI_BYDT_Trend_worse": "In letzter Zeit sind sie schlechter geworden.",
   "UI_BYDT_Rollover_better": "Mein Mund fühlt sich gesünder an als gestern.",
   "UI_BYDT_Rollover_worse": "Meine Zähne fühlen sich schlechter an als gestern. Ich sollte öfter putzen.",
   "UI_BYDT_Cavity_started": "Au... einer meiner Zähne fängt an wehzutun.",
-  "UI_BYDT_Infection_started": "Mein Zahnfleisch ist wund und geschwollen."
+  "UI_BYDT_Infection_started": "Mein Zahnfleisch ist wund und geschwollen.",
+  "UI_BYDT_Brush_Already": "Ich habe mir erst vor Kurzem die Zähne geputzt, das bringt jetzt nichts.",
+  "UI_BYDT_CleanMouth_Already": "Ich habe mir erst vor Kurzem den Mund gereinigt, das bringt jetzt nichts.",
+  "UI_BYDT_Floss_Already": "Ich habe heute schon Zahnseide benutzt, das bringt jetzt nichts.",
+  "UI_BYDT_NoEffect_Recent": "Das hat nichts gebracht, ich hatte es erst vor Kurzem gemacht.",
+  "UI_BYDT_Infection_antibiotics_warn": "Ich habe erst vor Kurzem Antibiotika genommen, eine weitere Dosis hilft meiner Mundinfektion noch nicht."
 }

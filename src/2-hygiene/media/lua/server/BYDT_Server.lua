@@ -276,7 +276,7 @@ function S.brush(player, args)
     if brush then S.wearToothbrush(brush) end
 
     if not rewarded then
-        S.note(player, R.allTeethLost(d) and "UI_BYDT_CleanMouth_NoEffect" or "UI_BYDT_Brush_NoEffect")
+        S.note(player, "UI_BYDT_NoEffect_Recent")
     end
     S.pushState(player)
 end
@@ -291,7 +291,7 @@ function S.floss(player, args)
         S.addXp(player, "floss")
         S.note(player, "UI_BYDT_Floss_Done")
     else
-        S.note(player, "UI_BYDT_Floss_NoEffect")
+        S.note(player, "UI_BYDT_NoEffect_Recent")
     end
     S.pushState(player)
 end

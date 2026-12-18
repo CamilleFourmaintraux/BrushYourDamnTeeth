@@ -6,6 +6,8 @@ require "BYDT_Rules"
 
 BYDT.Client = BYDT.Client or {}
 local Client = BYDT.Client
+local R = BYDT.Rules
+local C = BYDT.Config
 local MODULE = "BYDT"
 
 -- playerNum -> last state received from the server.
@@ -73,6 +75,55 @@ end
 Events.OnCreatePlayer.Add(hello)
 
 -- ============================================================ actions
+-- Useless actions are never blocked: the player is warned when it starts and can
+-- cancel it. If they go through with it, the server says it did nothing.
+local function now() return getGameTime():getWorldAgeHours() end
+local function today() return getGameTime():getNightsSurvived() end
+
+BYDT.on("brushStart", function(player)
+    local state = Client.state(player)
+    if state.lastBrushTime and not R.canReward(state, now()) then
+        Client.say(player, getText(R.allTeethLost(state) and "UI_BYDT_CleanMouth_Already" or "UI_BYDT_Brush_Already"))
+    end
+end)
+
+BYDT.on("flossStart", function(player)
+    local state = Client.state(player)
+    if state.lastBrushTime and not R.flossHelps(state, today()) then
+        Client.say(player, getText("UI_BYDT_Floss_Already"))
+    end
+end)
+
+-- Antibiotics taken too soon still work as vanilla antibiotics, just not on the mouth.
+local ANTIBIOTICS = { Antibiotics = true, PillsAntibiotics = true }
+local function warnAntibiotics(action)
+    local player, item = action.character, action.item
+    if not (player and item and ANTIBIOTICS[item:getType()]) then return end
+    local state = Client.state(player)
+    local last = state.infectionLastAntibiotics
+    if (state.infectionStage or 0) > 0 and last and now() - last < C.infection.antibioticsCooldownHours then
+        Client.say(player, getText("UI_BYDT_Infection_antibiotics_warn"))
+    end
+end
+
+local function hookStart(className)
+    local class = _G[className]
+    if not class or not class.start or class.BYDT_startHooked then return end
+    local original = class.start
+    class.start = function(self, ...)
+        local result = original(self, ...)
+        warnAntibiotics(self)
+        return result
+    end
+    class.BYDT_startHooked = true
+end
+local function hookAntibiotics()
+    hookStart("ISTakePillAction")
+    hookStart("ISEatFoodAction")
+end
+hookAntibiotics()
+Events.OnGameBoot.Add(hookAntibiotics)
+
 BYDT.on("brushPerform", function(player, toothbrush, toothpaste)
     if not toothpaste then return end
     Client.send(player, "brush", {

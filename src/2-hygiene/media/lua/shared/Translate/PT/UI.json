@@ -6,9 +6,6 @@
   "UI_BYDT_CheckTeeth_bad": "Eca, está feio. Minhas gengivas estão inflamadas e meus dentes manchados. Tenho que escovar com mais frequência.",
   "UI_BYDT_CheckTeeth_rotting": "Minha boca está num estado terrível, meus dentes parecem estar apodrecendo. Eu realmente me descuidei.",
   "UI_BYDT_Floss_Done": "Bem melhor. Minhas gengivas estão mais limpas.",
-  "UI_BYDT_Floss_NoEffect": "Não adiantou muito, eu já tinha passado fio dental.",
-  "UI_BYDT_Brush_NoEffect": "Não adiantou muito, meus dentes já estavam escovados.",
-  "UI_BYDT_CleanMouth_NoEffect": "Não adiantou muito, minha boca já estava limpa.",
   "UI_options_BYDT_soundScrape": "Ativar efeito sonoro de raspar dente",
   "UI_options_BYDT_soundScrape_tooltip": "Reproduz o efeito sonoro durante o procedimento Raspar dente.",
   "UI_BYDT_MissingTeeth_one": "Também estou sem um dente.",
@@ -36,11 +33,16 @@
   "UI_BYDT_Infection_cured": "A infecção está passando. Que alívio.",
   "UI_BYDT_Infection_improved": "A infecção está diminuindo, não está tão ruim quanto antes.",
   "UI_BYDT_Infection_treat_effective": "Isso deve ajudar a combater a infecção.",
-  "UI_BYDT_Infection_treat_ineffective": "Não foi tão eficaz, já que fiz isso há pouco tempo.",
+  "UI_BYDT_Infection_treat_ineffective": "Essa dose não ajudou a minha infeção oral, tinha tomado outra há muito pouco tempo.",
   "UI_BYDT_Trend_better": "Ultimamente têm melhorado.",
   "UI_BYDT_Trend_worse": "Ultimamente têm piorado.",
   "UI_BYDT_Rollover_better": "Sinto a boca mais saudável do que ontem.",
   "UI_BYDT_Rollover_worse": "Sinto os dentes pior do que ontem. Devia escová-los mais vezes.",
   "UI_BYDT_Cavity_started": "Ai... um dos meus dentes começou a doer.",
-  "UI_BYDT_Infection_started": "Tenho as gengivas doridas e inchadas."
+  "UI_BYDT_Infection_started": "Tenho as gengivas doridas e inchadas.",
+  "UI_BYDT_Brush_Already": "Já escovei os dentes há pouco, isto não vai servir de nada.",
+  "UI_BYDT_CleanMouth_Already": "Já limpei a boca há pouco, isto não vai servir de nada.",
+  "UI_BYDT_Floss_Already": "Já passei o fio dentário hoje, isto não vai servir de nada.",
+  "UI_BYDT_NoEffect_Recent": "Não serviu de nada, já o tinha feito há pouco.",
+  "UI_BYDT_Infection_antibiotics_warn": "Tomei antibióticos há pouco, outra dose ainda não vai ajudar a minha infeção oral."
 }
