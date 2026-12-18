@@ -9,9 +9,11 @@ function BYDT_TeethAction:update()
     self.character:setMetabolicTarget(Metabolics.LightDomestic)
 end
 
--- Gives the player their items back.
-function BYDT_TeethAction:finish()
+-- Gives the player their items back. When the action completed, also puts back what
+-- was taken from a container or the floor; a cancelled action leaves it in the inventory.
+function BYDT_TeethAction:finish(completed)
     BYDT.Core.restoreHands(self.character)
+    if completed then BYDT.Core.queuePutBack(self) end
     -- Without this the inventory keeps showing the item as equipped until clicked.
     if ISInventoryPage and ISInventoryPage.dirtyUI then
         ISInventoryPage.dirtyUI()

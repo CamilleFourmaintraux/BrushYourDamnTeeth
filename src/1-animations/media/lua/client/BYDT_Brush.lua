@@ -25,7 +25,7 @@ function BYDT_BrushTeethAction:start()
 end
 
 function BYDT_BrushTeethAction:perform()
-    self:finish()
+    self:finish(true)
     BYDT.fire("brushPerform", self.character, self.toothbrush, self.toothpaste)
     ISBaseTimedAction.perform(self)
 end
@@ -40,11 +40,10 @@ function BYDT_BrushTeethAction:new(character, toothbrush, toothpaste)
 end
 
 local function onBrush(player, toothbrush, toothpaste)
-    local brushFrom = BYDT.Core.queueTake(player, toothbrush)
-    local pasteFrom = BYDT.Core.queueTake(player, toothpaste)
-    ISTimedActionQueue.add(BYDT_BrushTeethAction:new(player, toothbrush, toothpaste))
-    BYDT.Core.queueReturn(player, toothbrush, brushFrom)
-    BYDT.Core.queueReturn(player, toothpaste, pasteFrom)
+    local action = BYDT_BrushTeethAction:new(player, toothbrush, toothpaste)
+    BYDT.Core.queueTake(player, toothbrush, action)
+    BYDT.Core.queueTake(player, toothpaste, action)
+    ISTimedActionQueue.add(action)
 end
 
 local function setTooltip(option, label, text)

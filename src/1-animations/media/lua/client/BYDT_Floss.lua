@@ -15,7 +15,7 @@ function BYDT_FlossTeethAction:start()
 end
 
 function BYDT_FlossTeethAction:perform()
-    self:finish()
+    self:finish(true)
     BYDT.fire("flossPerform", self.character, self.floss)
     ISBaseTimedAction.perform(self)
 end
@@ -28,9 +28,9 @@ function BYDT_FlossTeethAction:new(character, floss)
 end
 
 local function onFloss(player, floss)
-    local from = BYDT.Core.queueTake(player, floss)
-    ISTimedActionQueue.add(BYDT_FlossTeethAction:new(player, floss))
-    BYDT.Core.queueReturn(player, floss, from)
+    local action = BYDT_FlossTeethAction:new(player, floss)
+    BYDT.Core.queueTake(player, floss, action)
+    ISTimedActionQueue.add(action)
 end
 
 local function onFillInventoryMenu(playerNum, context, items)

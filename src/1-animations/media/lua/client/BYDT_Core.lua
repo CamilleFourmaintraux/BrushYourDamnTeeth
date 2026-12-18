@@ -86,21 +86,69 @@ function BYDT.Core.pickItem(items, test)
     return nil
 end
 
--- Queue moving an item to the main inventory. Returns where it came from, if it moved.
-function BYDT.Core.queueTake(player, item)
-    if not item then return nil end
-    local inv = player:getInventory()
-    local from = item:getContainer()
-    if from and from ~= inv then
-        ISTimedActionQueue.add(ISInventoryTransferAction:new(player, item, from, inv))
-        return from
+-- Same transfer the game itself queues (it handles corpse items specially).
+local function transferAction(player, item, from, to)
+    if ISInventoryTransferUtil and ISInventoryTransferUtil.newInventoryTransferAction then
+        return ISInventoryTransferUtil.newInventoryTransferAction(player, item, from, to)
     end
-    return nil
+    return ISInventoryTransferAction:new(player, item, from, to)
 end
 
-function BYDT.Core.queueReturn(player, item, container)
-    if not (item and container) then return end
-    ISTimedActionQueue.add(ISInventoryTransferAction:new(player, item, player:getInventory(), container))
+-- Where a container sits in the world, if anywhere.
+local function containerSquare(container, item)
+    if container:getType() == "floor" then
+        local worldItem = item:getWorldItem()
+        return worldItem and worldItem:getSquare()
+    end
+    local parent = container:getParent()
+    if parent and parent.getSquare then return parent:getSquare() end
+    local bag = container:getContainingItem()
+    local worldItem = bag and bag:getWorldItem()
+    return worldItem and worldItem:getSquare()
+end
+
+-- Queues moving an item to the main inventory before `action` starts, and remembers
+-- where it came from so the action can put it back when it ends.
+function BYDT.Core.queueTake(player, item, action)
+    if not item then return end
+    local inv = player:getInventory()
+    local from = item:getContainer()
+    if not from or from == inv then return end
+    ISTimedActionQueue.add(transferAction(player, item, from, inv))
+    action.putBack = action.putBack or {}
+    table.insert(action.putBack, { item = item, container = from, square = containerSquare(from, item) })
+end
+
+-- The player may have walked away during the action (brushing allows it):
+-- only put an item back if its container is still within reach, as the game requires.
+local function withinReach(player, source)
+    if source.container:isInCharacterInventory(player) then return true end
+    local here = player:getCurrentSquare()
+    local there = source.square
+    if not (here and there) or here:getZ() ~= there:getZ() then return false end
+    return here:DistToProper(there) < 2
+end
+
+-- Called when the action completed: queues the put-back transfers right after it.
+-- Items whose container is out of reach stay in the inventory.
+function BYDT.Core.queuePutBack(action)
+    local player = action.character
+    local inv = player:getInventory()
+    local previous = action
+    for _, source in ipairs(action.putBack or {}) do
+        if inv:contains(source.item) and withinReach(player, source) then
+            local dest = source.container
+            if dest:getType() == "floor" then
+                -- Dropped where the player stands, through the current floor container, like the game's Drop.
+                dest = ISInventoryPage.GetFloorContainer(player:getPlayerNum())
+            end
+            local transfer = transferAction(player, source.item, inv, dest)
+            if transfer.setAllowMissingItems then transfer:setAllowMissingItems(true) end
+            ISTimedActionQueue.addAfter(previous, transfer)
+            previous = transfer
+        end
+    end
+    action.putBack = nil
 end
 
 -- ============================ HANDS ==============================

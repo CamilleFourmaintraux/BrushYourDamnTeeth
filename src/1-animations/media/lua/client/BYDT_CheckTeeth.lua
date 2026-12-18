@@ -23,7 +23,7 @@ function BYDT_CheckTeethAction:start()
 end
 
 function BYDT_CheckTeethAction:perform()
-    self:finish()
+    self:finish(true)
     BYDT.fire("checkPerform", self.character)
     ISBaseTimedAction.perform(self)
 end
@@ -41,9 +41,9 @@ local function checkLabel(suffix)
 end
 
 local function queueCheckTeeth(player, mirrorItem, faceObject)
-    local mirrorFrom = BYDT.Core.queueTake(player, mirrorItem)
-    ISTimedActionQueue.add(BYDT_CheckTeethAction:new(player, mirrorItem, faceObject))
-    BYDT.Core.queueReturn(player, mirrorItem, mirrorFrom)
+    local action = BYDT_CheckTeethAction:new(player, mirrorItem, faceObject)
+    BYDT.Core.queueTake(player, mirrorItem, action)
+    ISTimedActionQueue.add(action)
 end
 
 local function nameLooksLikeMirror(s)

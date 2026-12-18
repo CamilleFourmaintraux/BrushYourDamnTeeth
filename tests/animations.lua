@@ -12,7 +12,9 @@ Events = {
 }
 getText = function(k) return k end
 local refreshes = 0
-ISInventoryPage = { dirtyUI = function() refreshes = refreshes + 1 end }
+local floorNow
+ISInventoryPage = { dirtyUI = function() refreshes = refreshes + 1 end,
+                    GetFloorContainer = function() return floorNow end }
 getDebug = function() return false end
 Metabolics = { LightDomestic = 1 }
 luautils = { stringStarts = function(s, p) return s:sub(1, #p) == p end,
@@ -34,15 +36,20 @@ package.preload["TimedActions/ISBaseTimedAction"] = function() return true end
 
 ISInventoryTransferAction = {}
 function ISInventoryTransferAction:new(_, item, from, to)
-    return { transfer = true, run = function()
-        from.items[item] = nil; to.items[item] = true; item.container = to end }
+    return { transfer = true, to = to, run = function()
+        from.items[item] = nil; to.items[item] = true; item.container = to end,
+        setAllowMissingItems = function(self, v) self.allowMissing = v end }
 end
 local walkedTo
 AdjacentFreeTileFinder = { privTrySquare = function() return true end }
 ISWalkToTimedAction = { new = function(_, _, target)
     return { transfer = true, run = function() walkedTo = target end } end }
 local queue = {}
-ISTimedActionQueue = { add = function(a) table.insert(queue, a) end }
+ISTimedActionQueue = { add = function(a) table.insert(queue, a) end,
+    addAfter = function(prev, a)
+        for i, q in ipairs(queue) do if q == prev then table.insert(queue, i + 1, a); return end end
+        error("addAfter: previous action not queued")
+    end }
 ISToolTip = { new = function() return { initialise = function() end, setName = function() end } end }
 
 local soundOn = true
@@ -51,8 +58,17 @@ PZAPI = { ModOptions = {
     getOptions = function() return { getOption = function() return { getValue = function() return soundOn end } end } end,
 } }
 
-local function container()
-    local c = { items = {} }
+-- A square with just what reach checks need.
+local function spot(x, y)
+    return { x = x, y = y, getZ = function() return 0 end,
+             DistToProper = function(a, b) return math.sqrt((a.x - b.x) ^ 2 + (a.y - b.y) ^ 2) end }
+end
+local function container(kind, square)
+    local c = { items = {}, kind = kind or "crate" }
+    function c:getType() return self.kind end
+    function c:getParent() return square and { getSquare = function() return square end } end
+    function c:getContainingItem() return nil end
+    function c:isInCharacterInventory() return false end
     function c:contains(i) return self.items[i] == true end
     function c:getFirstTypeRecurse(t) for i in pairs(self.items) do if i.type == t then return i end end end
     return c
@@ -61,10 +77,11 @@ local function item(t, c)
     local i = { class = "InventoryItem", type = t, container = c }
     function i:getType() return self.type end
     function i:getContainer() return self.container end
+    function i:getWorldItem() return self.onSquare and { getSquare = function() return i.onSquare end } end
     if c then c.items[i] = true end
     return i
 end
-local inv = container()
+local inv = container("none")
 -- A character as every client sees it: animation variable and its own sound emitter.
 local function character()
     local c = { sounds = {} }
@@ -72,7 +89,7 @@ local function character()
     function c:playSoundLocal(s) table.insert(self.sounds, s); self.playing = s; return s end
     function c:stopOrTriggerSound(s) assert(s == self.playing); self.playing = nil end
     function c:getEmitter() return { isPlaying = function(_, s) return c.playing == s end } end
-    function c:getCurrentSquare() return not self.gone end
+    function c:getCurrentSquare() if not self.gone then return self.square or true end end
     return c
 end
 local player = character(); player.inv = inv
@@ -118,14 +135,15 @@ local function run(during)
 end
 
 -- Brushing from a cupboard: items come back, hands are restored, hooks fire.
-local cupboard, axe = container(), item("Axe", inv)
+player.square = spot(5, 5)
+local cupboard, axe = container("crate", spot(6, 5)), item("Axe", inv)
 local brush, paste = item("Toothbrush", cupboard), item("Toothpaste", cupboard)
 player.p, player.s = axe, axe
 local fired
 BYDT.on("brushPerform", function(pl, b, t) fired = pl == player and b == brush and t == paste and player.p == axe end)
 local o = menu(handlers.inv, { brush })
 assert(#o == 1 and o[1].name == "ContextMenu_BYDT_BrushTeeth")
-click(o[1]); assert(#queue == 5)
+click(o[1]); assert(#queue == 3, "take, take, brush")
 run(function(a)
     assert(a.anim == "BrushTeeth" and a.model == "BYDT_ToothbrushHand" and a.maxTime == 320)
     assert(a.stopOnWalk == false and a.stopOnRun == true, "brushing allowed while walking by default")
@@ -134,6 +152,7 @@ run(function(a)
     player.playing = nil; handlers.tick(); assert(player.playing == "BYDT_Brushing" and #player.sounds == 2)
 end)
 assert(player.p == axe and player.s == axe and fired and not player.playing)
+assert(#queue == 5, "two put-backs queued after brushing")
 assert(cupboard:contains(brush) and cupboard:contains(paste), "nothing used up")
 assert(refreshes == 1, "inventory refreshed")
 
@@ -144,7 +163,7 @@ player.sounds = {}
 click(o[1]); run(function(a) assert(a.anim == "BrushTeethFinger" and a.model == nil and player.p == nil) end)
 assert(#player.sounds == 0, "no brushing sound without a toothbrush")
 assert(player.p == axe)
-inv = container(); player.inv = inv; player.p, player.s = nil, nil
+inv = container("none"); player.inv = inv; player.p, player.s = nil, nil
 local lone = item("Toothbrush", inv)
 o = menu(handlers.inv, { lone }); assert(#o == 1 and o[1].notAvailable)
 
@@ -162,6 +181,26 @@ assert(player.p == floss and queue[1].stopped and refreshes == before + 1, "refr
 inv.items[floss] = nil; assert(not queue[1]:isValid())
 -- Cancelled before it started: hands must not be emptied.
 player.p = lone; BYDT_FlossTeethAction:new(player, floss):stop(); assert(player.p == lone)
+
+-- From the floor: dropped back through the current floor container, where the player stands.
+local oldFloor, here = container("floor"), player.square
+floorNow = container("floor")
+local brush2, paste2 = item("Toothbrush", oldFloor), item("Toothpaste", oldFloor)
+brush2.onSquare, paste2.onSquare = spot(5, 6), spot(5, 6)
+click(menu(handlers.inv, { brush2 })[1]); run()
+assert(floorNow:contains(brush2) and floorNow:contains(paste2), "put back on the floor")
+assert(queue[#queue].allowMissing and queue[#queue].to == floorNow)
+-- Walked to the other end of the room while brushing: kept in the inventory.
+click(menu(handlers.inv, { brush2 })[1])
+run(function() player.square = spot(12, 5) end)
+assert(inv:contains(brush2) and inv:contains(paste2) and #queue == 3, "out of reach: kept")
+-- Cancelled: nothing is put back.
+inv.items[brush2], inv.items[paste2] = nil, nil
+cupboard.items[brush2], cupboard.items[paste2], brush2.container, paste2.container = true, true, cupboard, cupboard
+player.square = here
+click(menu(handlers.inv, { brush2 })[1]); queue[1].run(); queue[2].run(); queue[3]:start(); queue[3]:stop()
+assert(inv:contains(brush2) and #queue == 3, "cancelled: kept")
+inv.items[brush2], inv.items[paste2] = nil, nil
 
 -- Multiplayer: every client plays the sound of every brushing character on that character.
 local remote = character()
