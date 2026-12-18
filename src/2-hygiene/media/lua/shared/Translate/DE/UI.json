@@ -40,9 +40,9 @@
   "UI_BYDT_Rollover_worse": "Meine Zähne fühlen sich schlechter an als gestern. Ich sollte öfter putzen.",
   "UI_BYDT_Cavity_started": "Au... einer meiner Zähne fängt an wehzutun.",
   "UI_BYDT_Infection_started": "Mein Zahnfleisch ist wund und geschwollen.",
-  "UI_BYDT_Brush_Already": "Ich habe mir erst vor Kurzem die Zähne geputzt, das bringt jetzt nichts.",
-  "UI_BYDT_CleanMouth_Already": "Ich habe mir erst vor Kurzem den Mund gereinigt, das bringt jetzt nichts.",
-  "UI_BYDT_Floss_Already": "Ich habe heute schon Zahnseide benutzt, das bringt jetzt nichts.",
+  "UI_BYDT_Brush_Already": "Ich habe mir erst vor Kurzem die Zähne geputzt, das ist nicht nützlich.",
+  "UI_BYDT_CleanMouth_Already": "Ich habe mir erst vor Kurzem den Mund gereinigt, das ist nicht nützlich.",
+  "UI_BYDT_Floss_Already": "Ich habe heute schon Zahnseide benutzt, das ist nicht nützlich.",
   "UI_BYDT_NoEffect_Recent": "Das hat nichts gebracht, ich hatte es erst vor Kurzem gemacht.",
   "UI_BYDT_Infection_antibiotics_warn": "Ich habe erst vor Kurzem Antibiotika genommen, eine weitere Dosis hilft meiner Mundinfektion noch nicht."
 }

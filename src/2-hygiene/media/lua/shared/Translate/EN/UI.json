@@ -40,9 +40,9 @@
   "UI_BYDT_Rollover_worse": "My teeth feel worse than yesterday. I should brush more often.",
   "UI_BYDT_Cavity_started": "Ow... one of my teeth has started to ache.",
   "UI_BYDT_Infection_started": "My gums are sore and swollen.",
-  "UI_BYDT_Brush_Already": "I've already brushed my teeth recently, this won't be useful.",
-  "UI_BYDT_CleanMouth_Already": "I've already cleaned my mouth recently, this won't be useful.",
-  "UI_BYDT_Floss_Already": "I've already flossed today, this won't be useful.",
+  "UI_BYDT_Brush_Already": "I've already brushed my teeth recently, this isn't useful.",
+  "UI_BYDT_CleanMouth_Already": "I've already cleaned my mouth recently, this isn't useful.",
+  "UI_BYDT_Floss_Already": "I've already flossed today, this isn't useful.",
   "UI_BYDT_NoEffect_Recent": "That was useless, I had already done it recently.",
   "UI_BYDT_Infection_antibiotics_warn": "I took antibiotics recently, another dose won't help my mouth infection yet."
 }

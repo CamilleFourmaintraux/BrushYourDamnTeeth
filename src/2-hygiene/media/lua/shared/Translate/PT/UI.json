@@ -40,9 +40,9 @@
   "UI_BYDT_Rollover_worse": "Sinto os dentes pior do que ontem. Devia escová-los mais vezes.",
   "UI_BYDT_Cavity_started": "Ai... um dos meus dentes começou a doer.",
   "UI_BYDT_Infection_started": "Tenho as gengivas doridas e inchadas.",
-  "UI_BYDT_Brush_Already": "Já escovei os dentes há pouco, isto não vai servir de nada.",
-  "UI_BYDT_CleanMouth_Already": "Já limpei a boca há pouco, isto não vai servir de nada.",
-  "UI_BYDT_Floss_Already": "Já passei o fio dentário hoje, isto não vai servir de nada.",
+  "UI_BYDT_Brush_Already": "Já escovei os dentes há pouco, isto não é útil.",
+  "UI_BYDT_CleanMouth_Already": "Já limpei a boca há pouco, isto não é útil.",
+  "UI_BYDT_Floss_Already": "Já passei o fio dentário hoje, isto não é útil.",
   "UI_BYDT_NoEffect_Recent": "Não serviu de nada, já o tinha feito há pouco.",
   "UI_BYDT_Infection_antibiotics_warn": "Tomei antibióticos há pouco, outra dose ainda não vai ajudar a minha infeção oral."
 }

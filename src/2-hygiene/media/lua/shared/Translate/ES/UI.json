@@ -40,9 +40,9 @@
   "UI_BYDT_Rollover_worse": "Noto los dientes peor que ayer. Debería cepillarme más a menudo.",
   "UI_BYDT_Cavity_started": "Ay... me ha empezado a doler un diente.",
   "UI_BYDT_Infection_started": "Tengo las encías doloridas e hinchadas.",
-  "UI_BYDT_Brush_Already": "Ya me he cepillado los dientes hace poco, esto no va a servir de nada.",
-  "UI_BYDT_CleanMouth_Already": "Ya me he limpiado la boca hace poco, esto no va a servir de nada.",
-  "UI_BYDT_Floss_Already": "Ya me he pasado el hilo dental hoy, esto no va a servir de nada.",
+  "UI_BYDT_Brush_Already": "Ya me he cepillado los dientes hace poco, esto no es útil.",
+  "UI_BYDT_CleanMouth_Already": "Ya me he limpiado la boca hace poco, esto no es útil.",
+  "UI_BYDT_Floss_Already": "Ya me he pasado el hilo dental hoy, esto no es útil.",
   "UI_BYDT_NoEffect_Recent": "No ha servido de nada, ya lo había hecho hace poco.",
   "UI_BYDT_Infection_antibiotics_warn": "Tomé antibióticos hace poco, otra dosis todavía no ayudará a mi infección bucal."
 }

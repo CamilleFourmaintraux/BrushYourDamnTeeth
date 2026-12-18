@@ -1,6 +1,7 @@
 module BrushYourDamnTeeth
 {
-    /* Played on each client by BYDT_Sound.lua while a character scrapes a tooth. */
+    /* Played on each client by BYDT_Sound.lua while a character scrapes a tooth.
+       Quiet and short-range, like the toothbrush. */
     sound BYDT_ScrapeTooth
     {
         category = Item,
@@ -8,8 +9,8 @@ module BrushYourDamnTeeth
         clip
         {
             file = media/sound/BYDT_ScrapeTooth.ogg,
-            volume = 1.0,
-            distanceMax = 40,
+            volume = 0.5,
+            distanceMax = 8,
         }
     }
 }
