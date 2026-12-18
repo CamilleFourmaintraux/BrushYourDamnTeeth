@@ -375,3 +375,13 @@ local function onFillWorldMenu(playerNum, context, worldobjects, test)
 end
 
 Events.OnFillWorldObjectContextMenu.Add(onFillWorldMenu)
+
+-- For upper layers (car check, dental operations at a mirror).
+BYDT.Mirror = {
+    find = findWorldMirror,
+    isMirror = objectIsMirror,
+    frontSquare = mirrorFrontSquare,
+    roomOf = roomOf,
+    walkTo = walkToMirror,
+}
+BYDT.CheckTeeth = { queue = queueCheckTeeth, label = checkLabel }

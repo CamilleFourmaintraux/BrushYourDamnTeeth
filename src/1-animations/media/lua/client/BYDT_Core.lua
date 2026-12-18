@@ -8,6 +8,7 @@ BYDT.Core = BYDT.Core or {}
 -- Events: brushStart, brushPerform (player, toothbrush or nil, toothpaste)
 --         flossStart, flossPerform (player, floss)
 --         checkPerform             (player)
+-- Mirror helpers are in BYDT.Mirror, the check-teeth queue in BYDT.CheckTeeth.
 -- "Perform" events fire once the player's hands have been restored.
 local hooks = {}
 

@@ -1,0 +1,17 @@
+{
+  "ContextMenu_BYDT_CheckTeethCar": "Controlla i denti nello specchietto dell'auto",
+  "ContextMenu_BYDT_Debug": "[BYDT] Debug",
+  "ContextMenu_BYDT_SetHygiene": "Imposta igiene dentale",
+  "ContextMenu_BYDT_SetMouthState": "Imposta stato della bocca (moodle)",
+  "ContextMenu_BYDT_ResetFloss": "Azzera filo interdentale (consenti oggi)",
+  "ContextMenu_BYDT_ResetBrush": "Azzera dati del lavaggio (serie)",
+  "ContextMenu_BYDT_PrintAll": "Stampa tutto (console)",
+  "ContextMenu_BYDT_SetCavity": "Imposta stadio della carie",
+  "ContextMenu_BYDT_SetTeethPulled": "Imposta denti estratti",
+  "ContextMenu_BYDT_Scrape": "Raschia il dente",
+  "ContextMenu_BYDT_Extract": "Estrai il dente",
+  "ContextMenu_BYDT_RemovePain": "Rimuovi dolore",
+  "ContextMenu_BYDT_ResetCooldowns": "Azzera tempi di attesa (collutorio e antibiotici)",
+  "ContextMenu_BYDT_SetInfection": "Imposta stadio dell'infezione della bocca",
+  "ContextMenu_BYDT_SetPhantom": "Imposta stadio del dolore fantasma"
+}

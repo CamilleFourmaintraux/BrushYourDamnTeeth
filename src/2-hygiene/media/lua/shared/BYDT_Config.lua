@@ -1,0 +1,259 @@
+-- Hygiene settings: defaults, overridden by SandboxVars.BYDT (BYDT.Config.load()).
+-- Shared: the server runs the rules, the client shows moodles and menus.
+BYDT = BYDT or {}
+BYDT.Config = BYDT.Config or {}
+local C = BYDT.Config
+
+-- ------------------------------------------------------------- mouth state
+-- Days since the last brush at which the mouth-state moodle reaches each level.
+C.mouthDays = { 2, 3, 4, 5 }
+C.mouthStateEnabled = true
+
+-- Unhappiness added every 10 minutes per mouth-state level, and by long-term
+-- hygiene bands (with the head pain they cause).
+C.mouthUnhappy = { 0, 0.15, 0.30, 0.50 }
+C.hygieneBands = {
+    { below = 0.10, unhappy = 0.60, pain = 45 },
+    { below = 0.30, unhappy = 0.30, pain = 20 },
+    { below = 0.50, unhappy = 0.15, pain = 0 },
+}
+C.mouthUnhappyMult = 1.0
+C.hygieneUnhappyMult = 1.0
+C.painMult = 1.0
+
+-- --------------------------------------------------------------- brushing
+C.efficiency = { finger = 0.50, Toothbrush = 1.00, Toothpaste = 1.00 }
+C.brushWeight, C.pasteWeight = 0.70, 0.30
+C.waterBonus = 0.10
+C.effMin, C.effMax = 0.50, 1.20
+C.waterLitres = 0.05
+C.allowTaintedWater = false
+
+C.toothpasteUses = 100        -- brushes per tube
+C.toothbrushUses = 30         -- brushes before a toothbrush wears out
+
+-- Daily rating: enough brushes make a good day; good days in a row raise hygiene.
+C.brushesForGoodDay = 2
+C.brushesToAvoidDecline = 1
+C.rewardedBrushesPerDay = 3
+C.brushCooldownHours = 4
+C.declinePerMouthLevel = { [2] = 0.03, [3] = 0.06, [4] = 0.10 }
+C.gainPerGoodDay = 0.05
+C.goodDaysToImprove = 2
+C.streakCap = 3
+
+C.startingHygiene = "random_pristine_fair"
+C.hygieneTiers = { pristine = 1.00, healthy = 0.80, fair = 0.60, poor = 0.40, bad = 0.20, rotting = 0.00 }
+
+-- ------------------------------------------------------------------ floss
+C.flossUses = 15
+C.flossGain = 0.08
+C.flossGainPerDay = 0.04
+
+-- ----------------------------------------------------------- first aid xp
+C.xp = { brush = 0, floss = 5, scrape = 50, extract = 20 }
+
+-- ---------------------------------------------------------------- cavities
+C.cavity = {
+    enabled = true,
+    threshold = 0.50,         -- hygiene below which cavities can start
+    checkHours = 6,
+    chance = 0.15,            -- chance per check at hygiene 0; scales down to 0 at the threshold
+    graceHours = 72,          -- no new cavity this long after a successful treatment
+    stageHours = 96,
+    painByStage = { 12, 25, 45, 80 },
+}
+C.totalTeeth = 32
+C.maxTeethLost = 32
+C.startingTeethLost = 0
+
+-- ---------------------------------------------------------- phantom pain
+C.phantom = {
+    enabled = true,
+    checkHours = 6,
+    chance = 0.10,
+    stepHours = 2.0,
+    progressionMult = 0.5,
+    peakMult = 1.5,
+    regressionMult = 1.0,
+    painByStage = { 12, 25, 45, 80 },
+}
+
+-- -------------------------------------------------------------- infection
+C.infection = {
+    enabled = true,
+    threshold = 0.30,
+    checkHours = 6,
+    chance = 0.10,            -- like cavities, scales with how far below the threshold
+    cycleHours = 96,
+    clinicalNamesFirstAid = 4,
+    -- Healing score per stage: a full point regresses the infection one stage.
+    heal = {
+        { good = 0.50, bad = -0.25, antibiotics = 3.00 },
+        { good = 0.15, bad = -0.10, antibiotics = 1.50 },
+        { good = 0.05, bad = -0.05, antibiotics = 0.50 },
+        { good = 0.01, bad = -0.01, antibiotics = 0.40 },
+    },
+    -- Without antibiotics, a severe or lethal infection can't heal past this score.
+    capWithoutAntibiotics = 0.80,
+    antibioticsCooldownHours = 4,
+    painByStage = { 3, 12, 28, 50 },
+    unhappyByStage = { 8, 20, 42, 68 },
+    lethalHealthLoss = 0.15,  -- per 10 minutes
+    lethalAntibioticSlow = 0.4,
+    cyclesBeforeDeath = -1,
+    spreadCycles = 1,
+    critFailRiskMult = 1.0,
+    lethalLossMult = 1.0,
+    painMult = 1.0,
+    unhappyMult = 1.0,
+    healAntibioticsMult = 1.0,
+    healGoodDayMult = 1.0,
+}
+
+-- ------------------------------------------------------------- operations
+C.ops = {
+    canFail = true,
+    disinfection = "any",     -- none, dressing, liquid, any
+    requireMirror = true,
+    mirrorRadius = 3,
+    skillWeight = 0.70,
+    successMult = 1.0,
+    painMult = 1.0,
+    stressMult = 1.0,
+    firstAidMin = { scrape = 1, extract = 0 },
+    firstAidRec = { scrape = 3, extract = 2 },
+    time = { scrape = 400, extract = 310 },
+    pain = {
+        scrape  = { initial = 15, burstHours = 1, sustained = 0,  sustainedHours = 0 },
+        extract = { initial = 90, burstHours = 2, sustained = 45, sustainedHours = 72 },
+    },
+    critSuccess = {
+        scrape  = { painMult = 0.0, timeMult = 0.0 },
+        extract = { painMult = 0.6, timeMult = 0.5 },
+    },
+    fail     = { initial = 15, burstHours = 0.5, sustained = 0,  sustainedHours = 0,  stress = 0.10 },
+    critFail = { initial = 60, burstHours = 1.5, sustained = 30, sustainedHours = 24, stress = 0.45 },
+}
+
+-- --------------------------------------------------------------- loading
+local function clamp(v, lo, hi)
+    if v < lo then return lo elseif v > hi then return hi end
+    return v
+end
+
+local STARTING = { "random", "random_pristine_fair", "random_healthy_bad", "random_poor_rotting",
+                   "pristine", "healthy", "fair", "poor", "bad", "rotting" }
+local DISINFECTION = { "none", "dressing", "liquid", "any" }
+local SPEEDS = { 0.5, 1.0, 1.5, 2.0, 3.0, 4.0 }
+
+function C.load()
+    local sv = SandboxVars and SandboxVars.BYDT
+    if not sv then return end
+    local function num(key, current)
+        local v = sv[key]
+        if type(v) == "number" then return v end
+        return current
+    end
+    local function bool(key, current)
+        if sv[key] == nil then return current end
+        return sv[key] == true
+    end
+
+    local first, step = num("DaysToFirstBadLevel", 2), num("DaysPerLevel", 1)
+    C.mouthDays = { first, first + step, first + step * 2, first + step * 3 }
+    C.mouthStateEnabled = bool("MouthStateEnabled", C.mouthStateEnabled)
+    C.mouthUnhappyMult = num("MouthStateUnhappiness", C.mouthUnhappyMult)
+    C.hygieneUnhappyMult = num("DentalHygieneUnhappiness", C.hygieneUnhappyMult)
+    C.painMult = num("DentalHygienePain", C.painMult)
+
+    C.efficiency.finger = num("FingerEfficiency", C.efficiency.finger)
+    C.efficiency.Toothbrush = num("ToothbrushEfficiency", C.efficiency.Toothbrush)
+    C.efficiency.Toothpaste = num("ToothpasteEfficiency", C.efficiency.Toothpaste)
+    local ratio = clamp(num("BrushToPasteWeightRatio", 70), 0, 100) / 100
+    local effMin, effMax = num("EffMinClamp", 0.5), num("EffMaxClamp", 1.2)
+    if effMax <= effMin then
+        print(string.format("[BYDT] EffMaxClamp (%.2f) must be above EffMinClamp (%.2f): using 0.50-1.20", effMax, effMin))
+        effMin, effMax = 0.5, 1.2
+    end
+    C.brushWeight, C.pasteWeight = ratio, 1 - ratio
+    C.effMin, C.effMax = effMin, effMax
+    C.waterBonus = num("WaterBonusAmount", C.waterBonus)
+    C.waterLitres = num("WaterPerBrushML", 50) / 1000
+    C.allowTaintedWater = bool("AllowTaintedWater", C.allowTaintedWater)
+    C.toothpasteUses = math.max(1, num("ToothpasteUses", C.toothpasteUses))
+    C.toothbrushUses = math.max(1, num("ToothbrushCondition", C.toothbrushUses))
+
+    C.brushesToAvoidDecline = num("MinBrushesForGoodDay", C.brushesToAvoidDecline)
+    C.rewardedBrushesPerDay = num("DailyBrushBonusLimit", C.rewardedBrushesPerDay)
+    C.brushCooldownHours = num("BrushBonusCooldownHours", C.brushCooldownHours)
+    C.streakCap = num("StreakCap", C.streakCap)
+    C.startingHygiene = STARTING[num("StartingHygiene", 2)] or C.startingHygiene
+
+    C.flossUses = math.max(1, num("FlossUses", C.flossUses))
+    C.flossGain = num("FlossGain", C.flossGain)
+    C.flossGainPerDay = num("FlossGainLimitPerDay", C.flossGainPerDay)
+
+    C.xp.brush = num("FirstAidXpBrush", C.xp.brush)
+    C.xp.floss = num("FirstAidXpFloss", C.xp.floss)
+    C.xp.scrape = num("FirstAidXpScrape", C.xp.scrape)
+    C.xp.extract = num("FirstAidXpExtract", C.xp.extract)
+
+    local cav = C.cavity
+    cav.enabled = bool("CavityEnabled", cav.enabled)
+    cav.threshold = num("DentalRiskThreshold", cav.threshold)
+    cav.checkHours = num("DentalRiskCheckHours", cav.checkHours)
+    cav.chance = num("DentalRiskChance", cav.chance)
+    cav.graceHours = num("CavityGraceHours", cav.graceHours)
+    cav.stageHours = num("DentalStageProgressHours", cav.stageHours)
+    C.totalTeeth = math.max(1, num("TotalTeeth", C.totalTeeth))
+    C.maxTeethLost = clamp(num("MaxTeethPulledOut", C.maxTeethLost), 0, C.totalTeeth)
+    C.startingTeethLost = clamp(num("StartingTeethPulled", C.startingTeethLost), 0, C.maxTeethLost)
+
+    local ph = C.phantom
+    ph.enabled = bool("PhantomEnabled", ph.enabled)
+    ph.chance = num("PhantomRiskChance", ph.chance)
+    ph.checkHours = num("PhantomRiskCheckHours", ph.checkHours)
+    ph.progressionMult = SPEEDS[num("PhantomProgressionSpeed", 1)] or ph.progressionMult
+    ph.peakMult = SPEEDS[num("PhantomPeakDuration", 3)] or ph.peakMult
+    ph.regressionMult = SPEEDS[num("PhantomRegressionSpeed", 2)] or ph.regressionMult
+
+    local inf = C.infection
+    inf.enabled = bool("InfectionEnabled", inf.enabled)
+    inf.threshold = num("InfectionThreshold", inf.threshold)
+    inf.chance = num("InfectionRiskChance", inf.chance)
+    inf.checkHours = num("InfectionRiskCheckHours", inf.checkHours)
+    inf.cycleHours = num("InfectionCycleHours", inf.cycleHours)
+    inf.clinicalNamesFirstAid = num("InfectionTermFirstAidLevel", inf.clinicalNamesFirstAid)
+    inf.antibioticsCooldownHours = num("InfectionAntibioticsCooldownHours", inf.antibioticsCooldownHours)
+    inf.cyclesBeforeDeath = num("InfectionCyclesBeforeDeath", inf.cyclesBeforeDeath)
+    inf.spreadCycles = num("InfectionSpreadCycles", inf.spreadCycles)
+    inf.critFailRiskMult = num("CritFailInfectionRisk", inf.critFailRiskMult)
+    inf.lethalLossMult = num("InfectionLethalLossMult", inf.lethalLossMult)
+    inf.painMult = num("InfectionPainIntensity", inf.painMult)
+    inf.unhappyMult = num("InfectionUnhappyIntensity", inf.unhappyMult)
+    inf.healAntibioticsMult = num("InfectionHealAntibiotics", inf.healAntibioticsMult)
+    inf.healGoodDayMult = num("InfectionHealGoodDay", inf.healGoodDayMult)
+
+    local ops = C.ops
+    ops.canFail = bool("OperationsCanFail", ops.canFail)
+    ops.disinfection = DISINFECTION[num("OpDisinfection", 4)] or ops.disinfection
+    ops.requireMirror = bool("OpRequireMirror", ops.requireMirror)
+    ops.mirrorRadius = num("OpMirrorSearchRadius", ops.mirrorRadius)
+    ops.skillWeight = clamp(num("OpSkillWeightPercent", 70) / 100, 0, 1)
+    ops.successMult = num("OpSuccessMult", ops.successMult)
+    ops.painMult = num("OpPainIntensity", ops.painMult)
+    ops.stressMult = num("OpFailStressIntensity", ops.stressMult)
+    ops.firstAidMin.scrape = num("OpScrapeFirstAidMin", ops.firstAidMin.scrape)
+    ops.firstAidRec.scrape = num("OpScrapeFirstAidRec", ops.firstAidRec.scrape)
+    ops.firstAidMin.extract = num("OpExtractFirstAidMin", ops.firstAidMin.extract)
+    ops.firstAidRec.extract = num("OpExtractFirstAidRec", ops.firstAidRec.extract)
+    ops.time.scrape = num("OpScrapeActionTime", ops.time.scrape)
+    ops.time.extract = num("OpExtractActionTime", ops.time.extract)
+end
+
+C.load()
+-- Sandbox values are only final once the save is loaded.
+Events.OnInitGlobalModData.Add(C.load)
+Events.OnGameStart.Add(C.load)
+if Events.OnServerStarted then Events.OnServerStarted.Add(C.load) end

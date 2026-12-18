@@ -4,12 +4,44 @@
       "name": "Brush Your Damn Teeth - Animations Only",
       "description": "Roleplay animations for brushing, flossing and checking your teeth. No gameplay impact, no new items, nothing is used up.",
       "version": "1.0.0",
-      "layers": ["1-animations"],
+      "layers": [
+        "1-animations"
+      ],
       "require": [],
-      "incompatible": ["BrushYourDamnTeeth", "BrushYourDamnTeethExperimental", "BYDTLight_AnimationsOnly", "BYDTLight_Variants"]
+      "incompatible": [
+        "BrushYourDamnTeeth",
+        "BrushYourDamnTeethExperimental",
+        "BYDTLight_AnimationsOnly",
+        "BYDTLight_Variants",
+        "BYDT_NoNewItems"
+      ]
+    },
+    "BYDT_NoNewItems": {
+      "name": "Brush Your Damn Teeth - No New Items",
+      "description": "Dental hygiene with only vanilla items: brush and floss to keep your teeth healthy, or deal with cavities, mouth infections and pulling your own teeth. Requires MoodleFramework.",
+      "version": "1.0.0",
+      "layers": [
+        "1-animations",
+        "2-hygiene"
+      ],
+      "require": [
+        "MoodleFramework"
+      ],
+      "incompatible": [
+        "BrushYourDamnTeeth",
+        "BrushYourDamnTeethExperimental",
+        "BYDTLight_AnimationsOnly",
+        "BYDTLight_Variants",
+        "BYDT_AnimationsOnly"
+      ]
     }
   },
   "pages": {
-    "BrushYourDamnTeeth_AnimationsOnly": ["BYDT_AnimationsOnly"]
+    "BrushYourDamnTeeth_AnimationsOnly": [
+      "BYDT_AnimationsOnly"
+    ],
+    "BrushYourDamnTeeth": [
+      "BYDT_NoNewItems"
+    ]
   }
 }

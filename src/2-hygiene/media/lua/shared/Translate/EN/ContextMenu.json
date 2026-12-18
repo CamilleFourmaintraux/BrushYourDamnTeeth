@@ -1,0 +1,17 @@
+{
+  "ContextMenu_BYDT_CheckTeethCar": "Check teeth in the car's mirror",
+  "ContextMenu_BYDT_Debug": "[BYDT] Debug",
+  "ContextMenu_BYDT_SetHygiene": "Set Dental Hygiene",
+  "ContextMenu_BYDT_SetMouthState": "Set Mouth State (moodle)",
+  "ContextMenu_BYDT_ResetFloss": "Reset Floss (allow today)",
+  "ContextMenu_BYDT_ResetBrush": "Reset Brush Data (streaks)",
+  "ContextMenu_BYDT_PrintAll": "Print All (console)",
+  "ContextMenu_BYDT_SetCavity": "Set Cavity Stage",
+  "ContextMenu_BYDT_SetTeethPulled": "Set Teeth Pulled Out",
+  "ContextMenu_BYDT_Scrape": "Scrape Tooth",
+  "ContextMenu_BYDT_Extract": "Extract Tooth",
+  "ContextMenu_BYDT_RemovePain": "Remove Pain",
+  "ContextMenu_BYDT_ResetCooldowns": "Reset Cooldowns (mouthwash & antibiotics)",
+  "ContextMenu_BYDT_SetInfection": "Set Mouth Infection Stage",
+  "ContextMenu_BYDT_SetPhantom": "Set Phantom Pain Stage"
+}

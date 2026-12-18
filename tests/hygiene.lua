@@ -1,0 +1,290 @@
+-- Runs the built No New Items mod's rules and server against a mock of the game API.
+-- Run after `python3 build.py`:  luajit tests/hygiene.lua
+local media = "dist/BrushYourDamnTeeth/Contents/mods/BYDT_NoNewItems/42/media/lua/"
+package.path = media .. "shared/?.lua;" .. media .. "server/?.lua;" .. package.path
+
+local failures = 0
+local function check(cond, what)
+    if not cond then failures = failures + 1; print("FAIL: " .. what) end
+end
+local function near(a, b) return math.abs(a - b) < 1e-6 end
+local function list(t) return { size = function() return #t end, get = function(_, i) return t[i + 1] end } end
+
+-- ------------------------------------------------------------ game mock
+local hours, nights = 100, 4
+local randValue = 0
+local mp = false
+local sent, synced = {}, {}
+local function noop() end
+local events = {}
+Events = setmetatable({}, { __index = function(_, name)
+    return { Add = function(f) events[name] = events[name] or {}; table.insert(events[name], f) end }
+end })
+getGameTime = function() return { getWorldAgeHours = function() return hours end,
+                                  getNightsSurvived = function() return nights end } end
+ZombRand = function(a, b)
+    if b == nil then return 0 end
+    return math.floor(randValue * (b - a)) + a
+end
+isClient = function() return false end
+isServer = function() return mp end
+isMultiplayer = function() return mp end
+getDebug = function() return true end
+SandboxVars = { BYDT = {} }
+sendServerCommand = function(player, module, command, args) table.insert(sent, { command, args }) end
+syncPlayerStats = function(_, mask) table.insert(synced, mask) end
+syncBodyPart = function() table.insert(synced, "body") end
+sendRemoveItemFromContainer = noop
+sendAddItemToContainer = noop
+addXp = noop
+CharacterStat = { UNHAPPINESS = { name = "unhappy", getMaximumValue = function() return 100 end },
+                  STRESS = { name = "stress", getMaximumValue = function() return 1 end } }
+CharacterStat.ORDERED_STATS = { CharacterStat.STRESS, CharacterStat.UNHAPPINESS }
+BodyPartType = { Head = "Head", Torso_Upper = "Torso", ToIndex = function(p) return p == "Head" and 0 or 1 end }
+Perks = { Doctor = "Doctor" }
+Fluid = { Water = "Water", TaintedWater = "TaintedWater" }
+instanceof = function() return false end
+getCell = function() return { getGridSquare = function() return nil end } end
+
+local function item(kind, fields)
+    local it = { kind = kind, id = math.random(1, 1e6), cond = 60, condMax = 60, uses = 1 }
+    for k, v in pairs(fields or {}) do it[k] = v end
+    function it:getID() return self.id end
+    function it:getType() return self.kind end
+    function it:getCurrentUsesFloat() return self.uses end
+    function it:setUsedDelta(v) self.uses = v end
+    function it:getUseDelta() return 0.2 end
+    function it:getCondition() return self.cond end
+    function it:getConditionMax() return self.condMax end
+    function it:setCondition(v) self.cond = v end
+    function it:syncItemFields() self.synced = true end
+    function it:getContainer() return self.container end
+    return it
+end
+
+local function newPlayer()
+    local p = { md = {}, items = {}, unhappy = 0, stress = 0, pain = 0, firstAid = 0 }
+    local inv = { owner = p }
+    function inv:getItemWithIDRecursiv(id)
+        for _, it in ipairs(p.items) do if it.id == id then return it end end
+    end
+    function inv:Remove(it)
+        for i, x in ipairs(p.items) do if x == it then table.remove(p.items, i) end end
+        it.container = nil
+    end
+    function inv:AddItem(t) local it = item(t); it.container = inv; table.insert(p.items, it); return it end
+    function inv:getItems() return list(p.items) end
+    p.inv = inv
+    local head = {}
+    function head:getAdditionalPain() return p.pain end
+    function head:setAdditionalPain(v) p.pain = v end
+    local stats = {}
+    function stats:add(stat, v) if stat == CharacterStat.STRESS then p.stress = p.stress + v else p.unhappy = p.unhappy + v end end
+    function stats:get(stat) return stat == CharacterStat.STRESS and p.stress or p.unhappy end
+    function p:getModData() return self.md end
+    function p:getInventory() return inv end
+    function p:getStats() return stats end
+    function p:getBodyDamage() return { getBodyPart = function() return head end } end
+    function p:getPerkLevel() return self.firstAid end
+    function p:getCurrentSquare() return nil end
+    function p:getXp() return { AddXP = noop } end
+    function p:isDead() return false end
+    function p:Kill() self.killed = true end
+    return p
+end
+function newPlayer_give(p, kind, fields)
+    local it = item(kind, fields); it.container = p.inv; table.insert(p.items, it); return it
+end
+
+local onlinePlayers = {}
+IsoPlayer = { getPlayers = function() return list(onlinePlayers) end }
+getOnlinePlayers = function() return list(onlinePlayers) end
+
+require "BYDT_Config"
+require "BYDT_Rules"
+require "BYDT_Server"
+require "BYDT_ServerTicks"
+local R, C, S = BYDT.Rules, BYDT.Config, BYDT.Server
+local notes = {}
+BYDT.Client = { receive = function(_, command, args)
+    if command == "note" then table.insert(notes, args.key) end
+end }
+local function fire(name) for _, f in ipairs(events[name] or {}) do f() end end
+local function seq(values) local i = 0; return function() i = i + 1; return values[i] or values[#values] end end
+
+-- ------------------------------------------------------------ fairness rules
+-- Risk is proportional to how far below the threshold hygiene is.
+check(near(R.riskChance(0.15, 0.5, 0.0), 0.15), "full risk at hygiene 0")
+check(near(R.riskChance(0.15, 0.5, 0.25), 0.075), "half risk halfway to the threshold")
+check(R.riskChance(0.15, 0.5, 0.49) < 0.01, "almost no risk just below the threshold")
+check(R.riskChance(0.15, 0.5, 0.5) == 0, "no risk at the threshold")
+
+do -- grace period after a treatment, and the check timer restarts from the treatment
+    local d = {}
+    R.init(d, 0, 0, function() return 0 end)
+    d.dentalHygiene = 0
+    d.cavityStage, d.cavityStageTime = 1, 0
+    R.clearCavity(d, 10)
+    check(d.cavityGraceUntil == 10 + 72, "grace period starts at the treatment")
+    check(d.lastDentalCheck == 10, "dental check timer reset by the treatment")
+    check(not R.cavityRisk(d, 50, function() return 0 end), "no cavity during the grace period")
+    check(R.cavityRisk(d, 83, function() return 0 end), "cavities possible again after the grace period")
+    R.extractTooth(d, 100)
+    check(d.teethPulled == 1 and d.cavityStage == 0 and d.cavityGraceUntil == 172, "extraction also gives a grace period")
+end
+
+do -- daily rating: two brushes on two days in a row raise hygiene, skipping days lowers it
+    local d = {}
+    R.init(d, 0, 0, function() return 0.5 end)
+    d.dentalHygiene = 0.5
+    for day = 1, 3 do
+        R.brush(d, day * 24 - 20, 1.0); R.brush(d, day * 24 - 10, 1.0)
+        R.rollover(d, day)
+    end
+    check(d.dentalHygiene > 0.5 and d.hygieneTrend == 1, "good days improve hygiene and set the trend")
+    local before = d.dentalHygiene
+    d.worstLevelToday = 3
+    R.rollover(d, 4)
+    check(d.dentalHygiene < before and d.hygieneTrend == -1, "a bad day lowers hygiene and the trend")
+    local h = d.dentalHygiene
+    R.rollover(d, 7) -- two skipped days are rated as days without brushing
+    check(d.dentalHygiene < h, "skipped days lower hygiene")
+end
+
+do -- rewarded brushes: cooldown and daily limit
+    local d = {}
+    R.init(d, 0, 0, function() return 0.5 end)
+    check(R.canReward(d, 1), "first brush is rewarded")
+    R.brush(d, 1, 1)
+    check(not R.canReward(d, 2), "brush cooldown")
+    R.brush(d, 6, 1); R.brush(d, 11, 1)
+    check(not R.canReward(d, 16), "daily limit")
+end
+
+do -- operation pain: a short burst without sustained pain still hurts until it ends
+    local d = {}
+    R.init(d, 0, 0, function() return 0.5 end)
+    d.cavityStage = 1
+    R.applyOp(d, "scrape", "success", 10)
+    check(R.painTarget(d, 10.5) >= 15, "scrape burst pain lasts its hour")
+    check(R.painTarget(d, 11.5) < 15, "scrape pain is gone after the burst")
+end
+
+do -- infection: without antibiotics a severe infection can't heal past the cap
+    local d = {}
+    R.init(d, 0, 0, function() return 0.5 end)
+    R.setInfection(d, 3, 0)
+    for _ = 1, 50 do R.infectionDay(d, true) end
+    check(d.infectionHealing <= C.infection.capWithoutAntibiotics + 1e-9, "severe infection capped without antibiotics")
+    check(R.antibiotics(d, 1) == "effective", "first dose is effective")
+    check(R.antibiotics(d, 2) == "ineffective", "second dose too soon")
+    check(R.antibiotics(d, 6) == "effective", "dose after cooldown")
+    check(R.infectionProgress(d, 6, function() return 0.5 end) == "improved", "healing regresses the infection")
+    check(d.infectionStage == 2, "severe -> moderate")
+end
+
+-- ------------------------------------------------------------ server, single player
+local p = newPlayer()
+onlinePlayers = { p }
+S.hello(p)
+local d = S.data(p)
+check(d.initialized and d.dentalHygiene >= 0.6, "character initialised with a starting hygiene")
+
+local paste = newPlayer_give(p, "Toothpaste", { uses = 0.015 })
+local brush = newPlayer_give(p, "Toothbrush", { cond = 4 })
+notes = {}
+S.brush(p, { paste = paste.id, brush = brush.id })
+check(near(paste.uses, 0.005), "a brush uses 1/100 of the tube")
+check(brush.cond == 2, "a brush wears the toothbrush by ConditionMax/30")
+check(d.rewardedBrushesToday == 1 and #notes == 0, "first brush rewarded silently")
+hours = hours + 5
+S.brush(p, { paste = paste.id, brush = brush.id })
+check(p.inv:getItemWithIDRecursiv(paste.id) == nil, "an empty tube is removed")
+check(p.inv:getItemWithIDRecursiv(brush.id) == nil, "a worn-out toothbrush is removed")
+
+local paste2 = newPlayer_give(p, "Toothpaste")
+S.brush(p, { paste = paste2.id })
+check(notes[#notes] == "UI_BYDT_Brush_NoEffect", "brushing again too soon says it did nothing")
+
+local floss = newPlayer_give(p, "DentalFloss")
+notes = {}
+S.floss(p, { floss = floss.id })
+check(notes[1] == "UI_BYDT_Floss_Done" and near(floss.uses, 1 - 1 / 15), "floss helps once and uses 1/15")
+S.floss(p, { floss = floss.id })
+check(notes[2] == "UI_BYDT_Floss_NoEffect", "floss limited per day")
+
+-- Operations are decided by the server, with its own checks.
+d.cavityStage, d.cavityStageTime = 2, hours
+local pliers = newPlayer_give(p, "Pliers")
+notes = {}
+S.op(p, { op = "scrape", tool = pliers.id })
+check(notes[1] == "Tooltip_BYDT_Op_WrongStage", "no scraping a stage 2 cavity")
+S.op(p, { op = "extract", tool = pliers.id })
+check(notes[2] == "Tooltip_BYDT_Op_NeedDisinfectant", "extraction needs a disinfectant by default")
+local wipes = newPlayer_give(p, "AlcoholWipes")
+randValue = 0.99
+S.op(p, { op = "extract", tool = pliers.id, disinfection = wipes.id })
+check(d.teethPulled == 1 and d.cavityStage == 0, "extraction with first aid 0 can succeed (recommended level 2)")
+check(d.cavityGraceUntil == hours + 72, "extraction starts the grace period")
+check(p.pain >= 90, "extraction hurts")
+
+local rag = newPlayer_give(p, "AlcoholRippedSheets")
+d.cavityStage = 1
+p.firstAid = 0
+notes = {}
+S.op(p, { op = "scrape", tool = pliers.id, disinfection = rag.id })
+check(notes[1] == "Tooltip_BYDT_Op_NeedFirstAid", "scraping needs First Aid 1")
+
+-- Ticks: an untreated cavity hurts every minute, unhappiness builds every 10 minutes.
+p.pain = 0
+d.opPainBurstUntil, d.opPainSustainedUntil = nil, nil
+fire("EveryOneMinute")
+check(p.pain == 12, "an early cavity hurts")
+d.dentalHygiene = 0.05
+local before = p.unhappy
+fire("EveryTenMinutes")
+check(p.unhappy > before, "rotting teeth make the character unhappy")
+
+-- Daily rollover tells the player when hygiene changes.
+notes = {}
+d.worstLevelToday = 4
+nights = nights + 1
+fire("EveryHours")
+check(notes[1] == "UI_BYDT_Rollover_worse", "the player hears that their teeth got worse")
+
+-- Time away from the server doesn't count.
+d.lastSeen = hours
+local brushedAt = d.lastBrushTime
+hours = hours + 48
+S.hello(p)
+check(near(d.lastBrushTime, brushedAt + 48), "offline time is not counted")
+
+-- ------------------------------------------------------------ server, multiplayer
+mp = true
+sent, synced = {}, {}
+local paste3 = newPlayer_give(p, "Toothpaste")
+hours = hours + 10
+S.brush(p, { paste = paste3.id })
+check(paste3.synced, "item changes are synced to clients")
+local gotState = false
+for _, s in ipairs(sent) do if s[1] == "state" then gotState = true end end
+check(gotState, "the new state is sent to the client")
+p.pain = 0
+fire("EveryOneMinute")
+local bodySynced = false
+for _, m in ipairs(synced) do if m == "body" then bodySynced = true end end
+check(bodySynced, "head pain is synced")
+p.unhappy = 0
+fire("EveryTenMinutes")
+local stat = nil
+for _, m in ipairs(synced) do if type(m) == "number" then stat = m end end
+check(stat == 2, "unhappiness synced with its own stat bit")
+
+-- Admin-only debug commands.
+p.getRole = function() return { hasCapability = function() return false end } end
+Capability = { AddItem = "AddItem" }
+local h = d.dentalHygiene
+S.debug(p, { what = "hygiene", value = 1 })
+check(d.dentalHygiene == h, "players without rights can't use debug commands")
+
+if failures == 0 then print("hygiene: all checks passed") else os.exit(1) end

@@ -1,0 +1,10 @@
+{
+  "Tooltip_BYDT_Op_WrongStage": "Diese Behandlung passt nicht zur aktuellen Karies.",
+  "Tooltip_BYDT_Op_NeedFirstAid": "Deine Erste-Hilfe-Fertigkeit ist zu niedrig, um das zu versuchen. Eine höhere Fertigkeit erhöht außerdem die Erfolgschance.",
+  "Tooltip_BYDT_Op_NeedTool": "Du hast nicht das richtige Werkzeug für diesen Eingriff.",
+  "Tooltip_BYDT_Op_NeedDisinfectant": "Du brauchst etwas zum Desinfizieren: einen desinfizierten Lappen, mit Alkohol getränkte Wattebäusche, Alkoholtücher oder eine Flasche Desinfektionsmittel oder starken Alkohol.",
+  "Tooltip_BYDT_Op_NeedSterileDressing": "Du brauchst einen desinfizierten Lappen, mit Alkohol getränkte Wattebäusche oder Alkoholtücher.",
+  "Tooltip_BYDT_Op_NeedLiquidAntiseptic": "Du brauchst ein flüssiges Antiseptikum: eine Flasche Desinfektionsmittel oder starken Alkohol.",
+  "Tooltip_BYDT_Op_NeedMirror": "Du brauchst einen Spiegel, um zu sehen, was du tust: Stell dich vor einen, setz dich in ein Auto oder trag einen bei dir.",
+  "Tooltip_BYDT_Op_NeedLight": "Es ist zu dunkel. Du brauchst mehr Licht dafür."
+}

@@ -1,0 +1,10 @@
+{
+  "Tooltip_BYDT_Op_WrongStage": "Este tratamiento no se aplica a la caries actual.",
+  "Tooltip_BYDT_Op_NeedFirstAid": "Tu habilidad de Primeros auxilios es demasiado baja para intentarlo. Una habilidad mayor también aumenta las probabilidades de éxito.",
+  "Tooltip_BYDT_Op_NeedTool": "No tienes la herramienta adecuada para este procedimiento.",
+  "Tooltip_BYDT_Op_NeedDisinfectant": "Necesitas algo para desinfectar: un trapo desinfectado, bolas de algodón con alcohol, toallitas con alcohol o una botella de desinfectante o de alcohol fuerte.",
+  "Tooltip_BYDT_Op_NeedSterileDressing": "Necesitas un trapo desinfectado, bolas de algodón empapadas en alcohol o toallitas con alcohol.",
+  "Tooltip_BYDT_Op_NeedLiquidAntiseptic": "Necesitas un antiséptico líquido: una botella de desinfectante o de alcohol fuerte.",
+  "Tooltip_BYDT_Op_NeedMirror": "Necesitas un espejo para ver lo que haces: ponte cerca de uno, siéntate en un coche o lleva uno encima.",
+  "Tooltip_BYDT_Op_NeedLight": "Está demasiado oscuro. Necesitas más luz para esto."
+}

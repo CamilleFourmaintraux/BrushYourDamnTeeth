@@ -1,0 +1,17 @@
+{
+  "ContextMenu_BYDT_CheckTeethCar": "Zähne im Autospiegel prüfen",
+  "ContextMenu_BYDT_Debug": "[BYDT] Debug",
+  "ContextMenu_BYDT_SetHygiene": "Zahnhygiene festlegen",
+  "ContextMenu_BYDT_SetMouthState": "Mundzustand festlegen (Moodle)",
+  "ContextMenu_BYDT_ResetFloss": "Zahnseide zurücksetzen (heute erlauben)",
+  "ContextMenu_BYDT_ResetBrush": "Putzdaten zurücksetzen (Serien)",
+  "ContextMenu_BYDT_PrintAll": "Alles ausgeben (Konsole)",
+  "ContextMenu_BYDT_SetCavity": "Kariesstufe festlegen",
+  "ContextMenu_BYDT_SetTeethPulled": "Gezogene Zähne festlegen",
+  "ContextMenu_BYDT_Scrape": "Zahn auskratzen",
+  "ContextMenu_BYDT_Extract": "Zahn ziehen",
+  "ContextMenu_BYDT_RemovePain": "Schmerz entfernen",
+  "ContextMenu_BYDT_ResetCooldowns": "Abklingzeiten zurücksetzen (Mundspülung & Antibiotika)",
+  "ContextMenu_BYDT_SetInfection": "Stufe der Mundinfektion festlegen",
+  "ContextMenu_BYDT_SetPhantom": "Stufe der Phantomschmerzen festlegen"
+}

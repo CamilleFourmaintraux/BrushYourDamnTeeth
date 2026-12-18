@@ -1,0 +1,10 @@
+{
+  "Tooltip_BYDT_Op_WrongStage": "Questo trattamento non è adatto alla carie attuale.",
+  "Tooltip_BYDT_Op_NeedFirstAid": "La tua abilità di Primo soccorso è troppo bassa per tentarlo. Un'abilità più alta aumenta anche le probabilità di successo.",
+  "Tooltip_BYDT_Op_NeedTool": "Non hai lo strumento giusto per questa procedura.",
+  "Tooltip_BYDT_Op_NeedDisinfectant": "Ti serve qualcosa per disinfettare: uno straccio disinfettato, batuffoli di cotone imbevuti d'alcol, salviette all'alcol o una bottiglia di disinfettante o di superalcolico.",
+  "Tooltip_BYDT_Op_NeedSterileDressing": "Ti serve uno straccio disinfettato, batuffoli di cotone imbevuti d'alcol o salviette all'alcol.",
+  "Tooltip_BYDT_Op_NeedLiquidAntiseptic": "Ti serve un antisettico liquido: una bottiglia di disinfettante o di superalcolico.",
+  "Tooltip_BYDT_Op_NeedMirror": "Ti serve uno specchio per vedere cosa stai facendo: mettiti vicino a uno, siediti in un'auto o portane uno con te.",
+  "Tooltip_BYDT_Op_NeedLight": "È troppo buio. Ti serve più luce per farlo."
+}

@@ -1,0 +1,17 @@
+{
+  "ContextMenu_BYDT_CheckTeethCar": "Revisar los dientes en el espejo del coche",
+  "ContextMenu_BYDT_Debug": "[BYDT] Depuración",
+  "ContextMenu_BYDT_SetHygiene": "Establecer higiene dental",
+  "ContextMenu_BYDT_SetMouthState": "Establecer estado de la boca (moodle)",
+  "ContextMenu_BYDT_ResetFloss": "Reiniciar hilo dental (permitir hoy)",
+  "ContextMenu_BYDT_ResetBrush": "Reiniciar datos de cepillado (rachas)",
+  "ContextMenu_BYDT_PrintAll": "Imprimir todo (consola)",
+  "ContextMenu_BYDT_SetCavity": "Establecer fase de la caries",
+  "ContextMenu_BYDT_SetTeethPulled": "Establecer dientes extraídos",
+  "ContextMenu_BYDT_Scrape": "Raspar diente",
+  "ContextMenu_BYDT_Extract": "Extraer diente",
+  "ContextMenu_BYDT_RemovePain": "Quitar dolor",
+  "ContextMenu_BYDT_ResetCooldowns": "Reiniciar tiempos de espera (enjuague bucal y antibióticos)",
+  "ContextMenu_BYDT_SetInfection": "Establecer fase de la infección bucal",
+  "ContextMenu_BYDT_SetPhantom": "Establecer fase del dolor fantasma"
+}

@@ -1,0 +1,859 @@
+VERSION = 1,
+
+option BYDT.StartingHygiene
+{
+    type = enum,
+    numValues = 10,
+    default = 2,
+    page = BYDT_General,
+    translation = BYDT_StartingHygiene,
+    valueTranslation = BYDT_StartingHygiene_Values,
+}
+
+option BYDT.MouthStateEnabled
+{
+    type = boolean,
+    default = true,
+    page = BYDT_General,
+    translation = BYDT_MouthStateEnabled,
+}
+
+option BYDT.BrushToPasteWeightRatio
+{
+    type = integer,
+    min = 0,
+    max = 100,
+    default = 70,
+    page = BYDT_General,
+    translation = BYDT_BrushToPasteWeightRatio,
+}
+
+option BYDT.WaterBonusAmount
+{
+    type = double,
+    min = 0.0,
+    max = 0.5,
+    default = 0.1,
+    page = BYDT_General,
+    translation = BYDT_WaterBonusAmount,
+}
+
+option BYDT.AllowTaintedWater
+{
+    type = boolean,
+    default = false,
+    page = BYDT_General,
+    translation = BYDT_AllowTaintedWater,
+}
+
+option BYDT.WaterPerBrushML
+{
+    type = integer,
+    min = 0,
+    max = 1000,
+    default = 50,
+    page = BYDT_General,
+    translation = BYDT_WaterPerBrushML,
+}
+
+option BYDT.StartingTeethPulled
+{
+    type = integer,
+    min = 0,
+    max = 500,
+    default = 0,
+    page = BYDT_General,
+    translation = BYDT_StartingTeethPulled,
+}
+
+option BYDT.MouthStateUnhappiness
+{
+    type = double,
+    min = 0.0,
+    max = 5.0,
+    default = 1.0,
+    page = BYDT_General,
+    translation = BYDT_MouthStateUnhappiness,
+}
+
+option BYDT.DentalHygieneUnhappiness
+{
+    type = double,
+    min = 0.0,
+    max = 5.0,
+    default = 1.0,
+    page = BYDT_General,
+    translation = BYDT_DentalHygieneUnhappiness,
+}
+
+option BYDT.DentalHygienePain
+{
+    type = double,
+    min = 0.0,
+    max = 5.0,
+    default = 1.0,
+    page = BYDT_General,
+    translation = BYDT_DentalHygienePain,
+}
+
+option BYDT.CavityEnabled
+{
+    type = boolean,
+    default = true,
+    page = BYDT_DentalProblems,
+    translation = BYDT_CavityEnabled,
+}
+
+option BYDT.CavityGraceHours
+{
+    type = integer,
+    min = 0,
+    max = 720,
+    default = 72,
+    page = BYDT_DentalProblems,
+    translation = BYDT_CavityGraceHours,
+}
+
+option BYDT.DentalRiskThreshold
+{
+    type = double,
+    min = 0.0,
+    max = 1.0,
+    default = 0.5,
+    page = BYDT_DentalProblems,
+    translation = BYDT_DentalRiskThreshold,
+}
+
+option BYDT.DentalStageProgressHours
+{
+    type = integer,
+    min = 1,
+    max = 720,
+    default = 96,
+    page = BYDT_DentalProblems,
+    translation = BYDT_DentalStageProgressHours,
+}
+
+option BYDT.MaxTeethPulledOut
+{
+    type = integer,
+    min = 0,
+    max = 500,
+    default = 32,
+    page = BYDT_DentalProblems,
+    translation = BYDT_MaxTeethPulledOut,
+}
+
+option BYDT.PhantomEnabled
+{
+    type = boolean,
+    default = true,
+    page = BYDT_DentalProblems,
+    translation = BYDT_PhantomEnabled,
+}
+
+option BYDT.PhantomProgressionSpeed
+{
+    type = enum,
+    numValues = 6,
+    default = 1,
+    page = BYDT_DentalProblems,
+    translation = BYDT_PhantomProgressionSpeed,
+    valueTranslation = BYDT_PhantomSpeed_Values,
+}
+
+option BYDT.PhantomPeakDuration
+{
+    type = enum,
+    numValues = 6,
+    default = 3,
+    page = BYDT_DentalProblems,
+    translation = BYDT_PhantomPeakDuration,
+    valueTranslation = BYDT_PhantomPeak_Values,
+}
+
+option BYDT.PhantomRegressionSpeed
+{
+    type = enum,
+    numValues = 6,
+    default = 2,
+    page = BYDT_DentalProblems,
+    translation = BYDT_PhantomRegressionSpeed,
+    valueTranslation = BYDT_PhantomSpeed_Values,
+}
+
+option BYDT.InfectionEnabled
+{
+    type = boolean,
+    default = true,
+    page = BYDT_DentalProblems,
+    translation = BYDT_InfectionEnabled,
+}
+
+option BYDT.InfectionThreshold
+{
+    type = double,
+    min = 0.0,
+    max = 1.0,
+    default = 0.3,
+    page = BYDT_DentalProblems,
+    translation = BYDT_InfectionThreshold,
+}
+
+option BYDT.InfectionCycleHours
+{
+    type = integer,
+    min = 1,
+    max = 720,
+    default = 96,
+    page = BYDT_DentalProblems,
+    translation = BYDT_InfectionCycleHours,
+}
+
+option BYDT.InfectionTermFirstAidLevel
+{
+    type = integer,
+    min = 0,
+    max = 10,
+    default = 4,
+    page = BYDT_DentalProblems,
+    translation = BYDT_InfectionTermFirstAidLevel,
+}
+
+option BYDT.InfectionCyclesBeforeDeath
+{
+    type = integer,
+    min = -1,
+    max = 100,
+    default = -1,
+    page = BYDT_DentalProblems,
+    translation = BYDT_InfectionCyclesBeforeDeath,
+}
+
+option BYDT.InfectionSpreadCycles
+{
+    type = integer,
+    min = 0,
+    max = 100,
+    default = 1,
+    page = BYDT_DentalProblems,
+    translation = BYDT_InfectionSpreadCycles,
+}
+
+option BYDT.InfectionPainIntensity
+{
+    type = double,
+    min = 0.0,
+    max = 5.0,
+    default = 1.0,
+    page = BYDT_DentalProblems,
+    translation = BYDT_InfectionPainIntensity,
+}
+
+option BYDT.InfectionHealAntibiotics
+{
+    type = double,
+    min = 0.0,
+    max = 5.0,
+    default = 1.0,
+    page = BYDT_DentalProblems,
+    translation = BYDT_InfectionHealAntibiotics,
+}
+
+option BYDT.InfectionHealGoodDay
+{
+    type = double,
+    min = 0.0,
+    max = 5.0,
+    default = 1.0,
+    page = BYDT_DentalProblems,
+    translation = BYDT_InfectionHealGoodDay,
+}
+
+option BYDT.DentalRiskChance
+{
+    type = double,
+    min = 0.0,
+    max = 1.0,
+    default = 0.15,
+    page = BYDT_DentalProblemsAdvanced,
+    translation = BYDT_DentalRiskChance,
+}
+
+option BYDT.DentalRiskCheckHours
+{
+    type = integer,
+    min = 1,
+    max = 168,
+    default = 6,
+    page = BYDT_DentalProblemsAdvanced,
+    translation = BYDT_DentalRiskCheckHours,
+}
+
+option BYDT.InfectionRiskChance
+{
+    type = double,
+    min = 0.0,
+    max = 1.0,
+    default = 0.10,
+    page = BYDT_DentalProblemsAdvanced,
+    translation = BYDT_InfectionRiskChance,
+}
+
+option BYDT.InfectionRiskCheckHours
+{
+    type = integer,
+    min = 1,
+    max = 168,
+    default = 6,
+    page = BYDT_DentalProblemsAdvanced,
+    translation = BYDT_InfectionRiskCheckHours,
+}
+
+option BYDT.PhantomRiskChance
+{
+    type = double,
+    min = 0.0,
+    max = 1.0,
+    default = 0.10,
+    page = BYDT_DentalProblemsAdvanced,
+    translation = BYDT_PhantomRiskChance,
+}
+
+option BYDT.PhantomRiskCheckHours
+{
+    type = integer,
+    min = 1,
+    max = 168,
+    default = 6,
+    page = BYDT_DentalProblemsAdvanced,
+    translation = BYDT_PhantomRiskCheckHours,
+}
+
+option BYDT.InfectionAntibioticsCooldownHours
+{
+    type = integer,
+    min = 0,
+    max = 168,
+    default = 4,
+    page = BYDT_DentalProblemsAdvanced,
+    translation = BYDT_InfectionAntibioticsCooldownHours,
+}
+
+option BYDT.CritFailInfectionRisk
+{
+    type = double,
+    min = 0.0,
+    max = 5.0,
+    default = 1.0,
+    page = BYDT_DentalProblemsAdvanced,
+    translation = BYDT_CritFailInfectionRisk,
+}
+
+option BYDT.InfectionLethalLossMult
+{
+    type = double,
+    min = 0.0,
+    max = 5.0,
+    default = 1.0,
+    page = BYDT_DentalProblemsAdvanced,
+    translation = BYDT_InfectionLethalLossMult,
+}
+
+option BYDT.InfectionUnhappyIntensity
+{
+    type = double,
+    min = 0.0,
+    max = 5.0,
+    default = 1.0,
+    page = BYDT_DentalProblemsAdvanced,
+    translation = BYDT_InfectionUnhappyIntensity,
+}
+
+option BYDT.TotalTeeth
+{
+    type = integer,
+    min = 1,
+    max = 500,
+    default = 32,
+    page = BYDT_DentalProblemsAdvanced,
+    translation = BYDT_TotalTeeth,
+}
+
+option BYDT.OperationsCanFail
+{
+    type = boolean,
+    default = true,
+    page = BYDT_Operations,
+    translation = BYDT_OperationsCanFail,
+}
+
+option BYDT.OpDisinfection
+{
+    type = enum,
+    numValues = 4,
+    default = 4,
+    page = BYDT_Operations,
+    translation = BYDT_OpDisinfection,
+    valueTranslation = BYDT_OpDisinfection_Values,
+}
+
+option BYDT.OpRequireMirror
+{
+    type = boolean,
+    default = true,
+    page = BYDT_Operations,
+    translation = BYDT_OpRequireMirror,
+}
+
+option BYDT.OpMirrorSearchRadius
+{
+    type = integer,
+    min = 0,
+    max = 10,
+    default = 3,
+    page = BYDT_Operations,
+    translation = BYDT_OpMirrorSearchRadius,
+}
+
+option BYDT.OpSkillWeightPercent
+{
+    type = integer,
+    min = 0,
+    max = 100,
+    default = 70,
+    page = BYDT_Operations,
+    translation = BYDT_OpSkillWeightPercent,
+}
+
+option BYDT.OpSuccessMult
+{
+    type = double,
+    min = 0.0,
+    max = 3.0,
+    default = 1.0,
+    page = BYDT_Operations,
+    translation = BYDT_OpSuccessMult,
+}
+
+option BYDT.OpPainIntensity
+{
+    type = double,
+    min = 0.0,
+    max = 5.0,
+    default = 1.0,
+    page = BYDT_Operations,
+    translation = BYDT_OpPainIntensity,
+}
+
+option BYDT.OpFailStressIntensity
+{
+    type = double,
+    min = 0.0,
+    max = 5.0,
+    default = 1.0,
+    page = BYDT_Operations,
+    translation = BYDT_OpFailStressIntensity,
+}
+
+option BYDT.OpScrapeFirstAidMin
+{
+    type = integer,
+    min = 0,
+    max = 10,
+    default = 1,
+    page = BYDT_Operations,
+    translation = BYDT_OpScrapeFirstAidMin,
+}
+
+option BYDT.OpScrapeFirstAidRec
+{
+    type = integer,
+    min = 0,
+    max = 10,
+    default = 3,
+    page = BYDT_Operations,
+    translation = BYDT_OpScrapeFirstAidRec,
+}
+
+option BYDT.OpExtractFirstAidMin
+{
+    type = integer,
+    min = 0,
+    max = 10,
+    default = 0,
+    page = BYDT_Operations,
+    translation = BYDT_OpExtractFirstAidMin,
+}
+
+option BYDT.OpExtractFirstAidRec
+{
+    type = integer,
+    min = 0,
+    max = 10,
+    default = 2,
+    page = BYDT_Operations,
+    translation = BYDT_OpExtractFirstAidRec,
+}
+
+option BYDT.ToothbrushCondition
+{
+    type = integer,
+    min = 1,
+    max = 1000,
+    default = 30,
+    page = BYDT_Durability,
+    translation = BYDT_ToothbrushCondition,
+}
+
+option BYDT.ToothbrushHouseCondMin
+{
+    type = integer, min = 1, max = 100, default = 30,
+    page = BYDT_Durability, translation = BYDT_ToothbrushHouseCondMin,
+}
+
+option BYDT.ToothbrushHouseCondMax
+{
+    type = integer, min = 1, max = 100, default = 90,
+    page = BYDT_Durability, translation = BYDT_ToothbrushHouseCondMax,
+}
+
+option BYDT.ToothbrushTrashCondMin
+{
+    type = integer, min = 1, max = 100, default = 1,
+    page = BYDT_Durability, translation = BYDT_ToothbrushTrashCondMin,
+}
+
+option BYDT.ToothbrushTrashCondMax
+{
+    type = integer, min = 1, max = 100, default = 10,
+    page = BYDT_Durability, translation = BYDT_ToothbrushTrashCondMax,
+}
+
+option BYDT.ToothpasteUses
+{
+    type = integer,
+    min = 1,
+    max = 1000,
+    default = 100,
+    page = BYDT_Durability,
+    translation = BYDT_ToothpasteUses,
+}
+
+option BYDT.ToothpasteHouseUsageMin
+{
+    type = integer, min = 1, max = 100, default = 30,
+    page = BYDT_Durability, translation = BYDT_ToothpasteHouseUsageMin,
+}
+
+option BYDT.ToothpasteHouseUsageMax
+{
+    type = integer, min = 1, max = 100, default = 90,
+    page = BYDT_Durability, translation = BYDT_ToothpasteHouseUsageMax,
+}
+
+option BYDT.ToothpasteTrashUsageMin
+{
+    type = integer, min = 1, max = 100, default = 1,
+    page = BYDT_Durability, translation = BYDT_ToothpasteTrashUsageMin,
+}
+
+option BYDT.ToothpasteTrashUsageMax
+{
+    type = integer, min = 1, max = 100, default = 10,
+    page = BYDT_Durability, translation = BYDT_ToothpasteTrashUsageMax,
+}
+
+option BYDT.FlossUses
+{
+    type = integer,
+    min = 1,
+    max = 1000,
+    default = 15,
+    page = BYDT_Durability,
+    translation = BYDT_FlossUses,
+}
+
+option BYDT.DentalFlossHouseUsageMin
+{
+    type = integer, min = 1, max = 100, default = 30,
+    page = BYDT_Durability, translation = BYDT_DentalFlossHouseUsageMin,
+}
+
+option BYDT.DentalFlossHouseUsageMax
+{
+    type = integer, min = 1, max = 100, default = 90,
+    page = BYDT_Durability, translation = BYDT_DentalFlossHouseUsageMax,
+}
+
+option BYDT.DentalFlossTrashUsageMin
+{
+    type = integer, min = 1, max = 100, default = 1,
+    page = BYDT_Durability, translation = BYDT_DentalFlossTrashUsageMin,
+}
+
+option BYDT.DentalFlossTrashUsageMax
+{
+    type = integer, min = 1, max = 100, default = 10,
+    page = BYDT_Durability, translation = BYDT_DentalFlossTrashUsageMax,
+}
+
+option BYDT.FingerEfficiency
+{
+    type = double,
+    min = 0.0,
+    max = 2.0,
+    default = 0.50,
+    page = BYDT_Efficiency,
+    translation = BYDT_FingerEfficiency,
+}
+
+option BYDT.ToothbrushEfficiency
+{
+    type = double,
+    min = 0.0,
+    max = 2.0,
+    default = 1.00,
+    page = BYDT_Efficiency,
+    translation = BYDT_ToothbrushEfficiency,
+}
+
+option BYDT.ToothpasteEfficiency
+{
+    type = double,
+    min = 0.0,
+    max = 2.0,
+    default = 1.00,
+    page = BYDT_Efficiency,
+    translation = BYDT_ToothpasteEfficiency,
+}
+
+option BYDT.FlossGain
+{
+    type = double,
+    min = 0.0,
+    max = 1.0,
+    default = 0.08,
+    page = BYDT_Efficiency,
+    translation = BYDT_FlossGain,
+}
+
+option BYDT.DaysToFirstBadLevel
+{
+    type = integer,
+    min = 1,
+    max = 100,
+    default = 2,
+    page = BYDT_Advanced,
+    translation = BYDT_DaysToFirstBadLevel,
+}
+
+option BYDT.DaysPerLevel
+{
+    type = integer,
+    min = 1,
+    max = 100,
+    default = 1,
+    page = BYDT_Advanced,
+    translation = BYDT_DaysPerLevel,
+}
+
+option BYDT.MinBrushesForGoodDay
+{
+    type = integer,
+    min = 0,
+    max = 10,
+    default = 2,
+    page = BYDT_Advanced,
+    translation = BYDT_MinBrushesForGoodDay,
+}
+
+option BYDT.StreakCap
+{
+    type = integer,
+    min = 1,
+    max = 30,
+    default = 3,
+    page = BYDT_Advanced,
+    translation = BYDT_StreakCap,
+}
+
+option BYDT.DailyBrushBonusLimit
+{
+    type = integer,
+    min = 1,
+    max = 12,
+    default = 3,
+    page = BYDT_Advanced,
+    translation = BYDT_DailyBrushBonusLimit,
+}
+
+option BYDT.BrushBonusCooldownHours
+{
+    type = integer,
+    min = 0,
+    max = 24,
+    default = 4,
+    page = BYDT_Advanced,
+    translation = BYDT_BrushBonusCooldownHours,
+}
+
+option BYDT.EffMinClamp
+{
+    type = double,
+    min = 0.0,
+    max = 1.0,
+    default = 0.5,
+    page = BYDT_Advanced,
+    translation = BYDT_EffMinClamp,
+}
+
+option BYDT.EffMaxClamp
+{
+    type = double,
+    min = 1.0,
+    max = 2.0,
+    default = 1.2,
+    page = BYDT_Advanced,
+    translation = BYDT_EffMaxClamp,
+}
+
+option BYDT.FlossGainLimitPerDay
+{
+    type = double,
+    min = 0.0,
+    max = 1.0,
+    default = 0.04,
+    page = BYDT_Advanced,
+    translation = BYDT_FlossGainLimitPerDay,
+}
+
+option BYDT.FirstAidXpBrush
+{
+    type = integer,
+    min = 0,
+    max = 50000,
+    default = 0,
+    page = BYDT_Advanced,
+    translation = BYDT_FirstAidXpBrush,
+}
+
+option BYDT.FirstAidXpFloss
+{
+    type = integer,
+    min = 0,
+    max = 50000,
+    default = 5,
+    page = BYDT_Advanced,
+    translation = BYDT_FirstAidXpFloss,
+}
+
+option BYDT.FirstAidXpScrape
+{
+    type = integer,
+    min = 0,
+    max = 50000,
+    default = 50,
+    page = BYDT_Advanced,
+    translation = BYDT_FirstAidXpScrape,
+}
+
+option BYDT.FirstAidXpExtract
+{
+    type = integer,
+    min = 0,
+    max = 50000,
+    default = 20,
+    page = BYDT_Advanced,
+    translation = BYDT_FirstAidXpExtract,
+}
+
+option BYDT.OpScrapeActionTime
+{
+    type = integer,
+    min = 10,
+    max = 2000,
+    default = 400,
+    page = BYDT_ActionTime,
+    translation = BYDT_OpScrapeActionTime,
+}
+
+option BYDT.OpExtractActionTime
+{
+    type = integer,
+    min = 10,
+    max = 2000,
+    default = 310,
+    page = BYDT_ActionTime,
+    translation = BYDT_OpExtractActionTime,
+}
+
+option BYDT.MirrorProcMultiplier
+{
+    type = double,
+    min = 0.0,
+    max = 5.0,
+    default = 1.0,
+    page = BYDT_Distribution,
+    translation = BYDT_MirrorProcMultiplier,
+}
+
+option BYDT.ToothbrushProcMultiplier
+{
+    type = double,
+    min = 0.0,
+    max = 5.0,
+    default = 1.5,
+    page = BYDT_Distribution,
+    translation = BYDT_ToothbrushProcMultiplier,
+}
+
+option BYDT.ToothpasteProcMultiplier
+{
+    type = double,
+    min = 0.0,
+    max = 5.0,
+    default = 2.0,
+    page = BYDT_Distribution,
+    translation = BYDT_ToothpasteProcMultiplier,
+}
+
+option BYDT.DentalFlossProcMultiplier
+{
+    type = double,
+    min = 0.0,
+    max = 5.0,
+    default = 1.0,
+    page = BYDT_Distribution,
+    translation = BYDT_DentalFlossProcMultiplier,
+}
+
+option BYDT.ToothbrushTrashProcChance
+{
+    type = double,
+    min = 0.0,
+    max = 100.0,
+    default = 0.5,
+    page = BYDT_Distribution,
+    translation = BYDT_ToothbrushTrashProcChance,
+}
+
+option BYDT.ToothpasteTrashProcChance
+{
+    type = double,
+    min = 0.0,
+    max = 100.0,
+    default = 0.5,
+    page = BYDT_Distribution,
+    translation = BYDT_ToothpasteTrashProcChance,
+}
+
+option BYDT.DentalFlossTrashProcChance
+{
+    type = double,
+    min = 0.0,
+    max = 100.0,
+    default = 0.4,
+    page = BYDT_Distribution,
+    translation = BYDT_DentalFlossTrashProcChance,
+}

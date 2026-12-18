@@ -1,0 +1,15 @@
+module BrushYourDamnTeeth
+{
+    /* Played on each client by BYDT_Sound.lua while a character scrapes a tooth. */
+    sound BYDT_ScrapeTooth
+    {
+        category = Item,
+        maxInstancesPerEmitter = 2,
+        clip
+        {
+            file = media/sound/BYDT_ScrapeTooth.ogg,
+            volume = 1.0,
+            distanceMax = 40,
+        }
+    }
+}

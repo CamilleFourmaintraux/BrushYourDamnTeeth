@@ -1,0 +1,510 @@
+-- The authority for dental state: runs on the server in multiplayer and in
+-- single player. Clients report finished actions; everything is decided here,
+-- saved in the character's modData and sent back for moodles and messages.
+require "BYDT_Config"
+require "BYDT_Rules"
+
+if isClient() then return end
+
+BYDT = BYDT or {}
+BYDT.Server = BYDT.Server or {}
+local S = BYDT.Server
+local R = BYDT.Rules
+local C = BYDT.Config
+
+local MODULE = "BYDT"
+local DATA_KEY = "BrushYourDamnTeeth"
+local FULL_BODY_MASK = 0xFFFFFFFFFFF
+
+-- ============================================================ basics
+local function now() return getGameTime():getWorldAgeHours() end
+local function today() return getGameTime():getNightsSurvived() end
+local function rand() return ZombRand(0, 100000) / 100000 end
+
+function S.data(player)
+    local md = player:getModData()
+    md[DATA_KEY] = md[DATA_KEY] or {}
+    return md[DATA_KEY]
+end
+
+function S.players()
+    local list = isMultiplayer() and getOnlinePlayers() or IsoPlayer.getPlayers()
+    local out = {}
+    if not list then return out end
+    for i = 0, list:size() - 1 do
+        local p = list:get(i)
+        if p and not p:isDead() then out[#out + 1] = p end
+    end
+    return out
+end
+
+-- In single player the client handlers live in the same Lua state.
+function S.send(player, command, args)
+    if isServer() then
+        sendServerCommand(player, MODULE, command, args or {})
+    elseif BYDT.Client and BYDT.Client.receive then
+        BYDT.Client.receive(player, command, args or {})
+    end
+end
+
+function S.note(player, key, arg)
+    S.send(player, "note", { key = key, arg = arg })
+end
+
+local STATE_FIELDS = {
+    "dentalHygiene", "lastBrushTime", "cavityStage", "infectionStage", "phantomStage",
+    "teethPulled", "hygieneTrend", "streakDisplay", "worstLevelToday", "flossDay", "flossGainToday",
+    "rewardedBrushesToday", "lastRewardedBrushTime", "infectionLastAntibiotics",
+}
+
+function S.pushState(player)
+    local d, state = S.data(player), {}
+    for _, key in ipairs(STATE_FIELDS) do state[key] = d[key] end
+    S.send(player, "state", state)
+end
+
+-- ============================================================ stats
+local statMasks = {}
+local function statMask(stat)
+    if statMasks[stat] then return statMasks[stat] end
+    local mask
+    pcall(function() mask = SyncPlayerStatsPacket.getBitMaskForStat(stat) end)
+    if type(mask) ~= "number" then
+        pcall(function()
+            local ordered = CharacterStat.ORDERED_STATS
+            for i = 0, #ordered - 1 do
+                if ordered[i + 1] == stat then mask = 2 ^ i end
+            end
+        end)
+    end
+    if type(mask) ~= "number" then mask = 0xFFFFFF end
+    statMasks[stat] = mask
+    return mask
+end
+
+local function syncStat(player, stat)
+    if isServer() then syncPlayerStats(player, statMask(stat)) end
+end
+
+local function statMax(stat)
+    local ok, v = pcall(function() return stat:getMaximumValue() end)
+    if ok and type(v) == "number" and v > 0 then return v end
+    return 100
+end
+
+function S.addUnhappiness(player, amount)
+    if amount <= 0 then return end
+    player:getStats():add(CharacterStat.UNHAPPINESS, amount)
+    syncStat(player, CharacterStat.UNHAPPINESS)
+end
+
+function S.unhappinessAtLeast(player, target)
+    if target <= 0 then return end
+    local stats = player:getStats()
+    local current = stats:get(CharacterStat.UNHAPPINESS)
+    if current < target then
+        stats:add(CharacterStat.UNHAPPINESS, target - current)
+        syncStat(player, CharacterStat.UNHAPPINESS)
+    end
+end
+
+-- `fraction` of the stat's full range.
+function S.addStress(player, fraction)
+    if fraction <= 0 then return end
+    player:getStats():add(CharacterStat.STRESS, fraction * statMax(CharacterStat.STRESS))
+    syncStat(player, CharacterStat.STRESS)
+end
+
+local function headPart(player)
+    return player:getBodyDamage():getBodyPart(BodyPartType.Head)
+end
+
+-- Keeps the head's extra pain at least at `pain`; returns true if it changed.
+function S.headPainAtLeast(player, pain)
+    if pain <= 0 then return false end
+    local head = headPart(player)
+    if not head or head:getAdditionalPain() >= pain then return false end
+    head:setAdditionalPain(pain)
+    if isServer() then syncBodyPart(head, FULL_BODY_MASK) end
+    return true
+end
+
+function S.addXp(player, key, mult)
+    local amount = (C.xp[key] or 0) * (mult or 1)
+    if amount <= 0 then return end
+    if isServer() then
+        addXp(player, Perks.Doctor, amount)
+    else
+        player:getXp():AddXP(Perks.Doctor, amount)
+    end
+end
+
+-- ============================================================ items
+function S.findItem(player, id)
+    if type(id) ~= "number" then return nil end
+    return player:getInventory():getItemWithIDRecursiv(id)
+end
+
+local function removeItem(item)
+    local container = item:getContainer()
+    if not container then return end
+    container:Remove(item)
+    if isServer() then sendRemoveItemFromContainer(container, item) end
+end
+
+local function addItem(player, fullType)
+    local inv = player:getInventory()
+    local item = inv:AddItem(fullType)
+    if item and isServer() then sendAddItemToContainer(inv, item) end
+    return item
+end
+
+local function syncItem(item)
+    if isServer() then item:syncItemFields() end
+end
+
+-- One use of a drainable; returns true and removes it when it runs out.
+function S.useDrainable(item, uses)
+    local left = math.max(0, item:getCurrentUsesFloat() - 1 / math.max(1, uses))
+    if left <= 0.0001 then
+        removeItem(item)
+        return true
+    end
+    item:setUsedDelta(left)
+    syncItem(item)
+    return false
+end
+
+function S.wearToothbrush(item)
+    local maxCond = item:getConditionMax()
+    local step = maxCond / math.max(1, C.toothbrushUses)
+    local cond = math.floor(item:getCondition() - step + 0.5)
+    if cond <= 0 then
+        removeItem(item)
+        return true
+    end
+    item:setCondition(cond)
+    syncItem(item)
+    return false
+end
+
+local function fluidIsWater(fc)
+    local okW, water = pcall(function() return fc:contains(Fluid.Water) end)
+    if okW and water then return "clean" end
+    local okT, tainted = pcall(function() return fc:contains(Fluid.TaintedWater) end)
+    if okT and tainted then return "tainted" end
+    return nil
+end
+
+-- Sinks, barrels and the like next to the player, then bottles in the inventory.
+function S.useWater(player)
+    local litres = C.waterLitres
+    local sq = player:getCurrentSquare()
+    if sq then
+        local cell, x, y, z = getCell(), sq:getX(), sq:getY(), sq:getZ()
+        for dx = -1, 1 do
+            for dy = -1, 1 do
+                local s = cell:getGridSquare(x + dx, y + dy, z)
+                local objects = s and s:getObjects()
+                for i = 0, (objects and objects:size() or 0) - 1 do
+                    local o = objects:get(i)
+                    local ok, usable = pcall(function()
+                        if not o:hasFluid() or o:getFluidAmount() <= 0 then return false end
+                        return C.allowTaintedWater or not o:isTaintedWater()
+                    end)
+                    if ok and usable then
+                        pcall(function()
+                            o:useFluid(math.min(litres, o:getFluidAmount()))
+                            if not instanceof(o, "IsoWorldInventoryObject") then o:transmitModData() end
+                        end)
+                        return true
+                    end
+                end
+            end
+        end
+    end
+    local items = player:getInventory():getItems()
+    for i = 0, items:size() - 1 do
+        local item = items:get(i)
+        local fc = item.getFluidContainer and item:getFluidContainer()
+        if fc and not fc:isEmpty() then
+            local kind = fluidIsWater(fc)
+            if kind == "clean" or (kind == "tainted" and C.allowTaintedWater) then
+                -- adjustAmount() takes the new amount, not a change.
+                fc:adjustAmount(math.max(0, fc:getAmount() - litres))
+                syncItem(item)
+                return true
+            end
+        end
+    end
+    return false
+end
+
+-- ============================================================ lifecycle
+function S.ensure(player)
+    local d = S.data(player)
+    R.init(d, now(), today(), rand)
+    return d
+end
+
+-- A character that was offline didn't live through that time.
+function S.hello(player)
+    local d, t = S.ensure(player), now()
+    if d.lastSeen and t - d.lastSeen > 0.5 then R.pause(d, t - d.lastSeen) end
+    d.lastSeen = t
+    S.pushState(player)
+end
+
+-- ============================================================ actions
+function S.brush(player, args)
+    local d = S.ensure(player)
+    local t = now()
+    local paste = S.findItem(player, args.paste)
+    local brush = S.findItem(player, args.brush)
+    if not paste then return end
+
+    local rewarded = R.canReward(d, t)
+    local effectiveness
+    if rewarded then
+        local hasWater = S.useWater(player)
+        local brushEff = brush and C.efficiency.Toothbrush or C.efficiency.finger
+        effectiveness = R.effectiveness(brushEff, C.efficiency.Toothpaste, hasWater)
+        S.addXp(player, "brush")
+    end
+    R.brush(d, t, effectiveness)
+    S.useDrainable(paste, C.toothpasteUses)
+    if brush then S.wearToothbrush(brush) end
+
+    if not rewarded then
+        S.note(player, R.allTeethLost(d) and "UI_BYDT_CleanMouth_NoEffect" or "UI_BYDT_Brush_NoEffect")
+    end
+    S.pushState(player)
+end
+
+function S.floss(player, args)
+    local d = S.ensure(player)
+    local floss = S.findItem(player, args.floss)
+    if not floss then return end
+    local helped = R.floss(d, today())
+    S.useDrainable(floss, C.flossUses)
+    if helped then
+        S.addXp(player, "floss")
+        S.note(player, "UI_BYDT_Floss_Done")
+    else
+        S.note(player, "UI_BYDT_Floss_NoEffect")
+    end
+    S.pushState(player)
+end
+
+-- What the character sees: hygiene, the trend since yesterday, missing teeth.
+function S.check(player)
+    local d = S.ensure(player)
+    local lines = {}
+    if R.allTeethLost(d) then
+        lines[#lines + 1] = { key = "UI_BYDT_CheckMouth_" .. R.hygieneTier(d) }
+    else
+        lines[#lines + 1] = { key = "UI_BYDT_CheckTeeth_" .. R.hygieneTier(d) }
+    end
+    if d.hygieneTrend == 1 then
+        lines[#lines + 1] = { key = "UI_BYDT_Trend_better" }
+    elseif d.hygieneTrend == -1 then
+        lines[#lines + 1] = { key = "UI_BYDT_Trend_worse" }
+    end
+    local lost = d.teethPulled or 0
+    if lost > 0 and not R.allTeethLost(d) then
+        if lost == 1 then
+            lines[#lines + 1] = { key = "UI_BYDT_MissingTeeth_one" }
+        else
+            lines[#lines + 1] = { key = "UI_BYDT_MissingTeeth_many", arg = lost }
+        end
+    end
+    S.send(player, "check", { lines = lines })
+end
+
+-- ============================================================ operations
+S.TOOLS = {
+    extract = { Pliers = true, MetalworkingPliers = true, ViseGrips = true },
+    scrape = { Scalpel = true },
+}
+S.DRESSINGS = { AlcoholRippedSheets = true, AlcoholedCottonBalls = true, AlcoholWipes = true }
+S.ANTISEPTIC_KEYWORDS = {
+    "alcohol", "disinfect", "whiskey", "whisky", "vodka", "rum", "gin",
+    "brandy", "moonshine", "mouthwash", "antiseptic", "spirit",
+}
+S.DISINFECT_LITRES = 0.05
+
+local function primaryFluidName(fc)
+    local name
+    pcall(function()
+        local fluid = fc:getPrimaryFluid()
+        if fluid then name = fluid:getFluidTypeString() end
+    end)
+    return name and string.lower(tostring(name)) or nil
+end
+
+-- The main fluid must be an antiseptic: a drop of alcohol in water doesn't count.
+function S.antisepticFluid(item)
+    local fc = item and item.getFluidContainer and item:getFluidContainer()
+    if not fc or fc:isEmpty() or fc:getAmount() < S.DISINFECT_LITRES then return nil end
+    local name = primaryFluidName(fc)
+    if not name then return nil end
+    for _, keyword in ipairs(S.ANTISEPTIC_KEYWORDS) do
+        if string.find(name, keyword, 1, true) then return fc end
+    end
+    return nil
+end
+
+function S.isDisinfection(item, mode)
+    if not item then return false end
+    if mode == "dressing" or mode == "any" then
+        if S.DRESSINGS[item:getType()] then return true end
+    end
+    if mode == "liquid" or mode == "any" then
+        if S.antisepticFluid(item) then return true end
+    end
+    return false
+end
+
+local function useDisinfection(player, item)
+    if item:getType() == "AlcoholRippedSheets" then
+        removeItem(item)
+        addItem(player, "Base.RippedSheetsDirty")
+        return
+    end
+    local fc = S.antisepticFluid(item)
+    if fc then
+        fc:adjustAmount(math.max(0, fc:getAmount() - S.DISINFECT_LITRES))
+        syncItem(item)
+        return
+    end
+    if item.getCurrentUsesFloat and item:getCurrentUsesFloat() > 0 and item.getUseDelta then
+        S.useDrainable(item, math.floor(1 / math.max(0.01, item:getUseDelta()) + 0.5))
+    else
+        removeItem(item)
+    end
+end
+
+local function firstAid(player)
+    return player:getPerkLevel(Perks.Doctor)
+end
+
+-- Why an operation can't be done right now (a tooltip key), checked on both sides.
+function S.opBlocked(player, d, op, tool, disinfection)
+    if not R.opAllowed(d, op) then return "Tooltip_BYDT_Op_WrongStage" end
+    if firstAid(player) < (C.ops.firstAidMin[op] or 0) then return "Tooltip_BYDT_Op_NeedFirstAid" end
+    if not tool or not S.TOOLS[op][tool:getType()] then return "Tooltip_BYDT_Op_NeedTool" end
+    if C.ops.disinfection ~= "none" and not S.isDisinfection(disinfection, C.ops.disinfection) then
+        return "Tooltip_BYDT_Op_NeedDisinfectant"
+    end
+    return nil
+end
+
+local function opMessage(op, tier, achieved, lost)
+    if op == "extract" then
+        if not achieved then return tier == "critfail" and "UI_BYDT_Extract_critfail" or "UI_BYDT_Extract_fail" end
+        if lost >= C.totalTeeth then return "UI_BYDT_Extract_done_all" end
+        if tier == "critsuccess" then return "UI_BYDT_Extract_critsuccess" end
+        if lost == 1 then return "UI_BYDT_Extract_success_one" end
+        return "UI_BYDT_Extract_success_many", lost
+    end
+    return "UI_BYDT_Scrape_" .. tier
+end
+
+function S.op(player, args)
+    local d = S.ensure(player)
+    local op = args.op
+    if not R.OPS[op] then return end
+    local tool = S.findItem(player, args.tool)
+    local disinfection = S.findItem(player, args.disinfection)
+    local blocked = S.opBlocked(player, d, op, tool, disinfection)
+    if blocked then
+        S.note(player, blocked)
+        return
+    end
+    if C.ops.disinfection ~= "none" then useDisinfection(player, disinfection) end
+
+    local t = now()
+    local result = R.opResult(op, firstAid(player), rand)
+    local tier = R.opTier(result)
+    local achieved, lost, stress = R.applyOp(d, op, tier, t)
+    S.addStress(player, stress)
+    S.addXp(player, op, achieved and 1 or 0.4)
+    if tier == "critfail" then R.critFailInfection(d, result, t, rand) end
+    S.headPainAtLeast(player, R.painTarget(d, t))
+
+    local key, arg = opMessage(op, tier, achieved, lost)
+    S.note(player, key, arg)
+    S.pushState(player)
+end
+
+-- Antibiotics are eaten or taken as pills: see BYDT_ServerHooks.lua.
+function S.antibiotics(player)
+    local d = S.ensure(player)
+    local outcome = R.antibiotics(d, now())
+    if outcome == "effective" then
+        S.note(player, "UI_BYDT_Infection_treat_effective")
+    elseif outcome == "ineffective" then
+        S.note(player, "UI_BYDT_Infection_treat_ineffective")
+    end
+    if outcome then S.pushState(player) end
+end
+
+-- ============================================================ debug
+local DEBUG = {}
+function DEBUG.hygiene(d, v) d.dentalHygiene = math.max(0, math.min(1, v)) end
+function DEBUG.mouth(d, v, t) d.lastBrushTime = t - ((v > 0) and (C.mouthDays[v] * 24) or 0) end
+function DEBUG.cavity(d, v, t)
+    d.cavityStage, d.cavityStageTime, d.deadToothInfectTime = v, t, nil
+    if v == 0 then d.cavityGraceUntil = nil end
+end
+function DEBUG.infection(d, v, t) R.setInfection(d, v, t) end
+function DEBUG.phantom(d, v, t) R.setPhantom(d, v, t) end
+function DEBUG.teeth(d, v) d.teethPulled = math.max(0, math.min(C.totalTeeth, v)) end
+function DEBUG.resetFloss(d) d.flossDay, d.flossGainToday = -1, 0 end
+function DEBUG.resetBrush(d)
+    d.brushesToday, d.rewardedBrushesToday, d.lastRewardedBrushTime = 0, 0, nil
+    d.streakGameplay, d.streakDisplay = 0, 0
+end
+function DEBUG.resetCooldowns(d) d.infectionLastAntibiotics, d.cavityGraceUntil = nil, nil end
+function DEBUG.removePain(d, _, _, player)
+    d.opPainBurstPain, d.opPainBurstUntil, d.opPainSustainedPain, d.opPainSustainedUntil = nil, nil, nil, nil
+    local head = headPart(player)
+    head:setAdditionalPain(0)
+    if isServer() then syncBodyPart(head, FULL_BODY_MASK) end
+end
+function DEBUG.print(d)
+    local keys = {}
+    for k in pairs(d) do keys[#keys + 1] = k end
+    table.sort(keys)
+    for _, k in ipairs(keys) do print(string.format("[BYDT] %s = %s", k, tostring(d[k]))) end
+end
+
+-- Debug mode in single player, admins (who can spawn items) on a server.
+local function canDebug(player)
+    if not isServer() then return getDebug() end
+    local ok, allowed = pcall(function() return player:getRole():hasCapability(Capability.AddItem) end)
+    return ok and allowed == true
+end
+
+function S.debug(player, args)
+    if not canDebug(player) then return end
+    local fn = DEBUG[args.what]
+    if not fn then return end
+    fn(S.ensure(player), tonumber(args.value) or 0, now(), player)
+    S.pushState(player)
+end
+
+-- ============================================================ commands
+S.COMMANDS = {
+    hello = S.hello, brush = S.brush, floss = S.floss, check = S.check, op = S.op, debug = S.debug,
+}
+
+-- Called directly in single player, through OnClientCommand on a server.
+function S.receive(player, command, args)
+    local fn = S.COMMANDS[command]
+    if fn and player then fn(player, args or {}) end
+end
+
+Events.OnClientCommand.Add(function(module, command, player, args)
+    if module == MODULE then S.receive(player, command, args) end
+end)

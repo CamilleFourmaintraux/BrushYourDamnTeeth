@@ -1,0 +1,10 @@
+{
+  "Tooltip_BYDT_Op_WrongStage": "This treatment doesn't apply to the current cavity.",
+  "Tooltip_BYDT_Op_NeedFirstAid": "Your First Aid skill is too low to attempt this. Higher skill also makes success more likely.",
+  "Tooltip_BYDT_Op_NeedTool": "You don't have the right tool for this procedure.",
+  "Tooltip_BYDT_Op_NeedDisinfectant": "You need something to disinfect with: a disinfected rag, alcohol-soaked cotton balls, alcohol wipes, or a bottle of disinfectant or strong alcohol.",
+  "Tooltip_BYDT_Op_NeedSterileDressing": "You need a disinfected rag, alcohol-soaked cotton balls, or alcohol wipes.",
+  "Tooltip_BYDT_Op_NeedLiquidAntiseptic": "You need a liquid antiseptic: a bottle of disinfectant or strong alcohol.",
+  "Tooltip_BYDT_Op_NeedMirror": "You need a mirror to see what you're doing: stand near one, sit in a car, or carry one.",
+  "Tooltip_BYDT_Op_NeedLight": "It's too dark. You need more light for this."
+}

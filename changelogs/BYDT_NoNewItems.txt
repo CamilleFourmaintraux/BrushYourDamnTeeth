@@ -1,0 +1,17 @@
+[ ALERT_CONFIG ]
+link1 = Workshop = https://steamcommunity.com/profiles/76561198166686168/myworkshopfiles/?appid=108600,
+[ ------ ]
+
+[ 12/18/26 v1.0.0 ]
+Added
+- First release of the No New Items edition: dental hygiene using only vanilla items.
+- Multiplayer: the server keeps every character's dental state, so it is the same for everyone and survives reconnecting. Time offline doesn't count.
+- Toothpaste tubes empty and toothbrushes wear out. Water nearby (sink, barrel, bottle) makes brushing more effective.
+- Mouth state, cavity, mouth infection and phantom pain moodles (MoodleFramework).
+- Treat a cavity yourself: scrape it away with a scalpel while it is early, or pull the tooth with pliers.
+- Antibiotics fight a mouth infection.
+Fairer cavities
+- The risk of a cavity or infection now grows with how low your hygiene is, instead of being the same just below the threshold as at rock bottom.
+- After a cavity is treated, no new cavity can start for 72 in-game hours (Sandbox: Cavity grace period).
+- You are told when your teeth get better or worse at the end of a day, and Check Teeth says whether they have been improving lately.
+[ ------ ]

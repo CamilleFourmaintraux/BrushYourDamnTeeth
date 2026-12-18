@@ -1,0 +1,20 @@
+module Base
+{
+    /* The toothbrush wears out: one brush costs ConditionMax / ToothbrushCondition (sandbox). */
+    item Toothbrush
+    {
+        DisplayCategory      = Household,
+        ConditionMax         = 60,
+        ConditionLowerChance = 0,
+    }
+
+    /* A tube that empties: one brush uses 1 / ToothpasteUses (sandbox) of it. */
+    item Toothpaste
+    {
+        DisplayCategory      = Household,
+        ItemType             = base:drainable,
+        UseDelta             = 0.001,
+        UseWhileEquipped     = false,
+        cantBeConsolided     = true,
+    }
+}

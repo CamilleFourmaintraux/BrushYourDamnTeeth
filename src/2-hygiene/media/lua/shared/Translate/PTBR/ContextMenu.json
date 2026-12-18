@@ -1,0 +1,17 @@
+{
+  "ContextMenu_BYDT_CheckTeethCar": "Examinar os dentes no espelho do carro",
+  "ContextMenu_BYDT_Debug": "[BYDT] Depuração",
+  "ContextMenu_BYDT_SetHygiene": "Definir higiene bucal",
+  "ContextMenu_BYDT_SetMouthState": "Definir estado da boca (moodle)",
+  "ContextMenu_BYDT_ResetFloss": "Redefinir fio dental (permitir hoje)",
+  "ContextMenu_BYDT_ResetBrush": "Redefinir dados de escovação (sequências)",
+  "ContextMenu_BYDT_PrintAll": "Imprimir tudo (console)",
+  "ContextMenu_BYDT_SetCavity": "Definir estágio da cárie",
+  "ContextMenu_BYDT_SetTeethPulled": "Definir dentes arrancados",
+  "ContextMenu_BYDT_Scrape": "Raspar dente",
+  "ContextMenu_BYDT_Extract": "Extrair dente",
+  "ContextMenu_BYDT_RemovePain": "Remover dor",
+  "ContextMenu_BYDT_ResetCooldowns": "Redefinir tempos de espera (enxaguante e antibióticos)",
+  "ContextMenu_BYDT_SetInfection": "Definir estágio da infecção bucal",
+  "ContextMenu_BYDT_SetPhantom": "Definir estágio da dor fantasma"
+}
