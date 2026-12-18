@@ -5,7 +5,7 @@ local OPTIONS_ID = "BYDT"
 
 if PZAPI and PZAPI.ModOptions then
     local options = PZAPI.ModOptions:create(OPTIONS_ID, getText("UI_options_BYDT_title"))
-    for _, id in ipairs({ "soundBrush", "soundFloss" }) do
+    for _, id in ipairs({ "soundBrush" }) do
         options:addTickBox(id, getText("UI_options_BYDT_" .. id), true,
                            getText("UI_options_BYDT_" .. id .. "_tooltip"))
     end

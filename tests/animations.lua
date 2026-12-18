@@ -3,10 +3,12 @@
 local base = "dist/BrushYourDamnTeeth_AnimationsOnly/Contents/mods/BYDT_AnimationsOnly/42/media/lua/client/"
 package.path = base .. "?.lua;" .. package.path
 
+local function list(t) return { size = function() return #t end, get = function(_, i) return t[i + 1] end } end
 local handlers = { inv = {}, world = {} }
 Events = {
     OnFillInventoryObjectContextMenu = { Add = function(f) table.insert(handlers.inv, f) end },
     OnFillWorldObjectContextMenu = { Add = function(f) table.insert(handlers.world, f) end },
+    OnTick = { Add = function(f) handlers.tick = f end },
 }
 getText = function(k) return k end
 local refreshes = 0
@@ -24,10 +26,10 @@ ISBaseTimedAction = { derive = derive }
 function ISBaseTimedAction:new(character)
     local o = setmetatable({}, self); self.__index = self; o.character = character; return o
 end
-function ISBaseTimedAction:setActionAnim(a) self.anim = a end
+function ISBaseTimedAction:setActionAnim(a) self.anim = a; self.character.performing = a end
 function ISBaseTimedAction:setOverrideHandModelsString(m) self.model = m end
-function ISBaseTimedAction:perform() self.done = true end
-function ISBaseTimedAction:stop() self.stopped = true end
+function ISBaseTimedAction:perform() self.done = true; self.character.performing = nil end
+function ISBaseTimedAction:stop() self.stopped = true; self.character.performing = nil end
 package.preload["TimedActions/ISBaseTimedAction"] = function() return true end
 
 ISInventoryTransferAction = {}
@@ -63,7 +65,17 @@ local function item(t, c)
     return i
 end
 local inv = container()
-local player = { inv = inv, sounds = {} }
+-- A character as every client sees it: animation variable and its own sound emitter.
+local function character()
+    local c = { sounds = {} }
+    function c:getVariableString(k) assert(k == "PerformingAction"); return self.performing or "" end
+    function c:playSoundLocal(s) table.insert(self.sounds, s); self.playing = s; return s end
+    function c:stopOrTriggerSound(s) assert(s == self.playing); self.playing = nil end
+    function c:getEmitter() return { isPlaying = function(_, s) return c.playing == s end } end
+    function c:getCurrentSquare() return not self.gone end
+    return c
+end
+local player = character(); player.inv = inv
 function player:getInventory() return self.inv end
 function player:getPlayerNum() return 0 end
 function player:getPrimaryHandItem() return self.p end
@@ -73,14 +85,15 @@ function player:setSecondaryHandItem(i) self.s = i end
 function player:reportEvent() end
 function player:setMetabolicTarget() end
 function player:faceThisObject(o) self.facing = o end
-function player:playSoundLocal(s) table.insert(self.sounds, s); self.playing = s; return s end
-function player:stopOrTriggerSound() self.playing = nil end
-function player:getEmitter() return { isPlaying = function(_, s) return player.playing == s end } end
 function player:getVehicle() return self.vehicle end
 function player:getSquare() return self.square end
 getSpecificPlayer = function() return player end
+getNumActivePlayers = function() return 1 end
+local online
+isClient = function() return online ~= nil end
+getOnlinePlayers = function() return online and list(online) end
 
-for _, f in ipairs({ "BYDT_Brush", "BYDT_CheckTeeth", "BYDT_Core", "BYDT_Floss", "BYDT_ModOptions", "BYDT_TeethAction" }) do
+for _, f in ipairs({ "BYDT_Brush", "BYDT_CheckTeeth", "BYDT_Core", "BYDT_Floss", "BYDT_ModOptions", "BYDT_Sound", "BYDT_TeethAction" }) do
     require(f)
 end
 
@@ -97,9 +110,9 @@ local function click(o) queue = {}; o.fn(o.target, unpack(o.args, 1, o.n)) end
 local function run(during)
     for _, a in ipairs(queue) do
         if a.transfer then a.run() else
-            assert(a:isValid(), "action should be valid"); a:start(); a:update()
+            assert(a:isValid(), "action should be valid"); a:start(); a:update(); handlers.tick()
             if during then during(a) end
-            a:perform(); assert(a.done)
+            a:perform(); assert(a.done); handlers.tick()
         end
     end
 end
@@ -117,6 +130,8 @@ run(function(a)
     assert(a.anim == "BrushTeeth" and a.model == "BYDT_ToothbrushHand" and a.maxTime == 320)
     assert(a.stopOnWalk == false and a.stopOnRun == true, "brushing allowed while walking by default")
     assert(player.p == brush and player.s == paste and player.playing == "BYDT_Brushing")
+    -- The clip ended before the action: it starts again.
+    player.playing = nil; handlers.tick(); assert(player.playing == "BYDT_Brushing" and #player.sounds == 2)
 end)
 assert(player.p == axe and player.s == axe and fired and not player.playing)
 assert(cupboard:contains(brush) and cupboard:contains(paste), "nothing used up")
@@ -125,7 +140,9 @@ assert(refreshes == 1, "inventory refreshed")
 -- Stack entries, finger brushing, and no toothpaste.
 o = menu(handlers.inv, { { items = { item("Toothpaste", inv) } } })
 assert(#o == 1 and o[1].name == "ContextMenu_BYDT_BrushTeethFinger" and o[1].toolTip)
-click(o[1]); run(function(a) assert(a.model == nil and player.p == nil) end)
+player.sounds = {}
+click(o[1]); run(function(a) assert(a.anim == "BrushTeethFinger" and a.model == nil and player.p == nil) end)
+assert(#player.sounds == 0, "no brushing sound without a toothbrush")
 assert(player.p == axe)
 inv = container(); player.inv = inv; player.p, player.s = nil, nil
 local lone = item("Toothbrush", inv)
@@ -133,18 +150,32 @@ o = menu(handlers.inv, { lone }); assert(#o == 1 and o[1].notAvailable)
 
 -- Flossing: sandbox duration, muted sound, then cancelled.
 SandboxVars = { BYDT = { FlossActionTime = 50 } }
-soundOn = false; player.sounds = {}
 local floss = item("DentalFloss", inv)
 o = menu(handlers.inv, { floss }); assert(#o == 1)
 click(o[1]); run(function(a) assert(a.anim == "FlossTeeth" and a.maxTime == 50 and a.stopOnWalk == true) end)
 SandboxVars.BYDT.WalkingCancelsBrushing = true
 assert(BYDT_BrushTeethAction:new(player, nil, floss).stopOnWalk == true)
-assert(#player.sounds == 0 and inv:contains(floss))
+assert(#player.sounds == 0, "flossing has no sound")
+assert(inv:contains(floss))
 player.p = floss; click(o[1]); queue[1]:start(); local before = refreshes; queue[1]:stop()
 assert(player.p == floss and queue[1].stopped and refreshes == before + 1, "refresh after cancelling")
 inv.items[floss] = nil; assert(not queue[1]:isValid())
 -- Cancelled before it started: hands must not be emptied.
 player.p = lone; BYDT_FlossTeethAction:new(player, floss):stop(); assert(player.p == lone)
+
+-- Multiplayer: every client plays the sound of every brushing character on that character.
+local remote = character()
+online = { player, remote }
+remote.performing = "BrushTeeth"; handlers.tick()
+assert(remote.playing == "BYDT_Brushing" and not player.playing, "remote brushing heard")
+remote.performing = "BrushTeethFinger"; handlers.tick(); assert(not remote.playing)
+remote.performing = "BrushTeeth"; handlers.tick(); remote.gone = true; online = { player }
+handlers.tick(); assert(not remote.playing, "sound stops when the character leaves")
+soundOn = false; remote.gone = nil; online = { player, remote }; remote.sounds = {}
+handlers.tick(); assert(#remote.sounds == 0, "mod option mutes it")
+soundOn = true; handlers.tick(); assert(remote.playing)
+soundOn = false; handlers.tick(); assert(not remote.playing, "muting stops a running sound")
+online = nil; soundOn = true
 
 -- Checking: hand mirror, then car.
 local mirror = item("Mirror", inv)
@@ -155,7 +186,6 @@ assert(#menu(handlers.world, {}) == 0, "no check from inside a car")
 player.vehicle = nil
 
 -- Checking: wall mirror and window (off by default).
-local function list(t) return { size = function() return #t end, get = function(_, i) return t[i + 1] end } end
 local grid = {}
 local function sq(x, y, room)
     local s = { objects = {}, x = x, y = y, room = room or 1 }

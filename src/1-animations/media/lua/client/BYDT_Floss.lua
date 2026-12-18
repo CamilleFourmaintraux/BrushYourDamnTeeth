@@ -10,7 +10,6 @@ end
 function BYDT_FlossTeethAction:start()
     BYDT.Core.saveAndClearHands(self.character, self.floss)
     self:setActionAnim("FlossTeeth")
-    self:startSound("BYDT_Flossing", "soundFloss")
     self.character:reportEvent("EventWashClothing")
     BYDT.fire("flossStart", self.character, self.floss)
 end

@@ -1,5 +1,6 @@
 -- Brush teeth: timed action and inventory menu.
 require "BYDT_TeethAction"
+require "BYDT_Sound"
 
 BYDT_BrushTeethAction = BYDT_TeethAction:derive("BYDT_BrushTeethAction")
 
@@ -11,7 +12,8 @@ end
 
 function BYDT_BrushTeethAction:start()
     BYDT.Core.saveAndClearHands(self.character, self.toothbrush, self.toothpaste)
-    self:setActionAnim("BrushTeeth")
+    -- Only the toothbrush makes the brushing sound (see BYDT_Sound).
+    self:setActionAnim(self.toothbrush and "BrushTeeth" or "BrushTeethFinger")
 
     local model = self.toothbrush and BYDT.Core.TOOTHBRUSH_HAND_MODELS[self.toothbrush:getType()]
     if model then
@@ -19,7 +21,6 @@ function BYDT_BrushTeethAction:start()
     end
 
     self.character:reportEvent("EventWashClothing")
-    self:startSound("BYDT_Brushing", "soundBrush")
     BYDT.fire("brushStart", self.character, self.toothbrush, self.toothpaste)
 end
 

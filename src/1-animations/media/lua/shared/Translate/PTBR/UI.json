@@ -1,7 +1,5 @@
 {
   "UI_options_BYDT_title": "Brush Your Damn Teeth",
   "UI_options_BYDT_soundBrush": "Ativar efeito sonoro de escovar os dentes",
-  "UI_options_BYDT_soundBrush_tooltip": "Reproduz o efeito sonoro enquanto você escova os dentes.",
-  "UI_options_BYDT_soundFloss": "Ativar efeito sonoro do fio dental",
-  "UI_options_BYDT_soundFloss_tooltip": "Reproduz o efeito sonoro enquanto você passa fio dental."
+  "UI_options_BYDT_soundBrush_tooltip": "Reproduz o efeito sonoro quando você ou outro jogador escova os dentes com uma escova."
 }
