@@ -50,5 +50,6 @@
   "UI_BYDT_Advice_keepUp": "Se continuar assim mais um dia, deve começar a notar-se.",
   "UI_BYDT_Advice_onTrack": "Estou no bom caminho, deve continuar a melhorar.",
   "UI_BYDT_Advice_cavityScrape": "Esta cárie ainda é pequena: podia raspá-la com um bisturi em frente a um espelho, ou arrancar o dente com um alicate.",
-  "UI_BYDT_Advice_cavityExtract": "Este dente já não tem salvação: vou ter de o arrancar com um alicate."
+  "UI_BYDT_Advice_cavityExtract": "Este dente já não tem salvação: vou ter de o arrancar com um alicate.",
+  "UI_BYDT_NeedWater": "Preciso de água para escovar com isto."
 }

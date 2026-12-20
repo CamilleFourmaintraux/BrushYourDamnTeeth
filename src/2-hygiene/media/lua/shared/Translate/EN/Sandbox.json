@@ -9,8 +9,8 @@
   "Sandbox_BYDT_DaysToFirstBadLevel_tooltip": "Days without brushing before the mouth reaches the first bad level (Bad Breath).",
   "Sandbox_BYDT_DaysPerLevel": "Days per mouth state level",
   "Sandbox_BYDT_DaysPerLevel_tooltip": "Extra days without brushing to reach each next bad level.",
-  "Sandbox_BYDT_MinBrushesForGoodDay": "Brushes for a good day",
-  "Sandbox_BYDT_MinBrushesForGoodDay_tooltip": "Brushes needed in a day to count as a 'good' day for long-term hygiene. Set to 0 to disable long-term hygiene degradation.",
+  "Sandbox_BYDT_MinBrushesForGoodDay": "Brushes to keep the streak",
+  "Sandbox_BYDT_MinBrushesForGoodDay_tooltip": "Brushes (a few hours apart) needed in a day to keep your brushing streak going. A day with fewer breaks it. Two brushes a few hours apart always make a good day. 0 = the streak never breaks.",
   "Sandbox_BYDT_ToothbrushCondition": "Toothbrush condition (max)",
   "Sandbox_BYDT_ToothbrushCondition_tooltip": "Durability (condition) of a normal toothbrush.",
   "Sandbox_BYDT_ToothpasteUses": "Toothpaste uses (max)",
@@ -207,5 +207,9 @@
   "Sandbox_BYDT_PhantomFadeDays": "Phantom dental pain: days until it fades",
   "Sandbox_BYDT_PhantomFadeDays_tooltip": "Phantom pain episodes become rarer after a tooth is pulled and stop after this many in-game days. Pulling another tooth starts it again. 0 = never fades.",
   "Sandbox_BYDT_NoToothpasteEfficiency": "Efficiency without toothpaste",
-  "Sandbox_BYDT_NoToothpasteEfficiency_tooltip": "Used instead of the toothpaste efficiency when brushing with a toothbrush but no toothpaste. 0.0 = only the toothbrush counts. Default 0.00."
+  "Sandbox_BYDT_NoToothpasteEfficiency_tooltip": "Used instead of the toothpaste efficiency when brushing with a toothbrush but no toothpaste. 0.0 = only the toothbrush counts. Default 0.00.",
+  "Sandbox_BYDT_HomemadeToothpasteEfficiency": "Homemade toothpaste efficiency",
+  "Sandbox_BYDT_HomemadeToothpasteEfficiency_tooltip": "Multiplier on how well baking soda, salt, charcoal and mint leaves work in place of toothpaste (baking soda 0.8, salt and charcoal 0.6, mint 0.4; toothpaste is 1.0). They always need water nearby.",
+  "Sandbox_BYDT_HomemadeToothpasteUses": "Homemade toothpaste uses",
+  "Sandbox_BYDT_HomemadeToothpasteUses_tooltip": "Multiplier on how many brushes one item gives: a box of baking soda or of salt 20, a piece of charcoal 10, a mint leaf 2."
 }

@@ -50,5 +50,6 @@
   "UI_BYDT_Advice_keepUp": "Wenn ich noch einen Tag so weitermache, sollte man es merken.",
   "UI_BYDT_Advice_onTrack": "Ich bin auf dem richtigen Weg, es sollte weiter besser werden.",
   "UI_BYDT_Advice_cavityScrape": "Das Loch ist noch klein: Ich könnte es vor einem Spiegel mit einem Skalpell auskratzen oder den Zahn mit einer Zange ziehen.",
-  "UI_BYDT_Advice_cavityExtract": "Dieser Zahn ist nicht mehr zu retten: Ich muss ihn mit einer Zange ziehen."
+  "UI_BYDT_Advice_cavityExtract": "Dieser Zahn ist nicht mehr zu retten: Ich muss ihn mit einer Zange ziehen.",
+  "UI_BYDT_NeedWater": "Ich brauche Wasser, um damit zu putzen."
 }

@@ -9,8 +9,8 @@
   "Sandbox_BYDT_DaysToFirstBadLevel_tooltip": "Días sin cepillarse antes de que la boca alcance el primer nivel malo (Mal aliento).",
   "Sandbox_BYDT_DaysPerLevel": "Días por nivel de estado de la boca",
   "Sandbox_BYDT_DaysPerLevel_tooltip": "Días adicionales sin cepillarse para alcanzar cada nivel malo siguiente.",
-  "Sandbox_BYDT_MinBrushesForGoodDay": "Cepillados para un buen día",
-  "Sandbox_BYDT_MinBrushesForGoodDay_tooltip": "Cepillados necesarios en un día para que cuente como un 'buen' día para la higiene a largo plazo. Pon 0 para desactivar el deterioro de la higiene a largo plazo.",
+  "Sandbox_BYDT_MinBrushesForGoodDay": "Cepillados para mantener la racha",
+  "Sandbox_BYDT_MinBrushesForGoodDay_tooltip": "Cepillados (separados unas horas) necesarios en un día para mantener tu racha de cepillado. Un día con menos la rompe. Dos cepillados separados unas horas siempre hacen un buen día. 0 = la racha nunca se rompe.",
   "Sandbox_BYDT_ToothbrushCondition": "Estado del cepillo de dientes (máx.)",
   "Sandbox_BYDT_ToothbrushCondition_tooltip": "Durabilidad (estado) de un cepillo de dientes normal.",
   "Sandbox_BYDT_ToothpasteUses": "Usos de la pasta de dientes (máx.)",
@@ -207,5 +207,9 @@
   "Sandbox_BYDT_PhantomFadeDays": "Dolor dental fantasma: días hasta que desaparece",
   "Sandbox_BYDT_PhantomFadeDays_tooltip": "Tras sacar un diente, los episodios de dolor fantasma se vuelven más raros y cesan tras este número de días de juego. Sacar otro diente lo reinicia. 0 = nunca desaparece.",
   "Sandbox_BYDT_NoToothpasteEfficiency": "Eficiencia sin pasta de dientes",
-  "Sandbox_BYDT_NoToothpasteEfficiency_tooltip": "Sustituye la eficiencia de la pasta al cepillarse con cepillo pero sin pasta. 0.0 = solo cuenta el cepillo. Por defecto: 0.00."
+  "Sandbox_BYDT_NoToothpasteEfficiency_tooltip": "Sustituye la eficiencia de la pasta al cepillarse con cepillo pero sin pasta. 0.0 = solo cuenta el cepillo. Por defecto: 0.00.",
+  "Sandbox_BYDT_HomemadeToothpasteEfficiency": "Eficiencia de la pasta casera",
+  "Sandbox_BYDT_HomemadeToothpasteEfficiency_tooltip": "Multiplicador de lo bien que el bicarbonato, la sal, el carbón y las hojas de menta sustituyen a la pasta de dientes (bicarbonato 0.8, sal y carbón 0.6, menta 0.4; la pasta de dientes es 1.0). Siempre necesitan agua cerca.",
+  "Sandbox_BYDT_HomemadeToothpasteUses": "Usos de la pasta casera",
+  "Sandbox_BYDT_HomemadeToothpasteUses_tooltip": "Multiplicador de cuántos cepillados da un objeto: una caja de bicarbonato o de sal 20, un trozo de carbón 10, una hoja de menta 2."
 }

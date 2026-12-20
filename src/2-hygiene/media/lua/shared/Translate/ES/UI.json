@@ -50,5 +50,6 @@
   "UI_BYDT_Advice_keepUp": "Si sigo así un día más, debería empezar a notarse.",
   "UI_BYDT_Advice_onTrack": "Voy por buen camino, debería seguir mejorando.",
   "UI_BYDT_Advice_cavityScrape": "Esta caries aún es pequeña: podría rasparla con un bisturí frente a un espejo, o sacarme el diente con unos alicates.",
-  "UI_BYDT_Advice_cavityExtract": "Este diente ya no tiene arreglo: tendré que sacármelo con unos alicates."
+  "UI_BYDT_Advice_cavityExtract": "Este diente ya no tiene arreglo: tendré que sacármelo con unos alicates.",
+  "UI_BYDT_NeedWater": "Necesito agua para cepillarme con esto."
 }

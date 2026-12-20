@@ -23,7 +23,12 @@ Fairer cavities
 - Check Teeth tells you what to do next.
 - Long-term hygiene has no hidden effect any more: everything you feel comes from a moodle (dirty mouth, cavity, infection, phantom pain). Poor hygiene only makes cavities and infections likelier. Servers can bring back its own unhappiness and pain in Sandbox.
 - The Scrape and Extract options show your chance of success and the recommended First Aid level, like the game's own repairs.
-- Check Teeth speaks in two short messages, one after the other: how your teeth are, then what to do.
+- Check Teeth lasts as long as your character takes to say what they see, one line at a time: when it ends, everything has been said.
+- Homemade toothpaste: right-click baking soda, salt, charcoal or a mint leaf to brush with it. It needs water nearby and works less well than toothpaste, but charcoal and mint can always be found again.
+- Sterilised bandages (boiled, like rags) can disinfect a dental operation.
+- A dental day now ends at 4:00 instead of the game's 7:00, so an early-morning brush counts for the right day.
+- Toothbrushes last 60 brushes (about a month).
+- The Sandbox option "Brushes for a good day" is now "Brushes to keep the streak", which is what it always did.
 - Moodle descriptions read like the game's own: short, and they tell you how to treat the problem.
 - The tooth-scraping sound is very quiet, quieter than the toothbrush, and only heard right next to you.
 - Debug menu (debug mode or admins): right-click a player, yourself included, to change their dental state.

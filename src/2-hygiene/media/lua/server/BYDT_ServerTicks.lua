@@ -9,7 +9,7 @@ local C = BYDT.Config
 
 local FULL_BODY_MASK = 0xFFFFFFFFFFF
 local function now() return getGameTime():getWorldAgeHours() end
-local function today() return getGameTime():getNightsSurvived() end
+local function today() return R.today(getGameTime()) end
 local function rand() return ZombRand(0, 100000) / 100000 end
 
 -- ======================================================= lethal infection

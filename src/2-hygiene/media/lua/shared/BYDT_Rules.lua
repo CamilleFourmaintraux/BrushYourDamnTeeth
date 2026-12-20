@@ -60,6 +60,19 @@ function R.pause(d, hours)
     end
 end
 
+-- ============================================================ dental day
+-- The game counts a new night at 7:00, so a 6:30 brush would count for the day
+-- before. The dental day starts at C.dayStartHour (4:00) instead: an evening brush
+-- and an early-morning one fall on the right days. Same numbering as nights survived.
+function R.dayIndex(nightsSurvived, timeOfDay)
+    if timeOfDay >= C.dayStartHour and timeOfDay < 7 then return nightsSurvived + 1 end
+    return nightsSurvived
+end
+
+function R.today(gameTime)
+    return R.dayIndex(gameTime:getNightsSurvived(), gameTime:getTimeOfDay())
+end
+
 -- ========================================================== mouth state
 function R.daysSinceBrush(d, now)
     return math.max(0, now - (d.lastBrushTime or now)) / 24

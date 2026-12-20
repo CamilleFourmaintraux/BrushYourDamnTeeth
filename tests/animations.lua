@@ -317,4 +317,38 @@ walkedTo, walkedAdj = nil, nil
 o = menu(handlers.world, { worldObject("IsoObject", {}, grid["1,2"]) }); click(o[1]); run()
 assert(walkedTo == nil and walkedAdj == grid["1,1"], "plain wall mirror: same walk as before")
 
+-- An upper layer makes the character say what they see: the action waits for the
+-- words, lasts as long as it takes to say them, and the last one goes with it.
+do
+    BYDT.Core.CHECK_TEETH_SPEAKS = true
+    getTimestampMs = function() return 0 end
+    local halos = {}
+    player.setHaloNote = function(_, text) table.insert(halos, text) end
+    local started
+    BYDT.on("checkStart", function(_, a) started = a end)
+    local delta = 0
+    local a = BYDT_CheckTeethAction:new(player, nil, nil)
+    assert(a.maxTime == -1, "length unknown until the words are")
+    a.action = { setTime = function(_, t) a.javaTime = t end, getJobDelta = function() return delta end }
+    a.getJobDelta = function() return delta end
+    a:start()
+    assert(started == a, "upper layer asked when the check starts")
+    local short, long = "Fine.", string.rep("x", 200)
+    assert(a:speak({ short, long }) == true)
+    local expected = BYDT_CheckTeethAction.speechTime(short) + BYDT_CheckTeethAction.speechTime(long)
+    assert(a.maxTime == expected and a.javaTime == expected, "lasts as long as the words")
+    assert(halos[1] == short, "first line said at once")
+    delta = 0.5; a:update(); assert(halos[2] == long, "next line when its turn comes")
+    a:update(); assert(#halos == 2)
+    a:perform(); assert(halos[3] == "", "the last line goes with the action")
+    assert(a:speak({ "late" }) == false, "an ended check doesn't speak")
+    -- Too few words: at least the sandbox duration.
+    local b = BYDT_CheckTeethAction:new(player, nil, nil)
+    b.action = { setTime = function() end }
+    b.getJobDelta = function() return 0 end
+    b:start(); b:speak({ "Ok." })
+    assert(b.maxTime == 160, "never shorter than the sandbox duration")
+    BYDT.Core.CHECK_TEETH_SPEAKS = false
+end
+
 print("animations: all checks passed")

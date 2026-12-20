@@ -5,8 +5,9 @@ BYDT.Core = BYDT.Core or {}
 -- ============================ HOOKS ==============================
 -- Upper layers react to actions without editing this layer:
 --   BYDT.on("brushPerform", function(player, toothbrush, toothpaste) ... end)
--- Events: brushStart, brushPerform (player, toothbrush or nil, toothpaste)
+-- Events: brushStart, brushPerform (player, toothbrush or nil, toothpaste or nil)
 --         flossStart, flossPerform (player, floss)
+--         checkStart               (player, action)  only with CHECK_TEETH_SPEAKS
 --         checkPerform             (player)
 -- Mirror helpers are in BYDT.Mirror, the check-teeth queue in BYDT.CheckTeeth.
 -- "Perform" events fire once the player's hands have been restored.
@@ -36,6 +37,10 @@ end
 BYDT.Core.TOOTHBRUSH_TYPES = { Toothbrush = true }
 BYDT.Core.TOOTHPASTE_TYPES = { Toothpaste = true }
 BYDT.Core.FLOSS_TYPES      = { DentalFloss = true }
+
+-- Set to true by an upper layer whose character says what they see while checking
+-- their teeth: see BYDT_CheckTeethAction:speak(). false here: a fixed duration.
+BYDT.Core.CHECK_TEETH_SPEAKS = false
 
 -- Set by an upper layer to offer brushing with a toothbrush but no toothpaste:
 -- { label = context menu key, tooltip = tooltip key }. nil here: toothpaste is required.

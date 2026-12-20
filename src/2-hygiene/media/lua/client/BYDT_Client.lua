@@ -84,18 +84,19 @@ end
 function HANDLERS.note(player, args)
     Client.say(player, text(args.key, args.arg))
 end
--- Check Teeth comes in at most two messages: the second waits until the first is gone.
+-- Check Teeth actions waiting for what the server sees, per player number.
+local checking = {}
+
+-- The character says each line while checking (BYDT_CheckTeethAction:speak); if the
+-- action is already over, the lines follow one another above their head.
 function HANDLERS.check(player, args)
-    local parts = { {}, {} }
-    for _, line in ipairs(args.lines or {}) do
-        local part = parts[line.part == 2 and 2 or 1]
-        part[#part + 1] = text(line.key, line.arg)
-    end
     local messages = {}
-    for _, part in ipairs(parts) do
-        if #part > 0 then messages[#messages + 1] = table.concat(part, " ") end
+    for _, line in ipairs(args.lines or {}) do messages[#messages + 1] = text(line.key, line.arg) end
+    local action = checking[player:getPlayerNum()]
+    checking[player:getPlayerNum()] = nil
+    if not (action and action:speak(messages)) then
+        Client.sayInTurn(player, messages)
     end
-    Client.sayInTurn(player, messages)
 end
 
 function Client.receive(player, command, args)
@@ -119,7 +120,7 @@ Events.OnCreatePlayer.Add(hello)
 -- Useless actions are never blocked: the player is warned when it starts and can
 -- cancel it. If they go through with it, the server says it did nothing.
 local function now() return getGameTime():getWorldAgeHours() end
-local function today() return getGameTime():getNightsSurvived() end
+local function today() return R.today(getGameTime()) end
 
 BYDT.on("brushStart", function(player)
     local state = Client.state(player)
@@ -183,6 +184,10 @@ BYDT.on("flossPerform", function(player, floss)
     if floss then Client.send(player, "floss", { floss = floss:getID() }) end
 end)
 
-BYDT.on("checkPerform", function(player)
+-- The character speaks while checking: the server is asked as soon as it starts.
+BYDT.Core.CHECK_TEETH_SPEAKS = true
+
+BYDT.on("checkStart", function(player, action)
+    checking[player:getPlayerNum()] = action
     Client.send(player, "check")
 end)

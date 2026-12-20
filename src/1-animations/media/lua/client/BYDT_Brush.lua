@@ -47,6 +47,9 @@ local function onBrush(player, toothbrush, toothpaste)
     ISTimedActionQueue.add(action)
 end
 
+-- For upper layers that offer brushing from other items.
+BYDT.Brush = { queue = onBrush }
+
 local function setTooltip(option, label, text)
     local tooltip = ISToolTip:new()
     tooltip:initialise()

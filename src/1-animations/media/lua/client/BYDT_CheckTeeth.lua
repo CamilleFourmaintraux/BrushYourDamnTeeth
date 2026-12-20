@@ -7,6 +7,84 @@ function BYDT_CheckTeethAction:isValid()
     return self.mirrorItem == nil or self.character:getInventory():contains(self.mirrorItem)
 end
 
+-- ============================== SPEECH ==============================
+-- An upper layer can make the character say what they see while checking
+-- (BYDT.Core.CHECK_TEETH_SPEAKS = true). The action then waits for the words:
+-- speak() is called with the messages, the action lasts exactly as long as it takes
+-- to say them all (at least the sandbox duration), and nothing is left to read after.
+local SPEECH_WAIT_MS = 3000         -- no answer by then: fall back to the sandbox duration
+local SPEECH_HALO_TIME = 10000      -- each message stays up until the next one replaces it
+
+-- Time to say one message, in action time: a short pause plus time to read it.
+function BYDT_CheckTeethAction.speechTime(text)
+    return 70 + 3 * string.len(text or "")
+end
+
+local function sayNow(character, text)
+    character:setHaloNote(text, 255, 255, 255, SPEECH_HALO_TIME)
+end
+
+-- Returns false when the action is already over (the caller shows the messages itself).
+function BYDT_CheckTeethAction:speak(messages)
+    if self.over or not self.action then return false end
+    if #messages == 0 then return true end
+    local ends, total = {}, 0
+    for i, text in ipairs(messages) do
+        total = total + BYDT_CheckTeethAction.speechTime(text)
+        ends[i] = total
+    end
+    local minimum = BYDT.sandbox("CheckTeethActionTime", 160)
+    if total < minimum then
+        -- Spread the extra time over the messages.
+        for i = 1, #ends do ends[i] = ends[i] * minimum / total end
+        total = minimum
+    end
+    for i = 1, #ends do ends[i] = ends[i] / total end
+    self.speech = { messages = messages, ends = ends, shown = 0 }
+    self.maxTime = total
+    if self.action then self.action:setTime(total) end
+    self:updateSpeech()
+    return true
+end
+
+function BYDT_CheckTeethAction:updateSpeech()
+    local speech = self.speech
+    if not speech then return end
+    local delta = self.maxTime > 0 and self:getJobDelta() or 0
+    local index = #speech.messages
+    for i, finish in ipairs(speech.ends) do
+        if delta < finish then index = i; break end
+    end
+    if index ~= speech.shown then
+        speech.shown = index
+        sayNow(self.character, speech.messages[index])
+    end
+end
+
+-- The last words disappear with the action: there is nothing left to wait for.
+function BYDT_CheckTeethAction:endSpeech()
+    self.over = true
+    if self.speech then
+        self.character:setHaloNote("", 255, 255, 255, 0)
+        self.speech = nil
+    end
+end
+
+function BYDT_CheckTeethAction:update()
+    BYDT_TeethAction.update(self)
+    if self.speech then
+        self:updateSpeech()
+    elseif self.maxTime == -1 and getTimestampMs() - (self.speechAskedAt or 0) > SPEECH_WAIT_MS then
+        self.maxTime = BYDT.sandbox("CheckTeethActionTime", 160)
+        self.action:setTime(self.maxTime)
+    end
+end
+
+function BYDT_CheckTeethAction:stop()
+    self:endSpeech()
+    BYDT_TeethAction.stop(self)
+end
+
 function BYDT_CheckTeethAction:start()
     BYDT.Core.saveAndClearHands(self.character, self.mirrorItem)
 
@@ -20,17 +98,24 @@ function BYDT_CheckTeethAction:start()
     else
         self:setActionAnim("CheckTeeth")
     end
+
+    if BYDT.Core.CHECK_TEETH_SPEAKS then
+        self.speechAskedAt = getTimestampMs()
+        BYDT.fire("checkStart", self.character, self)
+    end
 end
 
 function BYDT_CheckTeethAction:perform()
+    self:endSpeech()
     self:finish(true)
     BYDT.fire("checkPerform", self.character)
     ISBaseTimedAction.perform(self)
 end
 
 function BYDT_CheckTeethAction:new(character, mirrorItem, faceObject)
-    local o = BYDT_TeethAction.new(self, character, BYDT.sandbox("CheckTeethActionTime", 160),
-                                  BYDT.sandbox("WalkingCancelsCheckTeeth", true))
+    -- When the character speaks, the length is only known once the words are (see speak()).
+    local time = BYDT.Core.CHECK_TEETH_SPEAKS and -1 or BYDT.sandbox("CheckTeethActionTime", 160)
+    local o = BYDT_TeethAction.new(self, character, time, BYDT.sandbox("WalkingCancelsCheckTeeth", true))
     o.mirrorItem = mirrorItem
     o.faceObject = faceObject
     return o

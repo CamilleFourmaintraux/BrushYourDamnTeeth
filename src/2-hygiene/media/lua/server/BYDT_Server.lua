@@ -18,7 +18,7 @@ local FULL_BODY_MASK = 0xFFFFFFFFFFF
 
 -- ============================================================ basics
 local function now() return getGameTime():getWorldAgeHours() end
-local function today() return getGameTime():getNightsSurvived() end
+local function today() return R.today(getGameTime()) end
 local function rand() return ZombRand(0, 100000) / 100000 end
 
 function S.data(player)
@@ -175,6 +175,32 @@ function S.useDrainable(item, uses)
     return false
 end
 
+-- Homemade toothpaste: one brush's worth of a baking soda box, salt, a mint leaf
+-- or a piece of charcoal. Food shrinks like a spice; other items count their uses.
+function S.useHomemade(item, uses)
+    if instanceof(item, "DrainableComboItem") then return S.useDrainable(item, uses) end
+    if instanceof(item, "Food") then
+        local base = item:getBaseHunger()
+        if base and base < 0 then
+            local left = item:getHungChange() - base / uses
+            if left >= base / uses / 2 then
+                removeItem(item)
+                return true
+            end
+            item:setHungChange(left)
+            syncItem(item)
+            return false
+        end
+    end
+    local md = item:getModData()
+    md.BYDT_uses = (md.BYDT_uses or 0) + 1
+    if md.BYDT_uses >= uses then
+        removeItem(item)
+        return true
+    end
+    return false
+end
+
 function S.wearToothbrush(item)
     local maxCond = item:getConditionMax()
     local step = maxCond / math.max(1, C.toothbrushUses)
@@ -261,20 +287,40 @@ function S.brush(player, args)
     local t = now()
     local paste = S.findItem(player, args.paste)
     local brush = S.findItem(player, args.brush)
-    -- A toothbrush alone works too, less well: toothpaste can't be made.
+    -- A toothbrush alone works too, less well.
     if not paste and not brush then return end
+    local homemade = paste and C.homemade[paste:getType()] or nil
+
+    -- Homemade toothpaste can't be used dry: nothing happens without water.
+    local hasWater = false
+    if homemade then
+        hasWater = S.useWater(player)
+        if not hasWater then
+            S.note(player, "UI_BYDT_NeedWater")
+            return
+        end
+    end
 
     local rewarded = R.canReward(d, t)
     local effectiveness
     if rewarded then
-        local hasWater = S.useWater(player)
+        if not homemade then hasWater = S.useWater(player) end
         local brushEff = brush and C.efficiency.Toothbrush or C.efficiency.finger
-        local pasteEff = paste and C.efficiency.Toothpaste or C.efficiency.noPaste
+        local pasteEff = C.efficiency.noPaste
+        if homemade then
+            pasteEff = homemade.efficiency * C.homemadeEffMult
+        elseif paste then
+            pasteEff = C.efficiency.Toothpaste
+        end
         effectiveness = R.effectiveness(brushEff, pasteEff, hasWater)
         S.addXp(player, "brush")
     end
     R.brush(d, t, effectiveness)
-    if paste then S.useDrainable(paste, C.toothpasteUses) end
+    if homemade then
+        S.useHomemade(paste, math.max(1, math.floor(homemade.uses * C.homemadeUsesMult + 0.5)))
+    elseif paste then
+        S.useDrainable(paste, C.toothpasteUses)
+    end
     if brush then S.wearToothbrush(brush) end
 
     if not rewarded then
@@ -303,8 +349,8 @@ local ADVICE = {
     routine = "UI_BYDT_Advice_routine", keepUp = "UI_BYDT_Advice_keepUp", onTrack = "UI_BYDT_Advice_onTrack",
 }
 
--- What the character sees, in two messages shown one after the other: first the state
--- (hygiene, trend since yesterday, missing teeth), then what to do about it.
+-- What the character sees, one line at a time: hygiene, the trend since yesterday,
+-- missing teeth, then what to do about it. The client says them while checking.
 function S.check(player)
     local d = S.ensure(player)
     local lines = {}
@@ -331,7 +377,7 @@ function S.check(player)
     if advice then
         local key = ADVICE[advice]
         if advice == "routine" and toothless then key = "UI_BYDT_Advice_routineMouth" end
-        lines[#lines + 1] = { key = key, part = 2 }
+        lines[#lines + 1] = { key = key }
     end
     S.send(player, "check", { lines = lines })
 end
@@ -341,7 +387,9 @@ S.TOOLS = {
     extract = { Pliers = true, MetalworkingPliers = true, ViseGrips = true },
     scrape = { Scalpel = true },
 }
-S.DRESSINGS = { AlcoholRippedSheets = true, AlcoholedCottonBalls = true, AlcoholWipes = true }
+-- Sterilised rags and bandages can also be made by boiling them (vanilla recipe).
+S.DRESSINGS = { AlcoholRippedSheets = true, AlcoholBandage = true, AlcoholedCottonBalls = true, AlcoholWipes = true }
+local DIRTY_AFTER_USE = { AlcoholRippedSheets = "Base.RippedSheetsDirty", AlcoholBandage = "Base.BandageDirty" }
 S.ANTISEPTIC_KEYWORDS = {
     "alcohol", "disinfect", "whiskey", "whisky", "vodka", "rum", "gin",
     "brandy", "moonshine", "mouthwash", "antiseptic", "spirit",
@@ -381,9 +429,10 @@ function S.isDisinfection(item, mode)
 end
 
 local function useDisinfection(player, item)
-    if item:getType() == "AlcoholRippedSheets" then
+    local dirty = DIRTY_AFTER_USE[item:getType()]
+    if dirty then
         removeItem(item)
-        addItem(player, "Base.RippedSheetsDirty")
+        addItem(player, dirty)
         return
     end
     local fc = S.antisepticFluid(item)

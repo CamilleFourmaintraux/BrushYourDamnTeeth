@@ -20,8 +20,10 @@ local events = {}
 Events = setmetatable({}, { __index = function(_, name)
     return { Add = function(f) events[name] = events[name] or {}; table.insert(events[name], f) end }
 end })
+local timeOfDay = 12
 getGameTime = function() return { getWorldAgeHours = function() return hours end,
-                                  getNightsSurvived = function() return nights end } end
+                                  getNightsSurvived = function() return nights end,
+                                  getTimeOfDay = function() return timeOfDay end } end
 ZombRand = function(a, b)
     if b == nil then return 0 end
     return math.floor(randValue * (b - a)) + a
@@ -59,6 +61,17 @@ local function item(kind, fields)
     function it:setCondition(v) self.cond = v end
     function it:syncItemFields() self.synced = true end
     function it:getContainer() return self.container end
+    it.md = {}
+    function it:getModData() return self.md end
+    if fields and fields.water then
+        local fc = { amount = fields.water }
+        function fc:isEmpty() return self.amount <= 0 end
+        function fc:contains(f) return f == Fluid.Water end
+        function fc:getAmount() return self.amount end
+        function fc:adjustAmount(v) self.amount = v end
+        it.fc = fc
+        function it:getFluidContainer() return fc end
+    end
     return it
 end
 
@@ -186,6 +199,11 @@ do -- infection: without antibiotics a severe infection can't heal past the cap
 end
 
 -- ------------------------------------------------------------ gameplay loop fixes
+do -- the dental day starts at 4:00, not at the game's 7:00
+    check(R.dayIndex(3, 3.9) == 3 and R.dayIndex(3, 4) == 4 and R.dayIndex(3, 6.9) == 4, "day turns at 4:00")
+    check(R.dayIndex(4, 7) == 4 and R.dayIndex(4, 23) == 4, "and stays the same once the game counts the night")
+end
+
 do -- only brushes a few hours apart make a good day
     local d = {}
     R.init(d, 0, 0, function() return 0.5 end)
@@ -285,11 +303,11 @@ local d = S.data(p)
 check(d.initialized and d.dentalHygiene >= 0.6, "character initialised with a starting hygiene")
 
 local paste = newPlayer_give(p, "Toothpaste", { uses = 0.015 })
-local brush = newPlayer_give(p, "Toothbrush", { cond = 4 })
+local brush = newPlayer_give(p, "Toothbrush", { cond = 2 })
 notes = {}
 S.brush(p, { paste = paste.id, brush = brush.id })
 check(near(paste.uses, 0.005), "a brush uses 1/100 of the tube")
-check(brush.cond == 2, "a brush wears the toothbrush by ConditionMax/30")
+check(brush.cond == 1, "a brush wears the toothbrush by ConditionMax/60")
 check(d.rewardedBrushesToday == 1 and #notes == 0, "first brush rewarded silently")
 hours = hours + 5
 S.brush(p, { paste = paste.id, brush = brush.id })
@@ -409,6 +427,33 @@ do
     check(keys["UI_BYDT_Advice_routine"], "check teeth gives the brushing advice")
 end
 
+-- Homemade toothpaste needs water, and is used up.
+do
+    local charcoal = newPlayer_give(p, "Charcoal")
+    hours = hours + 10
+    sent = {}
+    local before = d.lastBrushTime
+    S.brush(p, { paste = charcoal.id })
+    local noted = false
+    for _, m in ipairs(sent) do if m[1] == "note" and m[2].key == "UI_BYDT_NeedWater" then noted = true end end
+    check(noted and d.lastBrushTime == before and charcoal.md.BYDT_uses == nil,
+          "no brushing with charcoal without water, nothing used")
+    local bottle = newPlayer_give(p, "WaterBottle", { water = 1 })
+    S.brush(p, { paste = charcoal.id })
+    check(d.lastBrushTime == hours and charcoal.md.BYDT_uses == 1 and near(bottle.fc.amount, 0.95),
+          "charcoal brushing uses water and one use of the charcoal")
+    check(near(d.lastBrushEffectiveness, R.effectiveness(C.efficiency.finger, 0.6, true)), "charcoal is a weaker paste")
+    for i = 1, 9 do hours = hours + 5; S.brush(p, { paste = charcoal.id }) end
+    check(p.inv:getItemWithIDRecursiv(charcoal.id) == nil, "a piece of charcoal lasts 10 brushes")
+    for i = #p.items, 1, -1 do if p.items[i] == bottle then table.remove(p.items, i) end end
+    d.rewardedBrushesToday = 0 -- leave the day as the next checks expect it
+end
+
+-- A boiled bandage disinfects and comes back dirty.
+do
+    check(S.isDisinfection(item("AlcoholBandage"), "any"), "a sterilised bandage disinfects")
+end
+
 -- Admin-only debug commands.
 p.getRole = function() return { hasCapability = function() return false end } end
 Capability = { AddItem = "AddItem" }
@@ -458,24 +503,35 @@ check(start("flossStart") == "UI_BYDT_Floss_Already", "warned at the start of a 
 nights = nights + 1
 check(start("flossStart") == nil, "flossing helps again the next day")
 
--- Check Teeth: the state first, then the advice once the first message has faded.
+-- Check Teeth: the server is asked when the check starts, and the action says the lines.
 do
+    local spoken
+    local action = { speak = function(_, messages) spoken = messages; return true end }
+    local asked
+    BYDT.Client.send = function(_, command) asked = command end
+    BYDT.fire("checkStart", p, action)
+    check(asked == "check", "the server is asked as the check starts")
+    check(BYDT.Core.CHECK_TEETH_SPEAKS, "the character speaks while checking")
+    said = {}
+    BYDT.Client.receive(p, "check", { lines = { { key = "A" }, { key = "B" }, { key = "C" } } })
+    check(spoken and #spoken == 3 and spoken[3] == "C" and #said == 0, "the action says every line")
+
+    -- The action already ended: the lines follow one another above the head.
     local halo = 0
     p.getHaloTimerCount = function() return halo end
     p.isDead = function() return false end
     getTimestampMs = function() return 0 end
+    action.speak = function() return false end
+    BYDT.fire("checkStart", p, action)
     said = {}
-    BYDT.Client.receive(p, "check", { lines = { { key = "A" }, { key = "B" }, { key = "C", part = 2 }, { key = "D", part = 2 } } })
-    check(#said == 1 and said[1] == "A B", "first part shown alone")
+    BYDT.Client.receive(p, "check", { lines = { { key = "A" }, { key = "B" } } })
+    check(#said == 1 and said[1] == "A", "first line shown alone")
     halo = 100; fire("OnTick")
-    check(#said == 1, "second part waits for the first to fade")
+    check(#said == 1, "the next line waits for the first to fade")
     halo = 0; fire("OnTick")
-    check(said[2] == "C D", "second part shown after the first")
+    check(said[2] == "B", "then the next line")
     fire("OnTick")
     check(#said == 2, "nothing more to show")
-    said = {}
-    BYDT.Client.receive(p, "check", { lines = { { key = "A" } } })
-    check(#said == 1 and said[1] == "A", "a single part is shown at once")
 end
 
 d.infectionStage, d.infectionLastAntibiotics = 2, hours - 1

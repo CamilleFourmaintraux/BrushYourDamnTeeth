@@ -33,11 +33,24 @@ C.waterLitres = 0.05
 C.allowTaintedWater = false
 
 C.toothpasteUses = 100        -- brushes per tube
-C.toothbrushUses = 30         -- brushes before a toothbrush wears out
+C.toothbrushUses = 60         -- brushes before a toothbrush wears out
+
+-- Homemade toothpaste from vanilla items, so brushing never depends on finding
+-- toothpaste. Water is required (not a bonus) and always used. Efficiency stands in
+-- for the toothpaste's; uses = brushes per item.
+C.homemade = {
+    BakingSoda = { efficiency = 0.80, uses = 20 },
+    Salt       = { efficiency = 0.60, uses = 20 },
+    Charcoal   = { efficiency = 0.60, uses = 10 },
+    MintHerb   = { efficiency = 0.40, uses = 2 },
+}
+C.homemadeEffMult = 1.0
+C.homemadeUsesMult = 1.0
 
 -- Daily rating: enough brushes make a good day; good days in a row raise hygiene.
+C.dayStartHour = 4           -- when a dental day ends (the game's own day turns at 7:00)
 C.brushesForGoodDay = 2
-C.brushesToAvoidDecline = 1
+C.brushesToAvoidDecline = 2          -- sandbox MinBrushesForGoodDay ("brushes to keep the streak")
 C.rewardedBrushesPerDay = 3
 C.brushCooldownHours = 4
 C.declinePerMouthLevel = { [2] = 0.03, [3] = 0.06, [4] = 0.10 }
@@ -189,6 +202,8 @@ function C.load()
     C.allowTaintedWater = bool("AllowTaintedWater", C.allowTaintedWater)
     C.toothpasteUses = math.max(1, num("ToothpasteUses", C.toothpasteUses))
     C.toothbrushUses = math.max(1, num("ToothbrushCondition", C.toothbrushUses))
+    C.homemadeEffMult = num("HomemadeToothpasteEfficiency", C.homemadeEffMult)
+    C.homemadeUsesMult = math.max(0.05, num("HomemadeToothpasteUses", C.homemadeUsesMult))
 
     C.brushesToAvoidDecline = num("MinBrushesForGoodDay", C.brushesToAvoidDecline)
     C.rewardedBrushesPerDay = num("DailyBrushBonusLimit", C.rewardedBrushesPerDay)

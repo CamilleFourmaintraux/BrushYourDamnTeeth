@@ -9,8 +9,8 @@
   "Sandbox_BYDT_DaysToFirstBadLevel_tooltip": "Giorni senza lavarsi i denti prima che la bocca raggiunga il primo livello negativo (Alito cattivo).",
   "Sandbox_BYDT_DaysPerLevel": "Giorni per livello di stato della bocca",
   "Sandbox_BYDT_DaysPerLevel_tooltip": "Giorni aggiuntivi senza lavarsi i denti per raggiungere ogni livello negativo successivo.",
-  "Sandbox_BYDT_MinBrushesForGoodDay": "Lavaggi per una giornata buona",
-  "Sandbox_BYDT_MinBrushesForGoodDay_tooltip": "Lavaggi dei denti necessari in un giorno perché conti come giornata 'buona' per l'igiene a lungo termine. Imposta 0 per disattivare il peggioramento dell'igiene a lungo termine.",
+  "Sandbox_BYDT_MinBrushesForGoodDay": "Lavaggi per mantenere la serie",
+  "Sandbox_BYDT_MinBrushesForGoodDay_tooltip": "Lavaggi (a qualche ora di distanza) necessari in un giorno per mantenere la tua serie. Un giorno con meno la interrompe. Due lavaggi a qualche ora di distanza fanno sempre una buona giornata. 0 = la serie non si interrompe mai.",
   "Sandbox_BYDT_ToothbrushCondition": "Condizione dello spazzolino (max)",
   "Sandbox_BYDT_ToothbrushCondition_tooltip": "Durabilità (condizione) di uno spazzolino normale.",
   "Sandbox_BYDT_ToothpasteUses": "Utilizzi del dentifricio (max)",
@@ -207,5 +207,9 @@
   "Sandbox_BYDT_PhantomFadeDays": "Dolore dentale fantasma: giorni prima che svanisca",
   "Sandbox_BYDT_PhantomFadeDays_tooltip": "Dopo l'estrazione di un dente, gli episodi di dolore fantasma diventano più rari e cessano dopo questo numero di giorni di gioco. Estrarre un altro dente lo fa ripartire. 0 = non svanisce mai.",
   "Sandbox_BYDT_NoToothpasteEfficiency": "Efficienza senza dentifricio",
-  "Sandbox_BYDT_NoToothpasteEfficiency_tooltip": "Sostituisce l'efficienza del dentifricio quando ci si lava i denti con lo spazzolino ma senza dentifricio. 0.0 = conta solo lo spazzolino. Predefinito 0.00."
+  "Sandbox_BYDT_NoToothpasteEfficiency_tooltip": "Sostituisce l'efficienza del dentifricio quando ci si lava i denti con lo spazzolino ma senza dentifricio. 0.0 = conta solo lo spazzolino. Predefinito 0.00.",
+  "Sandbox_BYDT_HomemadeToothpasteEfficiency": "Efficienza del dentifricio fatto in casa",
+  "Sandbox_BYDT_HomemadeToothpasteEfficiency_tooltip": "Moltiplicatore di quanto bicarbonato, sale, carbone e foglie di menta sostituiscono il dentifricio (bicarbonato 0.8, sale e carbone 0.6, menta 0.4; il dentifricio è 1.0). Serve sempre acqua nelle vicinanze.",
+  "Sandbox_BYDT_HomemadeToothpasteUses": "Usi del dentifricio fatto in casa",
+  "Sandbox_BYDT_HomemadeToothpasteUses_tooltip": "Moltiplicatore di quanti lavaggi dà un oggetto: una confezione di bicarbonato o di sale 20, un pezzo di carbone 10, una foglia di menta 2."
 }

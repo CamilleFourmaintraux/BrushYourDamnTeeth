@@ -2,10 +2,13 @@
   "Tooltip_BYDT_Op_WrongStage": "Este tratamento não se aplica à cárie atual.",
   "Tooltip_BYDT_Op_NeedFirstAid": "Sua habilidade de Primeiros Socorros é baixa demais para tentar isso. Uma habilidade maior também aumenta a chance de sucesso.",
   "Tooltip_BYDT_Op_NeedTool": "Você não tem a ferramenta certa para este procedimento.",
-  "Tooltip_BYDT_Op_NeedDisinfectant": "Você precisa de algo para desinfetar: um pano desinfetado, bolas de algodão com álcool, lenços com álcool ou uma garrafa de desinfetante ou de bebida forte.",
-  "Tooltip_BYDT_Op_NeedSterileDressing": "Você precisa de um trapo desinfetado, bolas de algodão embebidas em álcool ou lenços com álcool.",
+  "Tooltip_BYDT_Op_NeedDisinfectant": "Você precisa de algo para desinfetar: um pano ou atadura desinfetados, bolas de algodão embebidas em álcool, lenços com álcool, ou uma garrafa de desinfetante ou de bebida forte.",
+  "Tooltip_BYDT_Op_NeedSterileDressing": "Você precisa de um pano ou atadura desinfetados, bolas de algodão embebidas em álcool ou lenços com álcool.",
   "Tooltip_BYDT_Op_NeedLiquidAntiseptic": "Você precisa de um antisséptico líquido: uma garrafa de desinfetante ou de bebida forte.",
   "Tooltip_BYDT_Op_NeedMirror": "Você precisa de um espelho para ver o que está fazendo: fique perto de um, sente-se em um carro ou carregue um.",
   "Tooltip_BYDT_Op_NeedLight": "Está escuro demais. Você precisa de mais luz para isso.",
-  "Tooltip_BYDT_BrushNoPaste": "Sem pasta de dentes à mão: escovar ainda ajuda, só que menos."
+  "Tooltip_BYDT_BrushNoPaste": "Sem pasta de dentes à mão: escovar ainda ajuda, só que menos.",
+  "Tooltip_BYDT_HomemadePaste": "Pasta de dentes caseira: precisa de água por perto e funciona pior que pasta de dentes de verdade.",
+  "Tooltip_BYDT_NeedWater": "Você precisa de água por perto: uma pia, um barril de chuva ou uma garrafa de água no inventário.",
+  "Tooltip_BYDT_NeedCleanWater": "Você precisa de água limpa por perto: uma pia, um barril de chuva ou uma garrafa de água potável no inventário."
 }

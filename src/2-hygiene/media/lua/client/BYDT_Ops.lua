@@ -18,7 +18,7 @@ Ops.TOOLS = {
 }
 Ops.ORDER = { "scrape", "extract" }
 Ops.ANIMS = { scrape = "ScrapeTeeth", extract = "FlossTeeth" }
-Ops.DRESSINGS = { AlcoholRippedSheets = true, AlcoholedCottonBalls = true, AlcoholWipes = true }
+Ops.DRESSINGS = { AlcoholRippedSheets = true, AlcoholBandage = true, AlcoholedCottonBalls = true, AlcoholWipes = true }
 Ops.ANTISEPTIC_KEYWORDS = {
     "alcohol", "disinfect", "whiskey", "whisky", "vodka", "rum", "gin",
     "brandy", "moonshine", "mouthwash", "antiseptic", "spirit",

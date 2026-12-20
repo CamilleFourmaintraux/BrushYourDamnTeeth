@@ -50,5 +50,6 @@
   "UI_BYDT_Advice_keepUp": "If I keep it up for another day, it should start to show.",
   "UI_BYDT_Advice_onTrack": "I'm on the right track, it should keep getting better.",
   "UI_BYDT_Advice_cavityScrape": "This cavity is still small: I could scrape it away with a scalpel in front of a mirror, or pull the tooth with pliers.",
-  "UI_BYDT_Advice_cavityExtract": "This tooth can't be saved anymore: I'll have to pull it out with pliers."
+  "UI_BYDT_Advice_cavityExtract": "This tooth can't be saved anymore: I'll have to pull it out with pliers.",
+  "UI_BYDT_NeedWater": "I need some water to brush with this."
 }

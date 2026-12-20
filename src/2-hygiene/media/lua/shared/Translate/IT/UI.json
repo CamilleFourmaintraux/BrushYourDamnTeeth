@@ -50,5 +50,6 @@
   "UI_BYDT_Advice_keepUp": "Se continuo così ancora un giorno, dovrebbe iniziare a vedersi.",
   "UI_BYDT_Advice_onTrack": "Sono sulla buona strada, dovrebbe continuare a migliorare.",
   "UI_BYDT_Advice_cavityScrape": "Questa carie è ancora piccola: potrei raschiarla via con un bisturi davanti a uno specchio, o togliere il dente con una pinza.",
-  "UI_BYDT_Advice_cavityExtract": "Questo dente non si può più salvare: dovrò toglierlo con una pinza."
+  "UI_BYDT_Advice_cavityExtract": "Questo dente non si può più salvare: dovrò toglierlo con una pinza.",
+  "UI_BYDT_NeedWater": "Mi serve dell'acqua per lavarmi i denti con questo."
 }
