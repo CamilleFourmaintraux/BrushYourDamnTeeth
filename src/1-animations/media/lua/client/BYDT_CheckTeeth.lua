@@ -65,7 +65,9 @@ end
 function BYDT_CheckTeethAction:endSpeech()
     self.over = true
     if self.speech then
-        self.character:setHaloNote("", 255, 255, 255, 0)
+        -- The game ignores a display time of 0 (the old one would keep an empty
+        -- box over the head): a tiny time lets the note go on the next tick.
+        self.character:setHaloNote("", 255, 255, 255, 0.01)
         self.speech = nil
     end
 end

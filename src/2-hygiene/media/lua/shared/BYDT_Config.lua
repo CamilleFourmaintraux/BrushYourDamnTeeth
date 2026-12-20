@@ -37,13 +37,21 @@ C.toothbrushUses = 60         -- brushes before a toothbrush wears out
 
 -- Homemade toothpaste from vanilla items, so brushing never depends on finding
 -- toothpaste. Water is required (not a bonus) and always used. Efficiency stands in
--- for the toothpaste's; uses = brushes per item.
+-- for the toothpaste's; uses = brushes per item. Each brush visibly uses some of it:
+-- a dose of baking soda, a point of the salt's food value, some of the charcoal's weight.
 C.homemade = {
-    BakingSoda = { efficiency = 0.80, uses = 20 },
-    Salt       = { efficiency = 0.60, uses = 20 },
-    Charcoal   = { efficiency = 0.60, uses = 10 },
-    MintHerb   = { efficiency = 0.40, uses = 2 },
+    BakingSoda      = { efficiency = 0.80, uses = 10 },
+    Salt            = { efficiency = 0.60, uses = 10 },
+    Charcoal        = { efficiency = 0.60, uses = 10 },
+    CharcoalCrafted = { efficiency = 0.60, uses = 10 },
+    MintHerb        = { efficiency = 0.40, uses = 2 },
+    MintHerbDried   = { efficiency = 0.40, uses = 2 },
 }
+
+-- Brushes one homemade item gives, with the sandbox multiplier.
+function C.homemadeUses(def)
+    return math.max(1, math.floor(def.uses * C.homemadeUsesMult + 0.5))
+end
 C.homemadeEffMult = 1.0
 C.homemadeUsesMult = 1.0
 

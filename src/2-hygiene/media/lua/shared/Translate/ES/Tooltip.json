@@ -10,5 +10,6 @@
   "Tooltip_BYDT_BrushNoPaste": "No tienes pasta de dientes: cepillarse sigue ayudando, pero menos.",
   "Tooltip_BYDT_HomemadePaste": "Pasta de dientes casera: necesita agua cerca y funciona peor que la pasta de verdad.",
   "Tooltip_BYDT_NeedWater": "Necesitas agua cerca: un lavabo, un barril de lluvia o una botella de agua en el inventario.",
-  "Tooltip_BYDT_NeedCleanWater": "Necesitas agua limpia cerca: un lavabo, un barril de lluvia o una botella de agua potable en el inventario."
+  "Tooltip_BYDT_NeedCleanWater": "Necesitas agua limpia cerca: un lavabo, un barril de lluvia o una botella de agua potable en el inventario.",
+  "Tooltip_BYDT_BrushesLeft": "Cepillados restantes: %1"
 }

@@ -211,5 +211,5 @@
   "Sandbox_BYDT_HomemadeToothpasteEfficiency": "Eficiencia de la pasta casera",
   "Sandbox_BYDT_HomemadeToothpasteEfficiency_tooltip": "Multiplicador de lo bien que el bicarbonato, la sal, el carbón y las hojas de menta sustituyen a la pasta de dientes (bicarbonato 0.8, sal y carbón 0.6, menta 0.4; la pasta de dientes es 1.0). Siempre necesitan agua cerca.",
   "Sandbox_BYDT_HomemadeToothpasteUses": "Usos de la pasta casera",
-  "Sandbox_BYDT_HomemadeToothpasteUses_tooltip": "Multiplicador de cuántos cepillados da un objeto: una caja de bicarbonato o de sal 20, un trozo de carbón 10, una hoja de menta 2."
+  "Sandbox_BYDT_HomemadeToothpasteUses_tooltip": "Multiplicador de cuántos cepillados da un objeto: una caja de bicarbonato o de sal 10, un trozo de carbón 10, una hoja de menta (fresca o seca) 2."
 }

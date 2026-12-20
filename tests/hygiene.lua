@@ -53,8 +53,16 @@ local function item(kind, fields)
     for k, v in pairs(fields or {}) do it[k] = v end
     function it:getID() return self.id end
     function it:getType() return self.kind end
+    -- Like the game: whole doses only (uses is the fraction left, doses = 1/UseDelta).
+    it.doses = it.doses or 1000
+    function it:getMaxUses() return self.doses end
+    function it:getCurrentUses() return math.floor(self.uses * self.doses + 0.5) end
+    function it:setCurrentUses(n) self.uses = n / self.doses end
     function it:getCurrentUsesFloat() return self.uses end
-    function it:setUsedDelta(v) self.uses = v end
+    function it:setUsedDelta(v) self.uses = math.floor(v * self.doses + 0.5) / self.doses end
+    it.weight = it.weight or 0.8
+    function it:getActualWeight() return self.weight end
+    function it:setActualWeight(w) self.weight = w end
     function it:getUseDelta() return 0.2 end
     function it:getCondition() return self.cond end
     function it:getConditionMax() return self.condMax end
@@ -321,7 +329,7 @@ check(notes[#notes] == "UI_BYDT_NoEffect_Recent", "brushing again too soon says 
 local floss = newPlayer_give(p, "DentalFloss")
 notes = {}
 S.floss(p, { floss = floss.id })
-check(notes[1] == "UI_BYDT_Floss_Done" and near(floss.uses, 1 - 1 / 15), "floss helps once and uses 1/15")
+check(notes[1] == "UI_BYDT_Floss_Done" and near(floss.uses - floss.md.BYDT_owed / floss.doses, 1 - 1 / 15), "floss helps once and uses 1/15")
 S.floss(p, { floss = floss.id })
 check(notes[2] == "UI_BYDT_NoEffect_Recent", "floss limited per day")
 
@@ -443,10 +451,25 @@ do
     check(d.lastBrushTime == hours and charcoal.md.BYDT_uses == 1 and near(bottle.fc.amount, 0.95),
           "charcoal brushing uses water and one use of the charcoal")
     check(near(d.lastBrushEffectiveness, R.effectiveness(C.efficiency.finger, 0.6, true)), "charcoal is a weaker paste")
+    check(near(charcoal.weight, 0.72), "the charcoal gets lighter as it is used")
     for i = 1, 9 do hours = hours + 5; S.brush(p, { paste = charcoal.id }) end
     check(p.inv:getItemWithIDRecursiv(charcoal.id) == nil, "a piece of charcoal lasts 10 brushes")
     for i = #p.items, 1, -1 do if p.items[i] == bottle then table.remove(p.items, i) end end
     d.rewardedBrushesToday = 0 -- leave the day as the next checks expect it
+end
+
+-- The game keeps whole doses: a floss with 5 doses still lasts FlossUses flosses.
+do
+    local floss = item("DentalFloss", { doses = 5 })
+    local gone = false
+    for i = 1, C.flossUses do gone = S.useDrainable(floss, C.flossUses) end
+    check(gone, "a 5-dose floss lasts exactly FlossUses flosses")
+    floss = item("DentalFloss", { doses = 5 })
+    for i = 1, 3 do S.useDrainable(floss, 15) end
+    check(floss:getCurrentUses() == 4, "a dose goes every 3 flosses")
+    local soda = item("BakingSoda", { doses = 10 })
+    S.useDrainable(soda, C.homemadeUses(C.homemade.BakingSoda))
+    check(soda:getCurrentUses() == 9, "each brush takes a visible dose of baking soda")
 end
 
 -- A boiled bandage disinfects and comes back dirty.

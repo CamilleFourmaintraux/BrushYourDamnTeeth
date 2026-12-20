@@ -211,5 +211,5 @@
   "Sandbox_BYDT_HomemadeToothpasteEfficiency": "Homemade toothpaste efficiency",
   "Sandbox_BYDT_HomemadeToothpasteEfficiency_tooltip": "Multiplier on how well baking soda, salt, charcoal and mint leaves work in place of toothpaste (baking soda 0.8, salt and charcoal 0.6, mint 0.4; toothpaste is 1.0). They always need water nearby.",
   "Sandbox_BYDT_HomemadeToothpasteUses": "Homemade toothpaste uses",
-  "Sandbox_BYDT_HomemadeToothpasteUses_tooltip": "Multiplier on how many brushes one item gives: a box of baking soda or of salt 20, a piece of charcoal 10, a mint leaf 2."
+  "Sandbox_BYDT_HomemadeToothpasteUses_tooltip": "Multiplier on how many brushes one item gives: a box of baking soda or of salt 10, a piece of charcoal 10, a mint leaf (fresh or dried) 2."
 }

@@ -10,5 +10,6 @@
   "Tooltip_BYDT_BrushNoPaste": "Sem pasta de dentes à mão: escovar ainda ajuda, só que menos.",
   "Tooltip_BYDT_HomemadePaste": "Pasta de dentes caseira: precisa de água por perto e funciona pior que pasta de dentes de verdade.",
   "Tooltip_BYDT_NeedWater": "Você precisa de água por perto: uma pia, um barril de chuva ou uma garrafa de água no inventário.",
-  "Tooltip_BYDT_NeedCleanWater": "Você precisa de água limpa por perto: uma pia, um barril de chuva ou uma garrafa de água potável no inventário."
+  "Tooltip_BYDT_NeedCleanWater": "Você precisa de água limpa por perto: uma pia, um barril de chuva ou uma garrafa de água potável no inventário.",
+  "Tooltip_BYDT_BrushesLeft": "Escovações restantes: %1"
 }

@@ -211,5 +211,5 @@
   "Sandbox_BYDT_HomemadeToothpasteEfficiency": "Wirksamkeit selbstgemachter Zahnpasta",
   "Sandbox_BYDT_HomemadeToothpasteEfficiency_tooltip": "Multiplikator dafür, wie gut Natron, Salz, Holzkohle und Minzblätter Zahnpasta ersetzen (Natron 0.8, Salz und Holzkohle 0.6, Minze 0.4; Zahnpasta ist 1.0). Sie brauchen immer Wasser in der Nähe.",
   "Sandbox_BYDT_HomemadeToothpasteUses": "Anwendungen selbstgemachter Zahnpasta",
-  "Sandbox_BYDT_HomemadeToothpasteUses_tooltip": "Multiplikator dafür, wie oft man mit einem Gegenstand putzen kann: eine Packung Natron oder Salz 20, ein Stück Holzkohle 10, ein Minzblatt 2."
+  "Sandbox_BYDT_HomemadeToothpasteUses_tooltip": "Multiplikator dafür, wie oft man mit einem Gegenstand putzen kann: eine Packung Natron oder Salz 10, ein Stück Holzkohle 10, ein Minzblatt (frisch oder getrocknet) 2."
 }

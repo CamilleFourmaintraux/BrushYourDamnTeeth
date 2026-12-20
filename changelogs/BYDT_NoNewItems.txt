@@ -24,7 +24,8 @@ Fairer cavities
 - Long-term hygiene has no hidden effect any more: everything you feel comes from a moodle (dirty mouth, cavity, infection, phantom pain). Poor hygiene only makes cavities and infections likelier. Servers can bring back its own unhappiness and pain in Sandbox.
 - The Scrape and Extract options show your chance of success and the recommended First Aid level, like the game's own repairs.
 - Check Teeth lasts as long as your character takes to say what they see, one line at a time: when it ends, everything has been said.
-- Homemade toothpaste: right-click baking soda, salt, charcoal or a mint leaf to brush with it. It needs water nearby and works less well than toothpaste, but charcoal and mint can always be found again.
+- Homemade toothpaste: right-click baking soda, salt, charcoal (found or made) or a mint leaf (fresh or dried) to brush with it. It needs water nearby and works less well than toothpaste, but charcoal and mint can always be found again. Each brush visibly uses some of it, and the menu shows how many brushes are left.
+- Fixed: dental floss never ran out (the game rounded each use away).
 - Sterilised bandages (boiled, like rags) can disinfect a dental operation.
 - A dental day now ends at 4:00 instead of the game's 7:00, so an early-morning brush counts for the right day.
 - Toothbrushes last 60 brushes (about a month).

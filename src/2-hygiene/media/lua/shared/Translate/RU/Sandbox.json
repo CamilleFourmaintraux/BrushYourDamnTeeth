@@ -211,5 +211,5 @@
   "Sandbox_BYDT_HomemadeToothpasteEfficiency": "Эффективность самодельной пасты",
   "Sandbox_BYDT_HomemadeToothpasteEfficiency_tooltip": "Множитель того, насколько хорошо сода, соль, древесный уголь и листья мяты заменяют зубную пасту (сода 0.8, соль и уголь 0.6, мята 0.4; зубная паста 1.0). Для них всегда нужна вода рядом.",
   "Sandbox_BYDT_HomemadeToothpasteUses": "Использования самодельной пасты",
-  "Sandbox_BYDT_HomemadeToothpasteUses_tooltip": "Множитель числа чисток с одного предмета: пачка соды или соли 20, кусок угля 10, лист мяты 2."
+  "Sandbox_BYDT_HomemadeToothpasteUses_tooltip": "Множитель числа чисток с одного предмета: пачка соды или соли 10, кусок угля 10, лист мяты (свежей или сушёной) 2."
 }

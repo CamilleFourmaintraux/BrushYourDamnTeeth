@@ -52,6 +52,25 @@ function Homemade.isHomemade(item)
     return item ~= nil and C.homemade[item:getType()] ~= nil
 end
 
+-- Brushes this item still gives, counted as the server uses it up.
+function Homemade.brushesLeft(item)
+    local def = C.homemade[item:getType()]
+    if not def then return 0 end
+    local uses = C.homemadeUses(def)
+    if instanceof(item, "DrainableComboItem") then
+        local per = math.max(1, item:getMaxUses()) / uses
+        local owed = item:getModData().BYDT_owed or 0
+        return math.max(1, math.ceil((item:getCurrentUses() - owed) / per - 1e-6))
+    end
+    if instanceof(item, "Food") then
+        local base = item:getBaseHunger()
+        if base and base < 0 then
+            return math.max(1, math.floor(item:getHungChange() / (base / uses) + 0.5))
+        end
+    end
+    return math.max(1, uses - (item:getModData().BYDT_uses or 0))
+end
+
 local function setTooltip(option, label, description)
     local tooltip = ISToolTip:new()
     tooltip:initialise()
@@ -70,7 +89,8 @@ local function onFillInventoryMenu(playerNum, context, items)
     local label = getText(brush and "ContextMenu_BYDT_BrushTeeth" or "ContextMenu_BYDT_BrushTeethFinger")
     if Homemade.hasWater(player) then
         local option = context:addOption(label, player, BYDT.Brush.queue, brush, paste)
-        setTooltip(option, label, getText("Tooltip_BYDT_HomemadePaste"))
+        setTooltip(option, label, getText("Tooltip_BYDT_HomemadePaste") .. " <LINE> "
+            .. getText("Tooltip_BYDT_BrushesLeft", Homemade.brushesLeft(paste)))
     else
         local option = context:addOption(label, nil, nil)
         option.notAvailable = true

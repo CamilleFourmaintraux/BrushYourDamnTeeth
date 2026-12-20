@@ -10,5 +10,6 @@
   "Tooltip_BYDT_BrushNoPaste": "Keine Zahnpasta zur Hand: Putzen hilft trotzdem, nur weniger.",
   "Tooltip_BYDT_HomemadePaste": "Selbstgemachte Zahnpasta: braucht Wasser in der Nähe und wirkt schlechter als echte Zahnpasta.",
   "Tooltip_BYDT_NeedWater": "Du brauchst Wasser in der Nähe: ein Waschbecken, eine Regentonne oder eine Flasche Wasser im Inventar.",
-  "Tooltip_BYDT_NeedCleanWater": "Du brauchst sauberes Wasser in der Nähe: ein Waschbecken, eine Regentonne oder eine Flasche Trinkwasser im Inventar."
+  "Tooltip_BYDT_NeedCleanWater": "Du brauchst sauberes Wasser in der Nähe: ein Waschbecken, eine Regentonne oder eine Flasche Trinkwasser im Inventar.",
+  "Tooltip_BYDT_BrushesLeft": "Verbleibende Putzvorgänge: %1"
 }

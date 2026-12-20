@@ -163,20 +163,29 @@ local function syncItem(item)
     if isServer() then item:syncItemFields() end
 end
 
--- One use of a drainable; returns true and removes it when it runs out.
+-- One use of a drainable, when an item gives `uses` uses. The game keeps whole doses
+-- (a vanilla floss has 5, a box of baking soda 10) and rounds anything finer, so the
+-- part of a dose already used is kept in modData and a dose goes once it adds up.
+-- Returns true and removes the item when it runs out.
 function S.useDrainable(item, uses)
-    local left = math.max(0, item:getCurrentUsesFloat() - 1 / math.max(1, uses))
-    if left <= 0.0001 then
+    local doses = math.max(1, item:getMaxUses())
+    local md = item:getModData()
+    local owed = (md.BYDT_owed or 0) + doses / math.max(1, uses)
+    local whole = math.floor(owed + 1e-6)
+    md.BYDT_owed = math.max(0, owed - whole)
+    local left = item:getCurrentUses() - whole
+    if left <= 0 then
         removeItem(item)
         return true
     end
-    item:setUsedDelta(left)
+    item:setCurrentUses(left)
     syncItem(item)
     return false
 end
 
--- Homemade toothpaste: one brush's worth of a baking soda box, salt, a mint leaf
--- or a piece of charcoal. Food shrinks like a spice; other items count their uses.
+-- Homemade toothpaste: one brush's worth of baking soda, salt, mint or charcoal.
+-- Drainables lose doses, food loses food value like a spice, and anything else
+-- (charcoal) counts its uses and gets lighter, so the player sees it go.
 function S.useHomemade(item, uses)
     if instanceof(item, "DrainableComboItem") then return S.useDrainable(item, uses) end
     if instanceof(item, "Food") then
@@ -198,6 +207,9 @@ function S.useHomemade(item, uses)
         removeItem(item)
         return true
     end
+    md.BYDT_weight = md.BYDT_weight or item:getActualWeight()
+    item:setActualWeight(md.BYDT_weight * (uses - md.BYDT_uses) / uses)
+    syncItem(item)
     return false
 end
 
@@ -317,7 +329,7 @@ function S.brush(player, args)
     end
     R.brush(d, t, effectiveness)
     if homemade then
-        S.useHomemade(paste, math.max(1, math.floor(homemade.uses * C.homemadeUsesMult + 0.5)))
+        S.useHomemade(paste, C.homemadeUses(homemade))
     elseif paste then
         S.useDrainable(paste, C.toothpasteUses)
     end

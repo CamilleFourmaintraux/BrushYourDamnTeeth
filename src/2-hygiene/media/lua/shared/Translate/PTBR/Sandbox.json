@@ -211,5 +211,5 @@
   "Sandbox_BYDT_HomemadeToothpasteEfficiency": "Eficiência da pasta caseira",
   "Sandbox_BYDT_HomemadeToothpasteEfficiency_tooltip": "Multiplicador de quão bem bicarbonato, sal, carvão e folhas de hortelã substituem a pasta de dentes (bicarbonato 0.8, sal e carvão 0.6, hortelã 0.4; a pasta de dentes é 1.0). Sempre precisam de água por perto.",
   "Sandbox_BYDT_HomemadeToothpasteUses": "Usos da pasta caseira",
-  "Sandbox_BYDT_HomemadeToothpasteUses_tooltip": "Multiplicador de quantas escovações um item rende: uma caixa de bicarbonato ou de sal 20, um pedaço de carvão 10, uma folha de hortelã 2."
+  "Sandbox_BYDT_HomemadeToothpasteUses_tooltip": "Multiplicador de quantas escovações um item rende: uma caixa de bicarbonato ou de sal 10, um pedaço de carvão 10, uma folha de hortelã (fresca ou seca) 2."
 }
