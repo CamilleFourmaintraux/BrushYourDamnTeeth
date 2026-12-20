@@ -207,6 +207,21 @@ do -- infection: without antibiotics a severe infection can't heal past the cap
 end
 
 -- ------------------------------------------------------------ gameplay loop fixes
+do -- a good day protects the streak for one day; the second missed day costs
+    local t = { dentalHygiene = 0.5, streakGameplay = 2, lastDayGood = true, rewardedBrushesToday = 0, lastRolloverDay = 1 }
+    check(R.streakProtected(t), "a good day protects the next one")
+    R.rollover(t, 2)
+    check(t.streakGameplay == 2 and not R.streakProtected(t), "one missed day after a good day costs nothing")
+    R.rollover(t, 3)
+    check(t.streakGameplay == 1, "the second missed day in a row lowers the streak")
+    t.rewardedBrushesToday = 1
+    R.rollover(t, 4)
+    check(t.streakGameplay == 1, "one brush a day keeps the streak")
+    t.lastDayGood, t.streakGameplay, t.rewardedBrushesToday = true, 2, 0
+    R.rollover(t, 7) -- three days offline
+    check(t.streakGameplay == 0, "only one day is protected, even offline")
+end
+
 do -- the dental day starts at 4:00, not at the game's 7:00
     check(R.dayIndex(3, 3.9) == 3 and R.dayIndex(3, 4) == 4 and R.dayIndex(3, 6.9) == 4, "day turns at 4:00")
     check(R.dayIndex(4, 7) == 4 and R.dayIndex(4, 23) == 4, "and stays the same once the game counts the night")
@@ -497,6 +512,26 @@ do
     check(near(od.dentalHygiene, 0.3) and d.dentalHygiene == mine, "debug applies to the clicked player")
     S.debug(p, { what = "hygiene", value = 0.3, targetId = 99 })
     check(d.dentalHygiene == mine, "debug on a player who left does nothing")
+
+    -- Fast lethal infection: the clicked player dies within minutes of game time.
+    local parts = {}
+    for i = 1, 3 do
+        local part = { hp = 100 }
+        function part:getHealth() return self.hp end
+        function part:SetHealth(v) self.hp = v end
+        parts[i] = part
+    end
+    local body = other.getBodyDamage(other)
+    body.getBodyParts = function() return list(parts) end
+    other.getBodyDamage = function() return body end
+    S.debug(p, { what = "lethalFast", value = 0, targetId = 7 })
+    check(od.infectionStage == 4 and od.debugFastDrain, "fast lethal infection set")
+    local saved = onlinePlayers
+    onlinePlayers = { other }
+    local ticks = 0
+    while not other.killed and ticks < 200 do ticks = ticks + 1; fire("EveryTenMinutes") end
+    onlinePlayers = saved
+    check(other.killed and ticks <= 60, "a fast lethal infection kills within ten game hours (" .. ticks .. " ticks)")
     p.getRole = function() return { hasCapability = function() return false end } end
 end
 

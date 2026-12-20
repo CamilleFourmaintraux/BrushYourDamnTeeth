@@ -703,7 +703,7 @@ option BYDT.MinBrushesForGoodDay
     type = integer,
     min = 0,
     max = 10,
-    default = 2,
+    default = 1,
     page = BYDT_Advanced,
     translation = BYDT_MinBrushesForGoodDay,
 }

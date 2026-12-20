@@ -16,8 +16,10 @@ local SPEECH_WAIT_MS = 3000         -- no answer by then: fall back to the sandb
 local SPEECH_HALO_TIME = 10000      -- each message stays up until the next one replaces it
 
 -- Time to say one message, in action time: a short pause plus time to read it.
+-- Time to read a line, scaled by the player's reading speed (mod options).
 function BYDT_CheckTeethAction.speechTime(text)
-    return 70 + 3 * string.len(text or "")
+    local mult = BYDT.readingTimeMult and BYDT.readingTimeMult() or 1
+    return (70 + 3 * string.len(text or "")) * mult
 end
 
 local function sayNow(character, text)

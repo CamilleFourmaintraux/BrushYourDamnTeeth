@@ -136,14 +136,21 @@ function R.floss(d, day)
 end
 
 -- =========================================================== daily rating
+-- A good day (see brushesForGoodDay) protects the streak for the next day: one day
+-- without enough brushing after it costs nothing, the second in a row does.
+function R.streakProtected(d)
+    return d.lastDayGood == true and (d.streakGameplay or 0) > 0
+end
+
 local function rateDay(d, brushes, worstLevel, bestEff)
+    local protected = R.streakProtected(d)
     d.lastDayGood = brushes >= C.brushesForGoodDay
     if d.lastDayGood then
         d.streakGameplay = math.min((d.streakGameplay or 0) + 1, C.streakCap)
         d.streakDisplay = (d.streakDisplay or 0) + 1
         R.infectionDay(d, true)
     else
-        if brushes < C.brushesToAvoidDecline then
+        if brushes < C.brushesToAvoidDecline and not protected then
             d.streakGameplay = math.max((d.streakGameplay or 0) - 1, 0)
             d.streakDisplay = 0
         end

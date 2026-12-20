@@ -385,6 +385,9 @@ function S.check(player)
             lines[#lines + 1] = { key = "UI_BYDT_MissingTeeth_many", arg = lost }
         end
     end
+    if R.streakProtected(d) and (d.rewardedBrushesToday or 0) < C.brushesToAvoidDecline then
+        lines[#lines + 1] = { key = "UI_BYDT_Streak_protected" }
+    end
     local advice = R.checkAdvice(d)
     if advice then
         local key = ADVICE[advice]
@@ -535,6 +538,10 @@ function DEBUG.cavity(d, v, t)
 end
 function DEBUG.infection(d, v, t) R.setInfection(d, v, t) end
 function DEBUG.phantom(d, v, t) R.setPhantom(d, v, t) end
+function DEBUG.lethalFast(d, _, t)
+    if (d.infectionStage or 0) < 4 then R.setInfection(d, 4, t) end
+    d.debugFastDrain = true
+end
 function DEBUG.teeth(d, v) d.teethPulled = math.max(0, math.min(C.totalTeeth, v)) end
 function DEBUG.resetFloss(d) d.flossDay, d.flossGainToday = -1, 0 end
 function DEBUG.resetBrush(d)
@@ -548,7 +555,11 @@ function DEBUG.removePain(d, _, _, player)
     head:setAdditionalPain(0)
     if isServer() then syncBodyPart(head, FULL_BODY_MASK) end
 end
-function DEBUG.print(d)
+function DEBUG.print(d, _, _, player)
+    -- The server's own numbers, to compare with what a client shows.
+    local ok, xp = pcall(function() return player:getXp():getXP(Perks.Doctor) end)
+    print(string.format("[BYDT] %s: First Aid level %s, XP %s", tostring(player:getUsername()),
+        tostring(player:getPerkLevel(Perks.Doctor)), ok and tostring(xp) or "?"))
     local keys = {}
     for k in pairs(d) do keys[#keys + 1] = k end
     table.sort(keys)

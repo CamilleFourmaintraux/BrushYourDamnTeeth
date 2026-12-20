@@ -51,5 +51,11 @@
   "UI_BYDT_Advice_onTrack": "I'm on the right track, it should keep getting better.",
   "UI_BYDT_Advice_cavityScrape": "This cavity is still small: I could scrape it away with a scalpel in front of a mirror, or pull the tooth with pliers.",
   "UI_BYDT_Advice_cavityExtract": "This tooth can't be saved anymore: I'll have to pull it out with pliers.",
-  "UI_BYDT_NeedWater": "I need some water to brush with this."
+  "UI_BYDT_NeedWater": "I need some water to brush with this.",
+  "UI_options_BYDT_readingSpeed": "Reading speed",
+  "UI_options_BYDT_readingSpeed_tooltip": "How long what your character says about their teeth stays above their head. Checking your teeth at a mirror takes as long as reading it.",
+  "UI_options_BYDT_readingSpeed_slow": "Slow",
+  "UI_options_BYDT_readingSpeed_normal": "Normal",
+  "UI_options_BYDT_readingSpeed_fast": "Fast",
+  "UI_BYDT_Streak_protected": "I brushed well yesterday, so skipping today won't undo my progress."
 }

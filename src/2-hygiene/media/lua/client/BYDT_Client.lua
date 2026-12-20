@@ -1,6 +1,7 @@
 -- Client side of the dental state: reports finished actions to the server and keeps
 -- the state it sends back, for moodles, menus and messages.
 require "BYDT_Core"
+require "BYDT_ModOptions"
 require "BYDT_Config"
 require "BYDT_Rules"
 
@@ -26,8 +27,20 @@ function Client.send(player, command, args)
     end
 end
 
+-- Per player, in the mod options: slow, normal or fast reading.
+if PZAPI and PZAPI.ModOptions then
+    local options = PZAPI.ModOptions:getOptions("BYDT")
+    if options and not options:getOption("readingSpeed") then
+        local speed = options:addComboBox("readingSpeed", getText("UI_options_BYDT_readingSpeed"),
+                                          getText("UI_options_BYDT_readingSpeed_tooltip"))
+        speed:addItem("UI_options_BYDT_readingSpeed_slow")
+        speed:addItem("UI_options_BYDT_readingSpeed_normal", true)
+        speed:addItem("UI_options_BYDT_readingSpeed_fast")
+    end
+end
+
 function Client.tipDuration()
-    return 400
+    return 400 * (BYDT.readingTimeMult and BYDT.readingTimeMult() or 1)
 end
 
 function Client.say(player, text)

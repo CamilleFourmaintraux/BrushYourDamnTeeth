@@ -51,11 +51,16 @@ end
 
 local function stopDrain(d)
     d.infectionDrain = nil
+    d.debugFastDrain = nil
 end
+
+-- Debug menu: drain 100 times faster and skip the wait before the chest, so a
+-- lethal infection can be tested in minutes.
+local DEBUG_FAST_DRAIN = 100
 
 local function drainTick(player, d)
     if (d.infectionStage or 0) < 4 or not d.infectionLosingHealth then
-        if d.infectionDrain then stopDrain(d) end
+        if d.infectionDrain or d.debugFastDrain then stopDrain(d) end
         return
     end
     local drain = d.infectionDrain
@@ -68,12 +73,13 @@ local function drainTick(player, d)
     local loss = inf.lethalHealthLoss * inf.lethalLossMult
     local lastDose = d.infectionLastAntibiotics
     if lastDose and now() - lastDose < inf.antibioticsCooldownHours then loss = loss * inf.lethalAntibioticSlow end
+    if d.debugFastDrain then loss = loss * DEBUG_FAST_DRAIN end
     for key, ceiling in pairs(drain.ceilings) do
         drain.ceilings[key] = math.max(0, ceiling - loss)
     end
     clampToCeilings(player, drain)
 
-    if drain.phase == 1 and (d.lethalCyclesPassed or 0) >= inf.spreadCycles then
+    if drain.phase == 1 and ((d.lethalCyclesPassed or 0) >= inf.spreadCycles or d.debugFastDrain) then
         drain.phase = 2
         drainPart(player, drain, CHEST())
     elseif drain.phase == 2 and allDrained(drain) then

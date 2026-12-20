@@ -79,6 +79,7 @@ Events.OnFillWorldObjectContextMenu.Add(function(playerNum, context, worldobject
     stepMenu(context, menu, getText("ContextMenu_BYDT_SetPhantom"), player, target, "phantom", { 0, 1, 2, 3, 4 })
     stepMenu(context, menu, getText("ContextMenu_BYDT_SetTeethPulled"), player, target, "teeth",
              { 0, 1, 2, 5, 10, 16, 24, 31, 32 })
+    menu:addOption(getText("ContextMenu_BYDT_LethalFast"), player, set, target, "lethalFast", 0)
     menu:addOption(getText("ContextMenu_BYDT_ResetFloss"), player, set, target, "resetFloss", 0)
     menu:addOption(getText("ContextMenu_BYDT_ResetBrush"), player, set, target, "resetBrush", 0)
     menu:addOption(getText("ContextMenu_BYDT_ResetCooldowns"), player, set, target, "resetCooldowns", 0)

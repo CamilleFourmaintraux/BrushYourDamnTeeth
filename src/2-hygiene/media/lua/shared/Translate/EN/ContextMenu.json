@@ -14,5 +14,6 @@
   "ContextMenu_BYDT_SetInfection": "Set Mouth Infection Stage",
   "ContextMenu_BYDT_SetPhantom": "Set Phantom Pain Stage",
   "ContextMenu_BYDT_BrushTeethNoPaste": "Brush Teeth (no toothpaste)",
-  "ContextMenu_BYDT_DebugPlayer": "[BYDT] Debug - %1"
+  "ContextMenu_BYDT_DebugPlayer": "[BYDT] Debug - %1",
+  "ContextMenu_BYDT_LethalFast": "Lethal Infection, Fast (dies in minutes)"
 }

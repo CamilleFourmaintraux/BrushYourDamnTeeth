@@ -10,7 +10,7 @@
   "Sandbox_BYDT_DaysPerLevel": "Days per mouth state level",
   "Sandbox_BYDT_DaysPerLevel_tooltip": "Extra days without brushing to reach each next bad level.",
   "Sandbox_BYDT_MinBrushesForGoodDay": "Brushes to keep the streak",
-  "Sandbox_BYDT_MinBrushesForGoodDay_tooltip": "Brushes (a few hours apart) needed in a day to keep your brushing streak going. A day with fewer breaks it. Two brushes a few hours apart always make a good day. 0 = the streak never breaks.",
+  "Sandbox_BYDT_MinBrushesForGoodDay_tooltip": "Brushes (a few hours apart) needed in a day to keep your brushing streak going. A day with fewer breaks it, unless the day before was a good day (two brushes a few hours apart): a good day protects the streak for one day. 0 = the streak never breaks.",
   "Sandbox_BYDT_ToothbrushCondition": "Toothbrush condition (max)",
   "Sandbox_BYDT_ToothbrushCondition_tooltip": "Durability (condition) of a normal toothbrush.",
   "Sandbox_BYDT_ToothpasteUses": "Toothpaste uses (max)",

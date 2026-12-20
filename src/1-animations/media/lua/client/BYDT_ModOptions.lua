@@ -11,6 +11,16 @@ if PZAPI and PZAPI.ModOptions then
     end
 end
 
+-- How long what the character says stays up, per player: slow, normal, fast.
+-- The option itself is added by the layer that makes the character speak.
+local READING_MULT = { 1.5, 1.0, 0.7 }
+function BYDT.readingTimeMult()
+    if not (PZAPI and PZAPI.ModOptions) then return 1 end
+    local options = PZAPI.ModOptions:getOptions(OPTIONS_ID)
+    local option = options and options:getOption("readingSpeed")
+    return option and READING_MULT[option:getValue()] or 1
+end
+
 function BYDT.soundEnabled(id)
     if not (PZAPI and PZAPI.ModOptions) then return true end
     local options = PZAPI.ModOptions:getOptions(OPTIONS_ID)
