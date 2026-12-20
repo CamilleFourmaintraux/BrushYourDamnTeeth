@@ -18,7 +18,7 @@ ISInventoryPage = { dirtyUI = function() refreshes = refreshes + 1 end,
 getDebug = function() return false end
 Metabolics = { LightDomestic = 1 }
 luautils = { stringStarts = function(s, p) return s:sub(1, #p) == p end,
-             walkAdj = function() end }
+             walkAdj = function(_, sq) walkedAdj = sq end }
 instanceof = function(o, class) return type(o) == "table" and o.class == class end
 
 local function derive(self, name)
@@ -255,7 +255,7 @@ local function worldObject(class, props, at)
     at = at or square
     local w = { class = class, getSquare = function() return at end }
     table.insert(at.objects, w)
-    w.getSprite = function() return { getProperties = function()
+    w.getSprite = function() return { getName = function() return props.name end, getProperties = function()
         return { has = function(_, k) return props[k] ~= nil end, get = function(_, k) return props[k] end } end } end
     return w
 end
@@ -277,5 +277,44 @@ assert(#menu(handlers.world, { other }) == 0, "mirror of another room ignored")
 -- Nearest wins, and the clicked square's own mirror is found.
 local own = worldObject("IsoObject", { CustomName = "Mirror" }, square)
 o = menu(handlers.world, { own }); click(o[1]); run(function() assert(player.facing == own) end)
+
+-- A wall with a decoration hanging on it.
+local function decoratedWall(name, at, props)
+    local w = worldObject("IsoObject", { name = "walls_interior_house_02_48" }, at)
+    local deco = { getName = function() return name end,
+                   getProperties = function() return { has = function(_, k) return (props or {})[k] ~= nil end,
+                                                        get = function(_, k) return (props or {})[k] end } end }
+    w.getAttachedAnimSprite = function() return list({ { getParentSprite = function() return deco end } }) end
+    return w
+end
+player.getCurrentSquare = function(self) return self.square end
+
+-- The tall mirror walls_decoration_01_8 faces east from the west wall of 1,1. The click
+-- lands behind the wall, in the other room; the player stands in the mirror's room.
+for _, s2 in pairs(grid) do s2.objects = {} end
+local tall = decoratedWall("walls_decoration_01_8", grid["1,1"])
+o = menu(handlers.world, { worldObject("IsoObject", {}, grid["0,0"]) })
+assert(o[1] and o[1].name == "ContextMenu_BYDT_CheckTeethMirror", "tall mirror found from behind its wall")
+walkedTo = nil
+click(o[1]); run(function() assert(player.facing == tall) end)
+assert(walkedTo == grid["1,1"], "stands on the tall mirror's own square")
+player.square = grid["4,0"]
+assert(#menu(handlers.world, { worldObject("IsoObject", {}, grid["0,0"]) }) == 0, "not from another room")
+player.square = square
+-- Facing south (walls_decoration_01_9): also looked into from its own square.
+for _, s2 in pairs(grid) do s2.objects = {} end
+decoratedWall("walls_decoration_01_9", grid["2,1"])
+walkedTo = nil
+o = menu(handlers.world, { worldObject("IsoObject", {}, grid["2,2"]) }); click(o[1]); run()
+assert(walkedTo == grid["2,1"])
+
+-- Any other wall mirror keeps the rules it had: no player-room shortcut, and the
+-- character walks next to the wall as before (the bug of the first attempt).
+for _, s2 in pairs(grid) do s2.objects = {} end
+local plain = decoratedWall("walls_decoration_01_40", grid["1,1"], { IsMirror = "", Facing = "E" })
+assert(#menu(handlers.world, { worldObject("IsoObject", {}, grid["0,0"]) }) == 0, "plain mirror not found from behind its wall")
+walkedTo, walkedAdj = nil, nil
+o = menu(handlers.world, { worldObject("IsoObject", {}, grid["1,2"]) }); click(o[1]); run()
+assert(walkedTo == nil and walkedAdj == grid["1,1"], "plain wall mirror: same walk as before")
 
 print("animations: all checks passed")

@@ -34,6 +34,39 @@ function Client.say(player, text)
     player:setHaloNote(text, 255, 255, 255, Client.tipDuration())
 end
 
+-- Messages waiting for the one above the character to disappear, per player.
+local waiting = {}
+
+local function haloShowing(player, shownAt)
+    local ok, left = pcall(function() return player:getHaloTimerCount() end)
+    if ok and type(left) == "number" then return left > 0 end
+    -- Unknown timer: assume the note lasts its duration at 60 updates a second.
+    return getTimestampMs() - shownAt < Client.tipDuration() / 60 * 1000
+end
+
+local function showWaiting()
+    for player, queue in pairs(waiting) do
+        if player:isDead() then
+            waiting[player] = nil
+        elseif not haloShowing(player, queue.shownAt) then
+            Client.say(player, table.remove(queue, 1))
+            queue.shownAt = getTimestampMs()
+            if #queue == 0 then waiting[player] = nil end
+        end
+    end
+end
+Events.OnTick.Add(showWaiting)
+
+-- Shows the first message now and each next one once the previous has faded.
+function Client.sayInTurn(player, messages)
+    if #messages == 0 then return end
+    Client.say(player, messages[1])
+    if #messages == 1 then waiting[player] = nil; return end
+    local queue = { shownAt = getTimestampMs() }
+    for i = 2, #messages do queue[#queue + 1] = messages[i] end
+    waiting[player] = queue
+end
+
 local function text(key, arg)
     if arg ~= nil then return getText(key, arg) end
     return getText(key)
@@ -51,10 +84,18 @@ end
 function HANDLERS.note(player, args)
     Client.say(player, text(args.key, args.arg))
 end
+-- Check Teeth comes in at most two messages: the second waits until the first is gone.
 function HANDLERS.check(player, args)
-    local parts = {}
-    for _, line in ipairs(args.lines or {}) do parts[#parts + 1] = text(line.key, line.arg) end
-    Client.say(player, table.concat(parts, " "))
+    local parts = { {}, {} }
+    for _, line in ipairs(args.lines or {}) do
+        local part = parts[line.part == 2 and 2 or 1]
+        part[#part + 1] = text(line.key, line.arg)
+    end
+    local messages = {}
+    for _, part in ipairs(parts) do
+        if #part > 0 then messages[#messages + 1] = table.concat(part, " ") end
+    end
+    Client.sayInTurn(player, messages)
 end
 
 function Client.receive(player, command, args)

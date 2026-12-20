@@ -465,13 +465,6 @@ function R.opSuccessChance(op, firstAid)
     return clamp01(1 - (need - base) / luck)
 end
 
--- How the character feels about trying: "confident", "unsure" or "risky".
-function R.opConfidence(op, firstAid)
-    local chance = R.opSuccessChance(op, firstAid)
-    if chance >= 0.9 then return "confident" elseif chance >= 0.5 then return "unsure" end
-    return "risky"
-end
-
 -- <0.2 critical failure, <0.5 failure, <0.8 success, otherwise critical success.
 function R.opTier(result)
     if not C.ops.canFail and result < 0.5 then return "success" end

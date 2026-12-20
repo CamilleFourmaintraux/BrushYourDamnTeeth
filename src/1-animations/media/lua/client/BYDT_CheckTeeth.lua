@@ -110,10 +110,39 @@ local function spriteIsMirror(sprite)
     return false
 end
 
+-- The tall wall mirror, facing east (01_8) or south (01_9). Its tile has no IsMirror
+-- property, it is drawn over the squares in front of it, and it is looked into from
+-- its own square. Every other mirror keeps the general rules below.
+local TALL_MIRRORS = {
+    walls_decoration_01_8 = "E",
+    walls_decoration_01_9 = "S",
+}
+
+local function tallMirrorFacing(obj)
+    if not obj then return nil end
+    local sprite = obj.getSprite and obj:getSprite() or nil
+    local name = sprite and sprite.getName and sprite:getName() or nil
+    if name and TALL_MIRRORS[name] then return TALL_MIRRORS[name] end
+    local attached = obj.getAttachedAnimSprite and obj:getAttachedAnimSprite() or nil
+    if attached then
+        for n = 0, attached:size() - 1 do
+            local spr = attached:get(n)
+            local parent = spr and spr:getParentSprite() or nil
+            local parentName = parent and parent:getName() or nil
+            if parentName and TALL_MIRRORS[parentName] then return TALL_MIRRORS[parentName] end
+        end
+    end
+    return nil
+end
+
 -- Wall mirrors aren't in worldobjects: they hang as attached walls_decoration sprites.
 local function objectIsMirror(obj)
     if not obj then
         return false
+    end
+
+    if tallMirrorFacing(obj) then
+        return true
     end
 
     if obj.getSprite and spriteIsMirror(obj:getSprite()) then
@@ -143,6 +172,10 @@ local function mirrorFrontSquare(mirror)
     local square = mirror.getSquare and mirror:getSquare() or nil
     if not square then
         return nil
+    end
+
+    if tallMirrorFacing(mirror) then
+        return square
     end
 
     local sprite = mirror:getSprite()
@@ -199,7 +232,11 @@ end
 
 -- Tall wall mirrors are drawn over the squares in front of them, so the click often lands
 -- on a neighbouring square: search one square around it, in the same room, nearest first.
-local function findWorldMirror(worldobjects)
+-- The click on the tall mirror (TALL_MIRRORS) may even land behind its wall: that one is
+-- also accepted when the player stands in its room.
+local function findWorldMirror(worldobjects, player)
+    local playerSquare = player and player.getCurrentSquare and player:getCurrentSquare() or nil
+    local playerRoom = roomOf(playerSquare)
     local seen, best, bestDistance = {}, nil, nil
     local firstSquare = nil
     for _, object in ipairs(worldobjects) do
@@ -211,7 +248,11 @@ local function findWorldMirror(worldobjects)
             mirrorsAround(clicked, function(sq, obj, distance)
                 if (bestDistance == nil or distance < bestDistance) and objectIsMirror(obj) then
                     local front = mirrorFrontSquare(obj)
-                    if roomOf(sq) == room or (front and roomOf(front) == room) then
+                    local inRoom = roomOf(sq) == room or (front and roomOf(front) == room)
+                    if not inRoom and playerRoom ~= nil and tallMirrorFacing(obj) then
+                        inRoom = roomOf(sq) == playerRoom
+                    end
+                    if inRoom then
                         best, bestDistance = obj, distance
                     end
                 end
@@ -232,7 +273,9 @@ local function walkToMirror(player, mirror)
 
     local target = mirrorFrontSquare(mirror)
 
-    if target and AdjacentFreeTileFinder.privTrySquare(square, target) then
+    if target == square then
+        ISTimedActionQueue.add(ISWalkToTimedAction:new(player, target))
+    elseif target and AdjacentFreeTileFinder.privTrySquare(square, target) then
         ISTimedActionQueue.add(ISWalkToTimedAction:new(player, target))
     else
         luautils.walkAdj(player, square, true)
@@ -332,7 +375,7 @@ local function onFillWorldMenu(playerNum, context, worldobjects, test)
         return
     end
 
-    local mirror = findWorldMirror(worldobjects)
+    local mirror = findWorldMirror(worldobjects, player)
     if mirror then
         context:addOption(
             checkLabel("Mirror"),

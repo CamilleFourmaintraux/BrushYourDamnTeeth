@@ -1,6 +1,5 @@
 {
   "ContextMenu_BYDT_CheckTeethCar": "Осмотреть зубы в зеркале машины",
-  "ContextMenu_BYDT_Debug": "[BYDT] Отладка",
   "ContextMenu_BYDT_SetHygiene": "Задать гигиену полости рта",
   "ContextMenu_BYDT_SetMouthState": "Задать состояние рта (мудл)",
   "ContextMenu_BYDT_ResetFloss": "Сбросить зубную нить (разрешить сегодня)",
@@ -14,5 +13,6 @@
   "ContextMenu_BYDT_ResetCooldowns": "Сбросить перезарядку (ополаскиватель и антибиотики)",
   "ContextMenu_BYDT_SetInfection": "Задать стадию инфекции полости рта",
   "ContextMenu_BYDT_SetPhantom": "Задать стадию фантомной боли",
-  "ContextMenu_BYDT_BrushTeethNoPaste": "Почистить зубы (без пасты)"
+  "ContextMenu_BYDT_BrushTeethNoPaste": "Почистить зубы (без пасты)",
+  "ContextMenu_BYDT_DebugPlayer": "[BYDT] Debug - %1"
 }

@@ -1,7 +1,7 @@
 module BrushYourDamnTeeth
 {
     /* Played on each client by BYDT_Sound.lua with playSoundLocal().
-       Quiet and short-range: heard in the same room, not across the building. */
+       Very quiet and short-range: heard right next to the character, barely from the next room. */
     sound BYDT_Brushing
     {
         category = Item,
@@ -9,8 +9,8 @@ module BrushYourDamnTeeth
         clip
         {
             file = media/sound/BYDT_Brushing.ogg,
-            volume = 0.5,
-            distanceMax = 8,
+            volume = 0.25,
+            distanceMax = 5,
         }
     }
 }

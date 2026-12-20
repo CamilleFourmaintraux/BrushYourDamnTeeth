@@ -1,6 +1,5 @@
 {
   "ContextMenu_BYDT_CheckTeethCar": "Check teeth in the car's mirror",
-  "ContextMenu_BYDT_Debug": "[BYDT] Debug",
   "ContextMenu_BYDT_SetHygiene": "Set Dental Hygiene",
   "ContextMenu_BYDT_SetMouthState": "Set Mouth State (moodle)",
   "ContextMenu_BYDT_ResetFloss": "Reset Floss (allow today)",
@@ -14,5 +13,6 @@
   "ContextMenu_BYDT_ResetCooldowns": "Reset Cooldowns (mouthwash & antibiotics)",
   "ContextMenu_BYDT_SetInfection": "Set Mouth Infection Stage",
   "ContextMenu_BYDT_SetPhantom": "Set Phantom Pain Stage",
-  "ContextMenu_BYDT_BrushTeethNoPaste": "Brush Teeth (no toothpaste)"
+  "ContextMenu_BYDT_BrushTeethNoPaste": "Brush Teeth (no toothpaste)",
+  "ContextMenu_BYDT_DebugPlayer": "[BYDT] Debug - %1"
 }

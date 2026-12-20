@@ -7,8 +7,5 @@
   "Tooltip_BYDT_Op_NeedLiquidAntiseptic": "Necesitas un antiséptico líquido: una botella de desinfectante o de alcohol fuerte.",
   "Tooltip_BYDT_Op_NeedMirror": "Necesitas un espejo para ver lo que haces: ponte cerca de uno, siéntate en un coche o lleva uno encima.",
   "Tooltip_BYDT_Op_NeedLight": "Está demasiado oscuro. Necesitas más luz para esto.",
-  "Tooltip_BYDT_Op_Confident": "Sé cómo hacerlo.",
-  "Tooltip_BYDT_Op_Unsure": "Podría salir mal. Más Primeros auxilios ayudaría.",
-  "Tooltip_BYDT_Op_Risky": "Es arriesgado con mi nivel de Primeros auxilios: probablemente fallaré, y dolerá.",
   "Tooltip_BYDT_BrushNoPaste": "No tienes pasta de dientes: cepillarse sigue ayudando, pero menos."
 }

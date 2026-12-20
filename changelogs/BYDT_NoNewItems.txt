@@ -21,5 +21,9 @@ Fairer cavities
 - Phantom pain fades in the two weeks after a tooth is pulled (Sandbox: Phantom dental pain days until it fades).
 - Out of toothpaste? A toothbrush alone still helps, less well (Sandbox: Efficiency without toothpaste).
 - Check Teeth tells you what to do next, and when bad teeth are dragging your mood down.
-- The Scrape and Extract options tell you whether your First Aid makes the attempt safe or risky.
+- The Scrape and Extract options show your chance of success and the recommended First Aid level, like the game's own repairs.
+- Check Teeth speaks in two short messages, one after the other: how your teeth are, then what to do.
+- Moodle descriptions read like the game's own: short, and they tell you how to treat the problem.
+- The tooth-scraping sound is quieter and only heard right next to you.
+- Debug menu (debug mode or admins): right-click a player, yourself included, to change their dental state.
 [ ------ ]

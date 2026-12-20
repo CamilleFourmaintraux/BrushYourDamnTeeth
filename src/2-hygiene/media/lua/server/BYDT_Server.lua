@@ -303,8 +303,9 @@ local ADVICE = {
     routine = "UI_BYDT_Advice_routine", keepUp = "UI_BYDT_Advice_keepUp", onTrack = "UI_BYDT_Advice_onTrack",
 }
 
--- What the character sees: hygiene, the trend since yesterday, missing teeth, what
--- it does to their mood, and what to do about it.
+-- What the character sees, in two messages shown one after the other: first the state
+-- (hygiene, trend since yesterday, missing teeth), then what it does to their mood and
+-- what to do about it.
 function S.check(player)
     local d = S.ensure(player)
     local lines = {}
@@ -328,13 +329,13 @@ function S.check(player)
         end
     end
     if R.hygieneHurtsMood(d) then
-        lines[#lines + 1] = { key = toothless and "UI_BYDT_Mood_mouth" or "UI_BYDT_Mood_teeth" }
+        lines[#lines + 1] = { key = toothless and "UI_BYDT_Mood_mouth" or "UI_BYDT_Mood_teeth", part = 2 }
     end
     local advice = R.checkAdvice(d)
     if advice then
         local key = ADVICE[advice]
         if advice == "routine" and toothless then key = "UI_BYDT_Advice_routineMouth" end
-        lines[#lines + 1] = { key = key }
+        lines[#lines + 1] = { key = key, part = 2 }
     end
     S.send(player, "check", { lines = lines })
 end
@@ -504,12 +505,24 @@ local function canDebug(player)
     return ok and allowed == true
 end
 
+-- The player the debug command is about: the clicked one, or the sender by default.
+local function debugTarget(player, args)
+    if isServer() and args.targetId ~= nil then
+        return getPlayerByOnlineID(args.targetId)
+    end
+    if not isServer() and args.targetNum ~= nil then
+        return getSpecificPlayer(args.targetNum)
+    end
+    return player
+end
+
 function S.debug(player, args)
     if not canDebug(player) then return end
     local fn = DEBUG[args.what]
-    if not fn then return end
-    fn(S.ensure(player), tonumber(args.value) or 0, now(), player)
-    S.pushState(player)
+    local target = debugTarget(player, args)
+    if not fn or not target then return end
+    fn(S.ensure(target), tonumber(args.value) or 0, now(), target)
+    S.pushState(target)
 end
 
 -- ============================================================ commands

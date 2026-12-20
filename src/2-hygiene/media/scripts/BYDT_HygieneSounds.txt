@@ -9,8 +9,8 @@ module BrushYourDamnTeeth
         clip
         {
             file = media/sound/BYDT_ScrapeTooth.ogg,
-            volume = 0.5,
-            distanceMax = 8,
+            volume = 0.25,
+            distanceMax = 5,
         }
     }
 }

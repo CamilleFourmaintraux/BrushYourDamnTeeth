@@ -7,8 +7,5 @@
   "Tooltip_BYDT_Op_NeedLiquidAntiseptic": "Ti serve un antisettico liquido: una bottiglia di disinfettante o di superalcolico.",
   "Tooltip_BYDT_Op_NeedMirror": "Ti serve uno specchio per vedere cosa stai facendo: mettiti vicino a uno, siediti in un'auto o portane uno con te.",
   "Tooltip_BYDT_Op_NeedLight": "È troppo buio. Ti serve più luce per farlo.",
-  "Tooltip_BYDT_Op_Confident": "So come farlo.",
-  "Tooltip_BYDT_Op_Unsure": "Potrei sbagliare. Più Primo soccorso aiuterebbe.",
-  "Tooltip_BYDT_Op_Risky": "È rischioso con il mio livello di Primo soccorso: probabilmente fallirò, e farà male.",
   "Tooltip_BYDT_BrushNoPaste": "Niente dentifricio a portata di mano: lavarsi i denti aiuta comunque, solo meno."
 }

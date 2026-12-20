@@ -213,17 +213,32 @@ local function setTooltip(option, label, description)
     option.toolTip = tooltip
 end
 
--- How sure the character is, from the same odds the server rolls.
-local CONFIDENCE = {
-    confident = { key = "Tooltip_BYDT_Op_Confident", color = " <RGB:0.6,0.9,0.6> " },
-    unsure    = { key = "Tooltip_BYDT_Op_Unsure",    color = " <RGB:0.95,0.85,0.5> " },
-    risky     = { key = "Tooltip_BYDT_Op_Risky",     color = " <RGB:1,0.55,0.55> " },
-}
+-- Odds shown like the game's own repairs and vehicle parts: the recommended First Aid
+-- level while below it, then the chance of success, from red to green. Same odds as
+-- the server rolls.
+local function chanceColor(chance)
+    local ok, tag = pcall(function()
+        local col = ColorInfo.new(1, 1, 1, 1)
+        getCore():getBadHighlitedColor():interp(getCore():getGoodHighlitedColor(), chance, col)
+        return "<RGB:" .. col:getR() .. "," .. col:getG() .. "," .. col:getB() .. ">"
+    end)
+    if ok then return tag end
+    return chance >= 0.5 and "<RGB:0.6,0.9,0.6>" or "<RGB:1,0.55,0.55>"
+end
 
-function Ops.confidenceText(player, op)
+function Ops.oddsText(player, op)
     if not C.ops.canFail then return nil end
-    local c = CONFIDENCE[R.opConfidence(op, player:getPerkLevel(Perks.Doctor))]
-    return c.color .. getText(c.key)
+    local level = player:getPerkLevel(Perks.Doctor)
+    local recommended = C.ops.firstAidRec[op] or 0
+    local lines = {}
+    if level < recommended then
+        lines[#lines + 1] = " <BHC> " .. getText("Tooltip_vehicle_recommendedSkill", getText("IGUI_perks_Doctor"),
+                                                 level .. "/" .. recommended)
+    end
+    local chance = R.opSuccessChance(op, level)
+    lines[#lines + 1] = " " .. chanceColor(chance) .. " " .. getText("Tooltip_chanceSuccess") .. " "
+                        .. math.floor(chance * 100 + 0.5) .. "%"
+    return table.concat(lines, " <LINE> ")
 end
 
 local function addOption(context, player, op, hasMirror, mirror)
@@ -231,8 +246,8 @@ local function addOption(context, player, op, hasMirror, mirror)
     local reason = Ops.blockReason(player, op, hasMirror)
     if not reason then
         local option = context:addOption(label, player, Ops.queue, op, mirror)
-        local confidence = Ops.confidenceText(player, op)
-        if confidence then setTooltip(option, label, confidence) end
+        local odds = Ops.oddsText(player, op)
+        if odds then setTooltip(option, label, odds) end
         return
     end
     local option = context:addOption(label, nil, nil)
@@ -270,7 +285,7 @@ local function onWorldMenu(playerNum, context, worldobjects, test)
     if test then return end
     local player = getSpecificPlayer(playerNum)
     if not player or player:getVehicle() then return end
-    local mirror = BYDT.Mirror.find(worldobjects)
+    local mirror = BYDT.Mirror.find(worldobjects, player)
     if mirror then addOptions(context, player, { scrape = true, extract = true }, mirror) end
 end
 

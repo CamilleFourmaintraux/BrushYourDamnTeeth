@@ -5,10 +5,10 @@ link1 = Workshop = https://steamcommunity.com/profiles/76561198166686168/myworks
 [ 12/17/26 v1.0.0 ]
 Added
 - First release: brush, floss and check your teeth with animations.
-- Multiplayer: other players see the animations and hear the toothbrush when they are close by.
+- Multiplayer: other players see the animations and hear the toothbrush only when standing right next to you.
 - Purely cosmetic: no gameplay effect, no new items, and the toothbrush, toothpaste and dental floss are never used up.
 - Items taken from a container or the floor are put back afterwards if you are still within reach; otherwise they stay in your inventory.
-- Check your teeth with a mirror item, a wall or furniture mirror, a car window from outside and, if enabled in Sandbox, window reflections.
+- Check your teeth with a mirror item, a wall or furniture mirror (the tall wall mirror is easy to click, even on its frame), a car window from outside and, if enabled in Sandbox, window reflections.
 - Sandbox settings for the duration of each animation, and whether walking cancels it (brushing teeth can be done while walking by default).
 - Mod Options to turn the toothbrush sound off. Brushing with a finger and flossing are silent.
 [ ------ ]

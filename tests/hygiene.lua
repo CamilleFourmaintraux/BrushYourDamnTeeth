@@ -246,8 +246,8 @@ do -- phantom pain fades after the last extraction
 end
 
 do -- operation odds shown to the player match the roll
-    check(R.opConfidence("extract", 0) == "risky" and R.opConfidence("extract", 1) == "confident", "extraction odds")
-    check(R.opConfidence("scrape", 1) == "risky" and R.opConfidence("scrape", 2) == "confident", "scrape odds")
+    check(R.opSuccessChance("extract", 0) < 0.3 and R.opSuccessChance("extract", 1) > 0.9, "extraction odds")
+    check(R.opSuccessChance("scrape", 1) < 0.3 and R.opSuccessChance("scrape", 2) > 0.9, "scrape odds")
     for _, op in ipairs({ "scrape", "extract" }) do
         for fa = 0, 4 do
             local ok, n = 0, 400
@@ -406,6 +406,22 @@ local h = d.dentalHygiene
 S.debug(p, { what = "hygiene", value = 1 })
 check(d.dentalHygiene == h, "players without rights can't use debug commands")
 
+-- Admins change the clicked player, not themselves.
+do
+    local other = newPlayer()
+    other.md = {}
+    S.hello(other)
+    local od = S.data(other)
+    p.getRole = function() return { hasCapability = function() return true end } end
+    getPlayerByOnlineID = function(id) return id == 7 and other or nil end
+    local mine = d.dentalHygiene
+    S.debug(p, { what = "hygiene", value = 0.3, targetId = 7 })
+    check(near(od.dentalHygiene, 0.3) and d.dentalHygiene == mine, "debug applies to the clicked player")
+    S.debug(p, { what = "hygiene", value = 0.3, targetId = 99 })
+    check(d.dentalHygiene == mine, "debug on a player who left does nothing")
+    p.getRole = function() return { hasCapability = function() return false end } end
+end
+
 -- ------------------------------------------------------------ client warnings
 mp = false
 package.path = "dist/BrushYourDamnTeeth/Contents/mods/BYDT_NoNewItems/42/media/lua/client/?.lua;" .. package.path
@@ -431,6 +447,26 @@ S.floss(p, { floss = floss.id })
 check(start("flossStart") == "UI_BYDT_Floss_Already", "warned at the start of a useless floss")
 nights = nights + 1
 check(start("flossStart") == nil, "flossing helps again the next day")
+
+-- Check Teeth: the state first, then the advice once the first message has faded.
+do
+    local halo = 0
+    p.getHaloTimerCount = function() return halo end
+    p.isDead = function() return false end
+    getTimestampMs = function() return 0 end
+    said = {}
+    BYDT.Client.receive(p, "check", { lines = { { key = "A" }, { key = "B" }, { key = "C", part = 2 }, { key = "D", part = 2 } } })
+    check(#said == 1 and said[1] == "A B", "first part shown alone")
+    halo = 100; fire("OnTick")
+    check(#said == 1, "second part waits for the first to fade")
+    halo = 0; fire("OnTick")
+    check(said[2] == "C D", "second part shown after the first")
+    fire("OnTick")
+    check(#said == 2, "nothing more to show")
+    said = {}
+    BYDT.Client.receive(p, "check", { lines = { { key = "A" } } })
+    check(#said == 1 and said[1] == "A", "a single part is shown at once")
+end
 
 d.infectionStage, d.infectionLastAntibiotics = 2, hours - 1
 S.pushState(p)
