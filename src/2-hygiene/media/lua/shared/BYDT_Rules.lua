@@ -148,7 +148,7 @@ local function rateDay(d, brushes, worstLevel, bestEff)
     if d.lastDayGood then
         d.streakGameplay = math.min((d.streakGameplay or 0) + 1, C.streakCap)
         d.streakDisplay = (d.streakDisplay or 0) + 1
-        R.infectionDay(d, true)
+        R.infectionDay(d, true, brushes >= C.brushesForGreatDay)
     else
         if brushes < C.brushesToAvoidDecline and not protected then
             d.streakGameplay = math.max((d.streakGameplay or 0) - 1, 0)
@@ -160,7 +160,9 @@ local function rateDay(d, brushes, worstLevel, bestEff)
         d.dentalHygiene = clamp01((d.dentalHygiene or 1) - (C.declinePerMouthLevel[worstLevel] or 0))
     end
     if brushes >= C.brushesForGoodDay and (d.streakGameplay or 0) >= C.goodDaysToImprove then
-        d.dentalHygiene = clamp01((d.dentalHygiene or 1) + C.gainPerGoodDay * (bestEff > 0 and bestEff or 1))
+        local gain = C.gainPerGoodDay * (bestEff > 0 and bestEff or 1)
+        if brushes >= C.brushesForGreatDay then gain = gain * C.greatDayMult end
+        d.dentalHygiene = clamp01((d.dentalHygiene or 1) + gain)
     end
 end
 
@@ -296,11 +298,12 @@ local function addHealing(d, amount)
     d.infectionHealing = math.min(h, healCap(d))
 end
 
-function R.infectionDay(d, good)
+function R.infectionDay(d, good, great)
     if (d.infectionStage or 0) <= 0 then return end
     local heal = healValues(d)
     if good then
-        addHealing(d, (heal.good or 0) * C.infection.healGoodDayMult)
+        local mult = great and C.greatDayMult or 1
+        addHealing(d, (heal.good or 0) * C.infection.healGoodDayMult * mult)
     else
         addHealing(d, heal.bad or 0)
     end

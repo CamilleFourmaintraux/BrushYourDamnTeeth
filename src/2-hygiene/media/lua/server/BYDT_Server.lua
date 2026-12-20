@@ -385,14 +385,15 @@ function S.check(player)
             lines[#lines + 1] = { key = "UI_BYDT_MissingTeeth_many", arg = lost }
         end
     end
-    if R.streakProtected(d) and (d.rewardedBrushesToday or 0) < C.brushesToAvoidDecline then
-        lines[#lines + 1] = { key = "UI_BYDT_Streak_protected" }
-    end
     local advice = R.checkAdvice(d)
     if advice then
         local key = ADVICE[advice]
         if advice == "routine" and toothless then key = "UI_BYDT_Advice_routineMouth" end
         lines[#lines + 1] = { key = key }
+    end
+    -- Least important last: the player can stop checking once they know enough.
+    if R.streakProtected(d) and (d.rewardedBrushesToday or 0) < C.brushesToAvoidDecline then
+        lines[#lines + 1] = { key = "UI_BYDT_Streak_protected" }
     end
     S.send(player, "check", { lines = lines })
 end

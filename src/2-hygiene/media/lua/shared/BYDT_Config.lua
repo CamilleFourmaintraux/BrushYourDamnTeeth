@@ -58,6 +58,10 @@ C.homemadeUsesMult = 1.0
 -- Daily rating: enough brushes make a good day; good days in a row raise hygiene.
 C.dayStartHour = 4           -- when a dental day ends (the game's own day turns at 7:00)
 C.brushesForGoodDay = 2
+-- A great day (three brushes a few hours apart) improves hygiene more and heals a
+-- mouth infection faster: 0 brushes worsen, 1 keeps, 2 improve, 3 improve a lot.
+C.brushesForGreatDay = 3
+C.greatDayMult = 1.5
 C.brushesToAvoidDecline = 1          -- sandbox MinBrushesForGoodDay ("brushes to keep the streak")
 C.rewardedBrushesPerDay = 3
 C.brushCooldownHours = 4

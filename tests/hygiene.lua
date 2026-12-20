@@ -207,6 +207,17 @@ do -- infection: without antibiotics a severe infection can't heal past the cap
 end
 
 -- ------------------------------------------------------------ gameplay loop fixes
+do -- three brushes make a great day: more hygiene, faster infection healing
+    local good = { dentalHygiene = 0.5, streakGameplay = 2, rewardedBrushesToday = 2, bestEffToday = 1, lastRolloverDay = 1 }
+    local great = { dentalHygiene = 0.5, streakGameplay = 2, rewardedBrushesToday = 3, bestEffToday = 1, lastRolloverDay = 1 }
+    R.rollover(good, 2); R.rollover(great, 2)
+    check(near(great.dentalHygiene - 0.5, (good.dentalHygiene - 0.5) * C.greatDayMult), "a great day improves hygiene 1.5 times more")
+    local a = { infectionStage = 2, infectionHealing = 0 }
+    local b = { infectionStage = 2, infectionHealing = 0 }
+    R.infectionDay(a, true); R.infectionDay(b, true, true)
+    check(near(b.infectionHealing, a.infectionHealing * C.greatDayMult), "and heals an infection faster")
+end
+
 do -- a good day protects the streak for one day; the second missed day costs
     local t = { dentalHygiene = 0.5, streakGameplay = 2, lastDayGood = true, rewardedBrushesToday = 0, lastRolloverDay = 1 }
     check(R.streakProtected(t), "a good day protects the next one")
