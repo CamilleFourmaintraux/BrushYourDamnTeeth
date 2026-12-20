@@ -208,8 +208,8 @@
   "Sandbox_BYDT_PhantomFadeDays_tooltip": "Phantom pain episodes become rarer after a tooth is pulled and stop after this many in-game days. Pulling another tooth starts it again. 0 = never fades.",
   "Sandbox_BYDT_NoToothpasteEfficiency": "Efficiency without toothpaste",
   "Sandbox_BYDT_NoToothpasteEfficiency_tooltip": "Used instead of the toothpaste efficiency when brushing with a toothbrush but no toothpaste. 0.0 = only the toothbrush counts. Default 0.00.",
-  "Sandbox_BYDT_HomemadeToothpasteEfficiency": "Homemade toothpaste efficiency",
-  "Sandbox_BYDT_HomemadeToothpasteEfficiency_tooltip": "Multiplier on how well baking soda, salt, charcoal and mint leaves work in place of toothpaste (baking soda 0.8, salt and charcoal 0.6, mint 0.4; toothpaste is 1.0). They always need water nearby.",
-  "Sandbox_BYDT_HomemadeToothpasteUses": "Homemade toothpaste uses",
-  "Sandbox_BYDT_HomemadeToothpasteUses_tooltip": "Multiplier on how many brushes one item gives: a box of baking soda or of salt 10, a piece of charcoal 10, a mint leaf (fresh or dried) 2."
+  "Sandbox_BYDT_ToothpasteSubstituteEfficiency": "Toothpaste substitute efficiency",
+  "Sandbox_BYDT_ToothpasteSubstituteEfficiency_tooltip": "Multiplier on how well baking soda, salt, charcoal and mint leaves work in place of toothpaste (baking soda 0.8, salt and charcoal 0.6, mint 0.4; toothpaste is 1.0). They always need water nearby.",
+  "Sandbox_BYDT_ToothpasteSubstituteUses": "Toothpaste substitute uses",
+  "Sandbox_BYDT_ToothpasteSubstituteUses_tooltip": "Multiplier on how many brushes one item gives: a box of baking soda or of salt 10, a piece of charcoal 10, a mint leaf (fresh or dried) 2."
 }

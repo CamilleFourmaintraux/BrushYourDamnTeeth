@@ -8,7 +8,7 @@
   "Tooltip_BYDT_Op_NeedMirror": "You need a mirror to see what you're doing: stand near one, sit in a car, or carry one.",
   "Tooltip_BYDT_Op_NeedLight": "It's too dark. You need more light for this.",
   "Tooltip_BYDT_BrushNoPaste": "No toothpaste on hand: brushing still helps, just less.",
-  "Tooltip_BYDT_HomemadePaste": "Homemade toothpaste: needs water nearby, and works less well than real toothpaste.",
+  "Tooltip_BYDT_HomemadePaste": "Toothpaste substitute: needs water nearby, and works less well than real toothpaste.",
   "Tooltip_BYDT_NeedWater": "You need water nearby: a sink, a rain barrel, or a bottle of water in your inventory.",
   "Tooltip_BYDT_NeedCleanWater": "You need clean water nearby: a sink, a rain barrel, or a bottle of drinkable water in your inventory.",
   "Tooltip_BYDT_BrushesLeft": "Brushes left: %1"

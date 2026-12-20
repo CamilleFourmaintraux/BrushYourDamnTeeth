@@ -208,8 +208,8 @@
   "Sandbox_BYDT_PhantomFadeDays_tooltip": "Depois de arrancar um dente, os episódios de dor fantasma ficam mais raros e param após esse número de dias de jogo. Arrancar outro dente recomeça a contagem. 0 = nunca passa.",
   "Sandbox_BYDT_NoToothpasteEfficiency": "Eficiência sem pasta de dentes",
   "Sandbox_BYDT_NoToothpasteEfficiency_tooltip": "Substitui a eficiência da pasta ao escovar com escova mas sem pasta. 0.0 = só a escova conta. Padrão 0.00.",
-  "Sandbox_BYDT_HomemadeToothpasteEfficiency": "Eficiência da pasta caseira",
-  "Sandbox_BYDT_HomemadeToothpasteEfficiency_tooltip": "Multiplicador de quão bem bicarbonato, sal, carvão e folhas de hortelã substituem a pasta de dentes (bicarbonato 0.8, sal e carvão 0.6, hortelã 0.4; a pasta de dentes é 1.0). Sempre precisam de água por perto.",
-  "Sandbox_BYDT_HomemadeToothpasteUses": "Usos da pasta caseira",
-  "Sandbox_BYDT_HomemadeToothpasteUses_tooltip": "Multiplicador de quantas escovações um item rende: uma caixa de bicarbonato ou de sal 10, um pedaço de carvão 10, uma folha de hortelã (fresca ou seca) 2."
+  "Sandbox_BYDT_ToothpasteSubstituteEfficiency": "Eficiência dos substitutos de pasta",
+  "Sandbox_BYDT_ToothpasteSubstituteEfficiency_tooltip": "Multiplicador de quão bem bicarbonato, sal, carvão e folhas de hortelã substituem a pasta de dentes (bicarbonato 0.8, sal e carvão 0.6, hortelã 0.4; a pasta de dentes é 1.0). Sempre precisam de água por perto.",
+  "Sandbox_BYDT_ToothpasteSubstituteUses": "Usos dos substitutos de pasta",
+  "Sandbox_BYDT_ToothpasteSubstituteUses_tooltip": "Multiplicador de quantas escovações um item rende: uma caixa de bicarbonato ou de sal 10, um pedaço de carvão 10, uma folha de hortelã (fresca ou seca) 2."
 }

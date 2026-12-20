@@ -516,14 +516,14 @@ option BYDT.ToothbrushCondition
     translation = BYDT_ToothbrushCondition,
 }
 
-option BYDT.HomemadeToothpasteUses
+option BYDT.ToothpasteSubstituteUses
 {
     type = double,
     min = 0.1,
     max = 10.0,
     default = 1.0,
     page = BYDT_Durability,
-    translation = BYDT_HomemadeToothpasteUses,
+    translation = BYDT_ToothpasteSubstituteUses,
 }
 
 option BYDT.ToothbrushHouseCondMin
@@ -648,14 +648,14 @@ option BYDT.ToothpasteEfficiency
     translation = BYDT_ToothpasteEfficiency,
 }
 
-option BYDT.HomemadeToothpasteEfficiency
+option BYDT.ToothpasteSubstituteEfficiency
 {
     type = double,
     min = 0.0,
     max = 2.0,
     default = 1.0,
     page = BYDT_Efficiency,
-    translation = BYDT_HomemadeToothpasteEfficiency,
+    translation = BYDT_ToothpasteSubstituteEfficiency,
 }
 
 option BYDT.NoToothpasteEfficiency

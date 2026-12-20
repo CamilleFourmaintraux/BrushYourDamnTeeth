@@ -55,7 +55,7 @@ local function set(player, target, what, value)
 end
 
 local function stepMenu(context, parent, label, player, target, what, values, format)
-    local sub = ISContextMenu:getNew(context)
+    local sub = ISContextMenu:getNew(parent)
     context:addSubMenu(parent:addOption(label), sub)
     for _, v in ipairs(values) do
         sub:addOption(format and string.format(format, v) or tostring(v), player, set, target, what, v)

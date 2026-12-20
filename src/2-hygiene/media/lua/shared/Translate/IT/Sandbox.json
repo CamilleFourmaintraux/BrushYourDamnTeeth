@@ -208,8 +208,8 @@
   "Sandbox_BYDT_PhantomFadeDays_tooltip": "Dopo l'estrazione di un dente, gli episodi di dolore fantasma diventano più rari e cessano dopo questo numero di giorni di gioco. Estrarre un altro dente lo fa ripartire. 0 = non svanisce mai.",
   "Sandbox_BYDT_NoToothpasteEfficiency": "Efficienza senza dentifricio",
   "Sandbox_BYDT_NoToothpasteEfficiency_tooltip": "Sostituisce l'efficienza del dentifricio quando ci si lava i denti con lo spazzolino ma senza dentifricio. 0.0 = conta solo lo spazzolino. Predefinito 0.00.",
-  "Sandbox_BYDT_HomemadeToothpasteEfficiency": "Efficienza del dentifricio fatto in casa",
-  "Sandbox_BYDT_HomemadeToothpasteEfficiency_tooltip": "Moltiplicatore di quanto bicarbonato, sale, carbone e foglie di menta sostituiscono il dentifricio (bicarbonato 0.8, sale e carbone 0.6, menta 0.4; il dentifricio è 1.0). Serve sempre acqua nelle vicinanze.",
-  "Sandbox_BYDT_HomemadeToothpasteUses": "Usi del dentifricio fatto in casa",
-  "Sandbox_BYDT_HomemadeToothpasteUses_tooltip": "Moltiplicatore di quanti lavaggi dà un oggetto: una confezione di bicarbonato o di sale 10, un pezzo di carbone 10, una foglia di menta (fresca o secca) 2."
+  "Sandbox_BYDT_ToothpasteSubstituteEfficiency": "Efficienza dei sostituti del dentifricio",
+  "Sandbox_BYDT_ToothpasteSubstituteEfficiency_tooltip": "Moltiplicatore di quanto bicarbonato, sale, carbone e foglie di menta sostituiscono il dentifricio (bicarbonato 0.8, sale e carbone 0.6, menta 0.4; il dentifricio è 1.0). Serve sempre acqua nelle vicinanze.",
+  "Sandbox_BYDT_ToothpasteSubstituteUses": "Usi dei sostituti del dentifricio",
+  "Sandbox_BYDT_ToothpasteSubstituteUses_tooltip": "Moltiplicatore di quanti lavaggi dà un oggetto: una confezione di bicarbonato o di sale 10, un pezzo di carbone 10, una foglia di menta (fresca o secca) 2."
 }

@@ -208,8 +208,8 @@
   "Sandbox_BYDT_PhantomFadeDays_tooltip": "Nach dem Ziehen eines Zahns werden Phantomschmerz-Episoden seltener und hören nach so vielen Spieltagen auf. Ein weiterer gezogener Zahn startet es neu. 0 = klingt nie ab.",
   "Sandbox_BYDT_NoToothpasteEfficiency": "Wirksamkeit ohne Zahnpasta",
   "Sandbox_BYDT_NoToothpasteEfficiency_tooltip": "Ersetzt die Wirksamkeit der Zahnpasta, wenn mit Zahnbürste, aber ohne Zahnpasta geputzt wird. 0.0 = nur die Zahnbürste zählt. Standard 0.00.",
-  "Sandbox_BYDT_HomemadeToothpasteEfficiency": "Wirksamkeit selbstgemachter Zahnpasta",
-  "Sandbox_BYDT_HomemadeToothpasteEfficiency_tooltip": "Multiplikator dafür, wie gut Natron, Salz, Holzkohle und Minzblätter Zahnpasta ersetzen (Natron 0.8, Salz und Holzkohle 0.6, Minze 0.4; Zahnpasta ist 1.0). Sie brauchen immer Wasser in der Nähe.",
-  "Sandbox_BYDT_HomemadeToothpasteUses": "Anwendungen selbstgemachter Zahnpasta",
-  "Sandbox_BYDT_HomemadeToothpasteUses_tooltip": "Multiplikator dafür, wie oft man mit einem Gegenstand putzen kann: eine Packung Natron oder Salz 10, ein Stück Holzkohle 10, ein Minzblatt (frisch oder getrocknet) 2."
+  "Sandbox_BYDT_ToothpasteSubstituteEfficiency": "Wirksamkeit von Zahnpasta-Ersatz",
+  "Sandbox_BYDT_ToothpasteSubstituteEfficiency_tooltip": "Multiplikator dafür, wie gut Natron, Salz, Holzkohle und Minzblätter Zahnpasta ersetzen (Natron 0.8, Salz und Holzkohle 0.6, Minze 0.4; Zahnpasta ist 1.0). Sie brauchen immer Wasser in der Nähe.",
+  "Sandbox_BYDT_ToothpasteSubstituteUses": "Anwendungen von Zahnpasta-Ersatz",
+  "Sandbox_BYDT_ToothpasteSubstituteUses_tooltip": "Multiplikator dafür, wie oft man mit einem Gegenstand putzen kann: eine Packung Natron oder Salz 10, ein Stück Holzkohle 10, ein Minzblatt (frisch oder getrocknet) 2."
 }

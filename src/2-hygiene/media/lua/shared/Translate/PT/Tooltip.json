@@ -8,7 +8,7 @@
   "Tooltip_BYDT_Op_NeedMirror": "Você precisa de um espelho para ver o que está fazendo: fique perto de um, sente-se em um carro ou carregue um.",
   "Tooltip_BYDT_Op_NeedLight": "Está escuro demais. Você precisa de mais luz para isso.",
   "Tooltip_BYDT_BrushNoPaste": "Sem pasta de dentes à mão: escovar continua a ajudar, só que menos.",
-  "Tooltip_BYDT_HomemadePaste": "Pasta de dentes caseira: precisa de água por perto e funciona pior do que pasta de dentes a sério.",
+  "Tooltip_BYDT_HomemadePaste": "Substituto de pasta de dentes: precisa de água por perto e funciona pior do que pasta de dentes a sério.",
   "Tooltip_BYDT_NeedWater": "Precisas de água por perto: um lavatório, um barril de chuva ou uma garrafa de água no inventário.",
   "Tooltip_BYDT_NeedCleanWater": "Precisas de água limpa por perto: um lavatório, um barril de chuva ou uma garrafa de água potável no inventário.",
   "Tooltip_BYDT_BrushesLeft": "Escovagens restantes: %1"

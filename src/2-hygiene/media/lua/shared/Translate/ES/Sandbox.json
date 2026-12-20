@@ -208,8 +208,8 @@
   "Sandbox_BYDT_PhantomFadeDays_tooltip": "Tras sacar un diente, los episodios de dolor fantasma se vuelven más raros y cesan tras este número de días de juego. Sacar otro diente lo reinicia. 0 = nunca desaparece.",
   "Sandbox_BYDT_NoToothpasteEfficiency": "Eficiencia sin pasta de dientes",
   "Sandbox_BYDT_NoToothpasteEfficiency_tooltip": "Sustituye la eficiencia de la pasta al cepillarse con cepillo pero sin pasta. 0.0 = solo cuenta el cepillo. Por defecto: 0.00.",
-  "Sandbox_BYDT_HomemadeToothpasteEfficiency": "Eficiencia de la pasta casera",
-  "Sandbox_BYDT_HomemadeToothpasteEfficiency_tooltip": "Multiplicador de lo bien que el bicarbonato, la sal, el carbón y las hojas de menta sustituyen a la pasta de dientes (bicarbonato 0.8, sal y carbón 0.6, menta 0.4; la pasta de dientes es 1.0). Siempre necesitan agua cerca.",
-  "Sandbox_BYDT_HomemadeToothpasteUses": "Usos de la pasta casera",
-  "Sandbox_BYDT_HomemadeToothpasteUses_tooltip": "Multiplicador de cuántos cepillados da un objeto: una caja de bicarbonato o de sal 10, un trozo de carbón 10, una hoja de menta (fresca o seca) 2."
+  "Sandbox_BYDT_ToothpasteSubstituteEfficiency": "Eficiencia de los sustitutos de pasta",
+  "Sandbox_BYDT_ToothpasteSubstituteEfficiency_tooltip": "Multiplicador de lo bien que el bicarbonato, la sal, el carbón y las hojas de menta sustituyen a la pasta de dientes (bicarbonato 0.8, sal y carbón 0.6, menta 0.4; la pasta de dientes es 1.0). Siempre necesitan agua cerca.",
+  "Sandbox_BYDT_ToothpasteSubstituteUses": "Usos de los sustitutos de pasta",
+  "Sandbox_BYDT_ToothpasteSubstituteUses_tooltip": "Multiplicador de cuántos cepillados da un objeto: una caja de bicarbonato o de sal 10, un trozo de carbón 10, una hoja de menta (fresca o seca) 2."
 }
