@@ -22,7 +22,8 @@ C.hygieneUnhappyMult = 1.0
 C.painMult = 1.0
 
 -- --------------------------------------------------------------- brushing
-C.efficiency = { finger = 0.50, Toothbrush = 1.00, Toothpaste = 1.00 }
+-- noPaste stands in for the toothpaste when brushing without any.
+C.efficiency = { finger = 0.50, Toothbrush = 1.00, Toothpaste = 1.00, noPaste = 0.00 }
 C.brushWeight, C.pasteWeight = 0.70, 0.30
 C.waterBonus = 0.10
 C.effMin, C.effMax = 0.50, 1.20
@@ -77,6 +78,7 @@ C.phantom = {
     peakMult = 1.5,
     regressionMult = 1.0,
     painByStage = { 12, 25, 45, 80 },
+    fadeDays = 14,            -- episodes stop this many days after the last extraction (0 = never)
 }
 
 -- -------------------------------------------------------------- infection
@@ -88,9 +90,10 @@ C.infection = {
     cycleHours = 96,
     clinicalNamesFirstAid = 4,
     -- Healing score per stage: a full point regresses the infection one stage.
+    -- A moderate infection heals in about four good days, within one cycle.
     heal = {
         { good = 0.50, bad = -0.25, antibiotics = 3.00 },
-        { good = 0.15, bad = -0.10, antibiotics = 1.50 },
+        { good = 0.30, bad = -0.10, antibiotics = 1.50 },
         { good = 0.05, bad = -0.05, antibiotics = 0.50 },
         { good = 0.01, bad = -0.01, antibiotics = 0.40 },
     },
@@ -170,6 +173,7 @@ function C.load()
     C.efficiency.finger = num("FingerEfficiency", C.efficiency.finger)
     C.efficiency.Toothbrush = num("ToothbrushEfficiency", C.efficiency.Toothbrush)
     C.efficiency.Toothpaste = num("ToothpasteEfficiency", C.efficiency.Toothpaste)
+    C.efficiency.noPaste = num("NoToothpasteEfficiency", C.efficiency.noPaste)
     local ratio = clamp(num("BrushToPasteWeightRatio", 70), 0, 100) / 100
     local effMin, effMax = num("EffMinClamp", 0.5), num("EffMaxClamp", 1.2)
     if effMax <= effMin then
@@ -217,6 +221,7 @@ function C.load()
     ph.progressionMult = SPEEDS[num("PhantomProgressionSpeed", 1)] or ph.progressionMult
     ph.peakMult = SPEEDS[num("PhantomPeakDuration", 3)] or ph.peakMult
     ph.regressionMult = SPEEDS[num("PhantomRegressionSpeed", 2)] or ph.regressionMult
+    ph.fadeDays = num("PhantomFadeDays", ph.fadeDays)
 
     local inf = C.infection
     inf.enabled = bool("InfectionEnabled", inf.enabled)

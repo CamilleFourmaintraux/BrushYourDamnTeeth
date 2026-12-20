@@ -37,6 +37,10 @@ BYDT.Core.TOOTHBRUSH_TYPES = { Toothbrush = true }
 BYDT.Core.TOOTHPASTE_TYPES = { Toothpaste = true }
 BYDT.Core.FLOSS_TYPES      = { DentalFloss = true }
 
+-- Set by an upper layer to offer brushing with a toothbrush but no toothpaste:
+-- { label = context menu key, tooltip = tooltip key }. nil here: toothpaste is required.
+BYDT.Core.NO_TOOTHPASTE = nil
+
 -- Toothbrush type -> model shown in hand while brushing.
 BYDT.Core.TOOTHBRUSH_HAND_MODELS = { Toothbrush = "BYDT_ToothbrushHand" }
 

@@ -6,5 +6,9 @@
   "Tooltip_BYDT_Op_NeedSterileDressing": "You need a disinfected rag, alcohol-soaked cotton balls, or alcohol wipes.",
   "Tooltip_BYDT_Op_NeedLiquidAntiseptic": "You need a liquid antiseptic: a bottle of disinfectant or strong alcohol.",
   "Tooltip_BYDT_Op_NeedMirror": "You need a mirror to see what you're doing: stand near one, sit in a car, or carry one.",
-  "Tooltip_BYDT_Op_NeedLight": "It's too dark. You need more light for this."
+  "Tooltip_BYDT_Op_NeedLight": "It's too dark. You need more light for this.",
+  "Tooltip_BYDT_Op_Confident": "I know how to do this.",
+  "Tooltip_BYDT_Op_Unsure": "I might botch this. More First Aid skill would help.",
+  "Tooltip_BYDT_Op_Risky": "This is risky with my First Aid skill: I'll probably fail, and it will hurt.",
+  "Tooltip_BYDT_BrushNoPaste": "No toothpaste on hand: brushing still helps, just less."
 }

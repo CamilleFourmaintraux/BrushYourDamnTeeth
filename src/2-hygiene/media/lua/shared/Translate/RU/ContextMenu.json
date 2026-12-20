@@ -13,5 +13,6 @@
   "ContextMenu_BYDT_RemovePain": "Убрать боль",
   "ContextMenu_BYDT_ResetCooldowns": "Сбросить перезарядку (ополаскиватель и антибиотики)",
   "ContextMenu_BYDT_SetInfection": "Задать стадию инфекции полости рта",
-  "ContextMenu_BYDT_SetPhantom": "Задать стадию фантомной боли"
+  "ContextMenu_BYDT_SetPhantom": "Задать стадию фантомной боли",
+  "ContextMenu_BYDT_BrushTeethNoPaste": "Почистить зубы (без пасты)"
 }

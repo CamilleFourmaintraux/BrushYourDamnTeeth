@@ -84,7 +84,7 @@
   "Sandbox_BYDT_DailyBrushBonusLimit": "Limite giornaliero dei bonus di lavaggio",
   "Sandbox_BYDT_DailyBrushBonusLimit_tooltip": "Quanti lavaggi al giorno possono concedere il bonus di igiene. Puoi comunque lavarti i denti più volte, ma i lavaggi in più non danno alcun bonus.",
   "Sandbox_BYDT_BrushBonusCooldownHours": "Tempo di attesa del bonus di lavaggio (ore)",
-  "Sandbox_BYDT_BrushBonusCooldownHours_tooltip": "Ore di gioco che devono passare dopo un lavaggio premiato prima che un altro lavaggio possa concedere di nuovo il bonus. Imposta 0 per disattivare il tempo di attesa.",
+  "Sandbox_BYDT_BrushBonusCooldownHours_tooltip": "Ore di gioco che devono passare dopo un lavaggio premiato prima che un altro lavaggio possa concedere di nuovo il bonus. Imposta 0 per disattivare il tempo di attesa. Solo questi lavaggi distanziati contano per una buona giornata.",
   "Sandbox_BYDT_ToothbrushTrashCondMin": "Spazzolino - spazzatura: condizione min. %",
   "Sandbox_BYDT_ToothbrushTrashCondMin_tooltip": "Condizione minima di uno spazzolino (tutte le varianti) trovato nella spazzatura.",
   "Sandbox_BYDT_ToothbrushTrashCondMax": "Spazzolino - spazzatura: condizione max %",
@@ -127,7 +127,7 @@
   "Sandbox_BYDT_DentalStageProgressHours": "Carie: ore per stadio",
   "Sandbox_BYDT_DentalStageProgressHours_tooltip": "Ore di gioco che una carie non curata passa in ogni stadio prima di peggiorare. Una carie passa da iniziale a dente morto in circa quattro volte questo tempo.",
   "Sandbox_BYDT_PhantomEnabled": "Dolore dentale fantasma: attivo",
-  "Sandbox_BYDT_PhantomEnabled_tooltip": "Attiva il Dolore dentale fantasma: dolori ricorrenti e incurabili dovuti ai denti che hai perso. Ogni episodio cresce, raggiunge il picco e poi svanisce da solo; più denti hai perso, più può peggiorare.",
+  "Sandbox_BYDT_PhantomEnabled_tooltip": "Attiva il Dolore dentale fantasma: dolori dovuti ai denti che hai perso, per un po' dopo un'estrazione. Ogni episodio cresce, raggiunge il picco e poi svanisce da solo; più denti hai perso, più può peggiorare.",
   "Sandbox_BYDT_PhantomRiskChance": "Dolore dentale fantasma: probabilità per controllo",
   "Sandbox_BYDT_PhantomRiskChance_tooltip": "Probabilità (0.0-1.0) che inizi un episodio di dolore dentale fantasma a ogni controllo, se hai perso dei denti e non ce n'è già uno in corso.",
   "Sandbox_BYDT_PhantomRiskCheckHours": "Dolore dentale fantasma: ore tra i controlli",
@@ -203,5 +203,9 @@
   "Sandbox_BYDT_OpExtractFirstAidRec": "Estrazione: Primo soccorso consigliato",
   "Sandbox_BYDT_OpExtractFirstAidRec_tooltip": "Livello di Primo soccorso a cui il successo di un'estrazione è praticamente garantito.",
   "Sandbox_BYDT_CavityGraceHours": "Periodo di tregua dalle carie (ore)",
-  "Sandbox_BYDT_CavityGraceHours_tooltip": "Dopo aver curato una carie (raschiata o dente estratto), non ne può comparire un'altra per queste ore di gioco. Lascia il tempo di recuperare l'igiene. 0 = nessuna tregua."
+  "Sandbox_BYDT_CavityGraceHours_tooltip": "Dopo aver curato una carie (raschiata o dente estratto), non ne può comparire un'altra per queste ore di gioco. Lascia il tempo di recuperare l'igiene. 0 = nessuna tregua.",
+  "Sandbox_BYDT_PhantomFadeDays": "Dolore dentale fantasma: giorni prima che svanisca",
+  "Sandbox_BYDT_PhantomFadeDays_tooltip": "Dopo l'estrazione di un dente, gli episodi di dolore fantasma diventano più rari e cessano dopo questo numero di giorni di gioco. Estrarre un altro dente lo fa ripartire. 0 = non svanisce mai.",
+  "Sandbox_BYDT_NoToothpasteEfficiency": "Efficienza senza dentifricio",
+  "Sandbox_BYDT_NoToothpasteEfficiency_tooltip": "Sostituisce l'efficienza del dentifricio quando ci si lava i denti con lo spazzolino ma senza dentifricio. 0.0 = conta solo lo spazzolino. Predefinito 0.00."
 }

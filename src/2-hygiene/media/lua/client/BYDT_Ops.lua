@@ -205,20 +205,39 @@ end
 -- ============================================================ menus
 local LABELS = { scrape = "ContextMenu_BYDT_Scrape", extract = "ContextMenu_BYDT_Extract" }
 
+local function setTooltip(option, label, description)
+    local tooltip = ISToolTip:new()
+    tooltip:initialise()
+    tooltip:setName(label)
+    tooltip.description = description
+    option.toolTip = tooltip
+end
+
+-- How sure the character is, from the same odds the server rolls.
+local CONFIDENCE = {
+    confident = { key = "Tooltip_BYDT_Op_Confident", color = " <RGB:0.6,0.9,0.6> " },
+    unsure    = { key = "Tooltip_BYDT_Op_Unsure",    color = " <RGB:0.95,0.85,0.5> " },
+    risky     = { key = "Tooltip_BYDT_Op_Risky",     color = " <RGB:1,0.55,0.55> " },
+}
+
+function Ops.confidenceText(player, op)
+    if not C.ops.canFail then return nil end
+    local c = CONFIDENCE[R.opConfidence(op, player:getPerkLevel(Perks.Doctor))]
+    return c.color .. getText(c.key)
+end
+
 local function addOption(context, player, op, hasMirror, mirror)
     local label = getText(LABELS[op])
     local reason = Ops.blockReason(player, op, hasMirror)
     if not reason then
-        context:addOption(label, player, Ops.queue, op, mirror)
+        local option = context:addOption(label, player, Ops.queue, op, mirror)
+        local confidence = Ops.confidenceText(player, op)
+        if confidence then setTooltip(option, label, confidence) end
         return
     end
     local option = context:addOption(label, nil, nil)
     option.notAvailable = true
-    local tooltip = ISToolTip:new()
-    tooltip:initialise()
-    tooltip:setName(label)
-    tooltip.description = getText(reason)
-    option.toolTip = tooltip
+    setTooltip(option, label, getText(reason))
 end
 
 -- Operations the current cavity allows, among `ops`.

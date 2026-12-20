@@ -6,5 +6,9 @@
   "Tooltip_BYDT_Op_NeedSterileDressing": "Você precisa de um trapo desinfetado, bolas de algodão embebidas em álcool ou lenços com álcool.",
   "Tooltip_BYDT_Op_NeedLiquidAntiseptic": "Precisas de um antisséptico líquido: uma garrafa de desinfetante ou de álcool forte.",
   "Tooltip_BYDT_Op_NeedMirror": "Você precisa de um espelho para ver o que está fazendo: fique perto de um, sente-se em um carro ou carregue um.",
-  "Tooltip_BYDT_Op_NeedLight": "Está escuro demais. Você precisa de mais luz para isso."
+  "Tooltip_BYDT_Op_NeedLight": "Está escuro demais. Você precisa de mais luz para isso.",
+  "Tooltip_BYDT_Op_Confident": "Sei como fazer isto.",
+  "Tooltip_BYDT_Op_Unsure": "Posso falhar. Mais Primeiros socorros ajudaria.",
+  "Tooltip_BYDT_Op_Risky": "É arriscado com o meu nível de Primeiros socorros: provavelmente vou falhar, e vai doer.",
+  "Tooltip_BYDT_BrushNoPaste": "Sem pasta de dentes à mão: escovar continua a ajudar, só que menos."
 }

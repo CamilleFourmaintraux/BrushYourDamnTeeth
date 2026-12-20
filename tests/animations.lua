@@ -166,6 +166,14 @@ assert(player.p == axe)
 inv = container("none"); player.inv = inv; player.p, player.s = nil, nil
 local lone = item("Toothbrush", inv)
 o = menu(handlers.inv, { lone }); assert(#o == 1 and o[1].notAvailable)
+-- An upper layer can allow brushing without toothpaste (No New Items does).
+BYDT.Core.NO_TOOTHPASTE = { label = "NoPaste", tooltip = "NoPasteTip" }
+local noPaste
+BYDT.on("brushPerform", function(_, b, t) noPaste = b == lone and t == nil end)
+o = menu(handlers.inv, { lone }); assert(#o == 1 and o[1].name == "NoPaste" and not o[1].notAvailable and o[1].toolTip)
+click(o[1]); run(function(a) assert(a.anim == "BrushTeeth" and player.p == lone and player.s == nil) end)
+assert(noPaste, "brushing without toothpaste reports no toothpaste")
+BYDT.Core.NO_TOOTHPASTE = nil; player.sounds = {}; player.p = nil
 
 -- Flossing: sandbox duration, muted sound, then cancelled.
 SandboxVars = { BYDT = { FlossActionTime = 50 } }

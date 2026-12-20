@@ -84,7 +84,7 @@
   "Sandbox_BYDT_DailyBrushBonusLimit": "Límite diario de bonificaciones de cepillado",
   "Sandbox_BYDT_DailyBrushBonusLimit_tooltip": "Cuántos cepillados al día pueden otorgar la bonificación de higiene. Puedes cepillarte más veces, pero los cepillados adicionales simplemente no dan bonificación.",
   "Sandbox_BYDT_BrushBonusCooldownHours": "Tiempo de espera de la bonificación de cepillado (horas)",
-  "Sandbox_BYDT_BrushBonusCooldownHours_tooltip": "Horas de juego que deben pasar tras un cepillado recompensado antes de que otro cepillado pueda volver a otorgar la bonificación. Pon 0 para desactivar el tiempo de espera.",
+  "Sandbox_BYDT_BrushBonusCooldownHours_tooltip": "Horas de juego que deben pasar tras un cepillado recompensado antes de que otro cepillado pueda volver a otorgar la bonificación. Pon 0 para desactivar el tiempo de espera. Solo estos cepillados espaciados cuentan para un buen día.",
   "Sandbox_BYDT_ToothbrushTrashCondMin": "Cepillo de dientes - basura: estado mín. %",
   "Sandbox_BYDT_ToothbrushTrashCondMin_tooltip": "Estado más bajo de un cepillo de dientes (todas las variantes) encontrado en la basura.",
   "Sandbox_BYDT_ToothbrushTrashCondMax": "Cepillo de dientes - basura: estado máx. %",
@@ -127,7 +127,7 @@
   "Sandbox_BYDT_DentalStageProgressHours": "Caries: horas por fase",
   "Sandbox_BYDT_DentalStageProgressHours_tooltip": "Horas de juego que una caries sin tratar pasa en cada fase antes de empeorar. Una caries pasa de incipiente a diente muerto en unas cuatro veces este tiempo.",
   "Sandbox_BYDT_PhantomEnabled": "Dolor dental fantasma: activado",
-  "Sandbox_BYDT_PhantomEnabled_tooltip": "Activa el dolor dental fantasma: dolores recurrentes e incurables de los dientes que has perdido. Cada episodio aumenta, alcanza su punto máximo y luego desaparece por sí solo; cuantos más dientes hayas perdido, peor puede ser.",
+  "Sandbox_BYDT_PhantomEnabled_tooltip": "Activa el dolor dental fantasma: dolores de los dientes que has perdido, durante un tiempo después de sacar un diente. Cada episodio aumenta, alcanza su punto máximo y luego desaparece por sí solo; cuantos más dientes hayas perdido, peor puede ser.",
   "Sandbox_BYDT_PhantomRiskChance": "Dolor dental fantasma: probabilidad por comprobación",
   "Sandbox_BYDT_PhantomRiskChance_tooltip": "Probabilidad (0.0-1.0) de que empiece un episodio de dolor dental fantasma en cada comprobación, siempre que hayas perdido dientes y no haya ninguno activo.",
   "Sandbox_BYDT_PhantomRiskCheckHours": "Dolor dental fantasma: horas entre comprobaciones",
@@ -203,5 +203,9 @@
   "Sandbox_BYDT_OpExtractFirstAidRec": "Extracción: Primeros auxilios recomendado",
   "Sandbox_BYDT_OpExtractFirstAidRec_tooltip": "Nivel de Primeros auxilios a partir del cual el éxito de una extracción está prácticamente garantizado.",
   "Sandbox_BYDT_CavityGraceHours": "Periodo de gracia de caries (horas)",
-  "Sandbox_BYDT_CavityGraceHours_tooltip": "Tras tratar una caries (raspada o con el diente extraído), no puede aparecer otra durante estas horas de juego. Da tiempo para recuperar la higiene. 0 = sin periodo de gracia."
+  "Sandbox_BYDT_CavityGraceHours_tooltip": "Tras tratar una caries (raspada o con el diente extraído), no puede aparecer otra durante estas horas de juego. Da tiempo para recuperar la higiene. 0 = sin periodo de gracia.",
+  "Sandbox_BYDT_PhantomFadeDays": "Dolor dental fantasma: días hasta que desaparece",
+  "Sandbox_BYDT_PhantomFadeDays_tooltip": "Tras sacar un diente, los episodios de dolor fantasma se vuelven más raros y cesan tras este número de días de juego. Sacar otro diente lo reinicia. 0 = nunca desaparece.",
+  "Sandbox_BYDT_NoToothpasteEfficiency": "Eficiencia sin pasta de dientes",
+  "Sandbox_BYDT_NoToothpasteEfficiency_tooltip": "Sustituye la eficiencia de la pasta al cepillarse con cepillo pero sin pasta. 0.0 = solo cuenta el cepillo. Por defecto: 0.00."
 }

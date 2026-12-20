@@ -18,7 +18,7 @@ local TIME_FIELDS = {
     "lastBrushTime", "lastRewardedBrushTime", "cavityStageTime", "lastDentalCheck",
     "deadToothInfectTime", "cavityGraceUntil", "infectionStageTime", "lastInfectionCheck",
     "infectionLastAntibiotics", "phantomPhaseTime", "lastPhantomCheck",
-    "opPainBurstUntil", "opPainSustainedUntil", "lastSeen",
+    "opPainBurstUntil", "opPainSustainedUntil", "lastSeen", "lastExtractionTime",
 }
 
 -- ================================================================ setup
@@ -87,7 +87,8 @@ function R.effectiveness(brushEff, pasteEff, hasWater)
     return e
 end
 
--- A brush counts towards the day only a few times a day, a few hours apart.
+-- A brush counts towards the day only a few times a day, a few hours apart:
+-- brushing twice in a row is one brush, so a good day means morning and evening.
 function R.canReward(d, now)
     local last = d.lastRewardedBrushTime
     if C.brushCooldownHours > 0 and last and now - last < C.brushCooldownHours then return false end
@@ -123,7 +124,8 @@ end
 
 -- =========================================================== daily rating
 local function rateDay(d, brushes, worstLevel, bestEff)
-    if brushes >= C.brushesForGoodDay then
+    d.lastDayGood = brushes >= C.brushesForGoodDay
+    if d.lastDayGood then
         d.streakGameplay = math.min((d.streakGameplay or 0) + 1, C.streakCap)
         d.streakDisplay = (d.streakDisplay or 0) + 1
         R.infectionDay(d, true)
@@ -142,14 +144,15 @@ local function rateDay(d, brushes, worstLevel, bestEff)
     end
 end
 
--- Rates every day that ended since the last call. Returns the hygiene change.
+-- Rates every day that ended since the last call, counting only the brushes that
+-- were spaced out (see R.canReward). Returns the hygiene change.
 function R.rollover(d, today)
     local last = d.lastRolloverDay
     if last == nil then d.lastRolloverDay = today; return 0 end
     local days = today - last
     if days <= 0 then return 0 end
     local before = d.dentalHygiene or 1
-    rateDay(d, d.brushesToday or 0, d.worstLevelToday or 0, d.bestEffToday or 0)
+    rateDay(d, d.rewardedBrushesToday or 0, d.worstLevelToday or 0, d.bestEffToday or 0)
     for _ = 2, days do rateDay(d, 0, 4, 0) end
     d.brushesToday, d.rewardedBrushesToday = 0, 0
     d.worstLevelToday, d.bestEffToday = 0, 0
@@ -175,11 +178,18 @@ function R.riskChance(chance, threshold, hygiene)
     return chance * clamp01((threshold - hygiene) / threshold)
 end
 
+-- Only neglect is punished: no new cavity or infection the day after a good day,
+-- so a character brushing well while hygiene climbs back up is left alone.
+function R.onGoodStreak(d)
+    return d.lastDayGood == true
+end
+
 -- ================================================================ cavities
 function R.cavityRisk(d, now, rand)
     local cav = C.cavity
     if not cav.enabled or (d.cavityStage or 0) > 0 or not R.hasTeethLeft(d) then return false end
     if d.cavityGraceUntil and now < d.cavityGraceUntil then return false end
+    if R.onGoodStreak(d) then return false end
     if d.lastDentalCheck and now - d.lastDentalCheck < cav.checkHours then return false end
     d.lastDentalCheck = now
     if rand() < R.riskChance(cav.chance, cav.threshold, d.dentalHygiene or 1) then
@@ -217,6 +227,7 @@ function R.clearCavity(d, now) endCavity(d, now) end
 
 function R.extractTooth(d, now)
     d.teethPulled = math.min((d.teethPulled or 0) + 1, C.maxTeethLost)
+    d.lastExtractionTime = now
     endCavity(d, now)
     return d.teethPulled
 end
@@ -289,6 +300,7 @@ end
 function R.infectionRisk(d, now, rand)
     local inf = C.infection
     if not inf.enabled or (d.infectionStage or 0) > 0 then return false end
+    if R.onGoodStreak(d) then return false end
     if d.lastInfectionCheck and now - d.lastInfectionCheck < inf.checkHours then return false end
     d.lastInfectionCheck = now
     if rand() < R.riskChance(inf.chance, inf.threshold, d.dentalHygiene or 1) then
@@ -377,13 +389,23 @@ function R.setPhantom(d, stage, now)
     d.phantomPhase, d.phantomPhaseTime = "peak", now
 end
 
+-- Phantom pain fades in the weeks after the last extraction (1 right after it, 0 once
+-- it has faded). Teeth lost before this was tracked count as long gone.
+function R.phantomFade(d, now)
+    local days = C.phantom.fadeDays
+    if days <= 0 then return 1 end
+    local last = d.lastExtractionTime
+    if not last then return 0 end
+    return clamp01(1 - (now - last) / (days * 24))
+end
+
 function R.phantomRisk(d, now, rand)
     local ph = C.phantom
     if not ph.enabled or (d.phantomStage or 0) > 0 then return false end
     if d.lastPhantomCheck and now - d.lastPhantomCheck < ph.checkHours then return false end
     d.lastPhantomCheck = now
     local target = R.phantomTarget(d)
-    if target <= 0 or rand() >= ph.chance then return false end
+    if target <= 0 or rand() >= ph.chance * R.phantomFade(d, now) then return false end
     d.phantomTarget, d.phantomStage = target, 1
     d.phantomPhase, d.phantomPhaseTime = target > 1 and "prog" or "peak", now
     return true
@@ -429,6 +451,25 @@ function R.opResult(op, firstAid, rand)
     if recL > minL then skill = 0.4 + 0.6 * clamp01((firstAid - minL) / (recL - minL)) end
     local result = o.skillWeight * skill + (1 - o.skillWeight) * rand()
     return clamp01(result * o.successMult)
+end
+
+-- Chance that an attempt at this First Aid level succeeds (same formula, luck averaged).
+function R.opSuccessChance(op, firstAid)
+    local o = C.ops
+    if not o.canFail then return 1 end
+    if o.successMult <= 0 then return 0 end
+    local base = R.opResult(op, firstAid, function() return 0 end) / o.successMult
+    local luck = 1 - o.skillWeight
+    local need = 0.5 / o.successMult
+    if luck <= 0 then return base >= need and 1 or 0 end
+    return clamp01(1 - (need - base) / luck)
+end
+
+-- How the character feels about trying: "confident", "unsure" or "risky".
+function R.opConfidence(op, firstAid)
+    local chance = R.opSuccessChance(op, firstAid)
+    if chance >= 0.9 then return "confident" elseif chance >= 0.5 then return "unsure" end
+    return "risky"
 end
 
 -- <0.2 critical failure, <0.5 failure, <0.8 success, otherwise critical success.
@@ -522,4 +563,20 @@ function R.hygieneTier(d)
         if h >= t.min then return t.name end
     end
     return "rotting"
+end
+
+-- Long-term hygiene low enough to weigh on the character's mood.
+function R.hygieneHurtsMood(d)
+    return hygieneBand(d) ~= nil
+end
+
+-- What the character tells themselves after checking their teeth, or nil when all is
+-- well: "cavityScrape", "cavityExtract", "routine", "keepUp" or "onTrack".
+function R.checkAdvice(d)
+    local stage = d.cavityStage or 0
+    if stage == 1 then return "cavityScrape" elseif stage > 1 then return "cavityExtract" end
+    if (d.dentalHygiene or 1) >= 0.70 and d.hygieneTrend ~= -1 then return nil end
+    if (d.rewardedBrushesToday or 0) < C.brushesForGoodDay then return "routine" end
+    if (d.streakGameplay or 0) + 1 < C.goodDaysToImprove then return "keepUp" end
+    return "onTrack"
 end

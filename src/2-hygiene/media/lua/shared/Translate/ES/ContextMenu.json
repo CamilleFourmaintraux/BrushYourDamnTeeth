@@ -13,5 +13,6 @@
   "ContextMenu_BYDT_RemovePain": "Quitar dolor",
   "ContextMenu_BYDT_ResetCooldowns": "Reiniciar tiempos de espera (enjuague bucal y antibióticos)",
   "ContextMenu_BYDT_SetInfection": "Establecer fase de la infección bucal",
-  "ContextMenu_BYDT_SetPhantom": "Establecer fase del dolor fantasma"
+  "ContextMenu_BYDT_SetPhantom": "Establecer fase del dolor fantasma",
+  "ContextMenu_BYDT_BrushTeethNoPaste": "Cepillarse los dientes (sin pasta)"
 }

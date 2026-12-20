@@ -13,5 +13,6 @@
   "ContextMenu_BYDT_RemovePain": "Schmerz entfernen",
   "ContextMenu_BYDT_ResetCooldowns": "Abklingzeiten zurücksetzen (Mundspülung & Antibiotika)",
   "ContextMenu_BYDT_SetInfection": "Stufe der Mundinfektion festlegen",
-  "ContextMenu_BYDT_SetPhantom": "Stufe der Phantomschmerzen festlegen"
+  "ContextMenu_BYDT_SetPhantom": "Stufe der Phantomschmerzen festlegen",
+  "ContextMenu_BYDT_BrushTeethNoPaste": "Zähne putzen (ohne Zahnpasta)"
 }

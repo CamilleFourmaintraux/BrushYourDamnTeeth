@@ -6,5 +6,9 @@
   "Tooltip_BYDT_Op_NeedSterileDressing": "Du brauchst einen desinfizierten Lappen, mit Alkohol getränkte Wattebäusche oder Alkoholtücher.",
   "Tooltip_BYDT_Op_NeedLiquidAntiseptic": "Du brauchst ein flüssiges Antiseptikum: eine Flasche Desinfektionsmittel oder starken Alkohol.",
   "Tooltip_BYDT_Op_NeedMirror": "Du brauchst einen Spiegel, um zu sehen, was du tust: Stell dich vor einen, setz dich in ein Auto oder trag einen bei dir.",
-  "Tooltip_BYDT_Op_NeedLight": "Es ist zu dunkel. Du brauchst mehr Licht dafür."
+  "Tooltip_BYDT_Op_NeedLight": "Es ist zu dunkel. Du brauchst mehr Licht dafür.",
+  "Tooltip_BYDT_Op_Confident": "Ich weiß, wie das geht.",
+  "Tooltip_BYDT_Op_Unsure": "Das könnte schiefgehen. Mehr Erste Hilfe würde helfen.",
+  "Tooltip_BYDT_Op_Risky": "Mit meinen Erste-Hilfe-Kenntnissen ist das riskant: Es wird wahrscheinlich misslingen, und es wird wehtun.",
+  "Tooltip_BYDT_BrushNoPaste": "Keine Zahnpasta zur Hand: Putzen hilft trotzdem, nur weniger."
 }

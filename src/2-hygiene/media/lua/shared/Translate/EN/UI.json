@@ -44,5 +44,13 @@
   "UI_BYDT_CleanMouth_Already": "I've already cleaned my mouth recently, this isn't useful.",
   "UI_BYDT_Floss_Already": "I've already flossed today, this isn't useful.",
   "UI_BYDT_NoEffect_Recent": "That was useless, I had already done it recently.",
-  "UI_BYDT_Infection_antibiotics_warn": "I took antibiotics recently, another dose won't help my mouth infection yet."
+  "UI_BYDT_Infection_antibiotics_warn": "I took antibiotics recently, another dose won't help my mouth infection yet.",
+  "UI_BYDT_Mood_teeth": "My bad teeth are getting me down.",
+  "UI_BYDT_Mood_mouth": "The state of my mouth is getting me down.",
+  "UI_BYDT_Advice_routine": "I should brush morning and evening every day. Dental floss is very helpful too.",
+  "UI_BYDT_Advice_routineMouth": "I should clean my mouth morning and evening every day.",
+  "UI_BYDT_Advice_keepUp": "If I keep it up for another day, it should start to show.",
+  "UI_BYDT_Advice_onTrack": "I'm on the right track, it should keep getting better.",
+  "UI_BYDT_Advice_cavityScrape": "This cavity is still small: I could scrape it away with a scalpel in front of a mirror, or pull the tooth with pliers.",
+  "UI_BYDT_Advice_cavityExtract": "This tooth can't be saved anymore: I'll have to pull it out with pliers."
 }

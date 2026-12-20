@@ -13,5 +13,6 @@
   "ContextMenu_BYDT_RemovePain": "Remover dor",
   "ContextMenu_BYDT_ResetCooldowns": "Redefinir tempos de espera (enxaguante e antibióticos)",
   "ContextMenu_BYDT_SetInfection": "Definir estágio da infecção bucal",
-  "ContextMenu_BYDT_SetPhantom": "Definir estágio da dor fantasma"
+  "ContextMenu_BYDT_SetPhantom": "Definir estágio da dor fantasma",
+  "ContextMenu_BYDT_BrushTeethNoPaste": "Escovar os dentes (sem pasta)"
 }

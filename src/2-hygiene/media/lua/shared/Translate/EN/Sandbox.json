@@ -84,7 +84,7 @@
   "Sandbox_BYDT_DailyBrushBonusLimit": "Daily brushing-bonus limit",
   "Sandbox_BYDT_DailyBrushBonusLimit_tooltip": "How many brushes per day can grant the hygiene bonus. You can still brush more than this, but the extra brushes just give no bonus.",
   "Sandbox_BYDT_BrushBonusCooldownHours": "Brushing-bonus cooldown (hours)",
-  "Sandbox_BYDT_BrushBonusCooldownHours_tooltip": "In-game hours that must pass after a rewarded brush before another brush can grant the bonus again. Set to 0 to disable the cooldown.",
+  "Sandbox_BYDT_BrushBonusCooldownHours_tooltip": "In-game hours that must pass after a rewarded brush before another brush can grant the bonus again. Set to 0 to disable the cooldown. Only these spaced-out brushes count towards a good day.",
   "Sandbox_BYDT_ToothbrushTrashCondMin": "Toothbrush - trash: min condition %",
   "Sandbox_BYDT_ToothbrushTrashCondMin_tooltip": "Lowest condition for a toothbrush (all variants) found in trash.",
   "Sandbox_BYDT_ToothbrushTrashCondMax": "Toothbrush - trash: max condition %",
@@ -127,7 +127,7 @@
   "Sandbox_BYDT_DentalStageProgressHours": "Cavity: hours per stage",
   "Sandbox_BYDT_DentalStageProgressHours_tooltip": "In-game hours an untreated cavity spends at each stage before worsening. A cavity climbs from early to dead over about four times this.",
   "Sandbox_BYDT_PhantomEnabled": "Phantom dental pain: enabled",
-  "Sandbox_BYDT_PhantomEnabled_tooltip": "Enable Phantom Dental Pain: recurring, uncurable aches from teeth you've lost. Each episode builds up, peaks, then fades on its own; the more teeth you've lost, the worse it can get.",
+  "Sandbox_BYDT_PhantomEnabled_tooltip": "Enable Phantom Dental Pain: aches from teeth you've lost, for a while after a tooth is pulled. Each episode builds up, peaks, then fades on its own; the more teeth you've lost, the worse it can get.",
   "Sandbox_BYDT_PhantomRiskChance": "Phantom dental pain: chance per check",
   "Sandbox_BYDT_PhantomRiskChance_tooltip": "Chance (0.0-1.0) that a phantom dental pain episode starts on each check, while you have lost teeth and none is already active.",
   "Sandbox_BYDT_PhantomRiskCheckHours": "Phantom dental pain: hours between checks",
@@ -203,5 +203,9 @@
   "Sandbox_BYDT_OpExtractFirstAidRec": "Extract: recommended First Aid",
   "Sandbox_BYDT_OpExtractFirstAidRec_tooltip": "First Aid level at which an Extraction's success is effectively guaranteed.",
   "Sandbox_BYDT_CavityGraceHours": "Cavity grace period (hours)",
-  "Sandbox_BYDT_CavityGraceHours_tooltip": "After a cavity is treated (scraped away or the tooth pulled), no new cavity can start for this many in-game hours. Gives time to get your hygiene back up. 0 = no grace period."
+  "Sandbox_BYDT_CavityGraceHours_tooltip": "After a cavity is treated (scraped away or the tooth pulled), no new cavity can start for this many in-game hours. Gives time to get your hygiene back up. 0 = no grace period.",
+  "Sandbox_BYDT_PhantomFadeDays": "Phantom dental pain: days until it fades",
+  "Sandbox_BYDT_PhantomFadeDays_tooltip": "Phantom pain episodes become rarer after a tooth is pulled and stop after this many in-game days. Pulling another tooth starts it again. 0 = never fades.",
+  "Sandbox_BYDT_NoToothpasteEfficiency": "Efficiency without toothpaste",
+  "Sandbox_BYDT_NoToothpasteEfficiency_tooltip": "Used instead of the toothpaste efficiency when brushing with a toothbrush but no toothpaste. 0.0 = only the toothbrush counts. Default 0.00."
 }

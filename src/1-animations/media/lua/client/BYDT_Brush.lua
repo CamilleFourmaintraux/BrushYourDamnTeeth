@@ -6,7 +6,7 @@ BYDT_BrushTeethAction = BYDT_TeethAction:derive("BYDT_BrushTeethAction")
 
 function BYDT_BrushTeethAction:isValid()
     local inv = self.character:getInventory()
-    return inv:contains(self.toothpaste)
+    return (self.toothpaste == nil or inv:contains(self.toothpaste))
         and (self.toothbrush == nil or inv:contains(self.toothbrush))
 end
 
@@ -30,7 +30,8 @@ function BYDT_BrushTeethAction:perform()
     ISBaseTimedAction.perform(self)
 end
 
--- toothbrush may be nil: brushing with a finger.
+-- toothbrush may be nil: brushing with a finger. toothpaste may be nil only when an
+-- upper layer allows brushing without it (BYDT.Core.NO_TOOTHPASTE).
 function BYDT_BrushTeethAction:new(character, toothbrush, toothpaste)
     local o = BYDT_TeethAction.new(self, character, BYDT.sandbox("BrushActionTime", 320),
                                   BYDT.sandbox("WalkingCancelsBrushing", false))
@@ -65,6 +66,11 @@ local function onFillInventoryMenu(playerNum, context, items)
         local paste = BYDT.Core.findToothpaste(player, brush:getContainer())
         if paste then
             context:addOption(label, player, onBrush, brush, paste)
+        elseif BYDT.Core.NO_TOOTHPASTE then
+            local noPaste = BYDT.Core.NO_TOOTHPASTE
+            local noPasteLabel = getText(noPaste.label)
+            local option = context:addOption(noPasteLabel, player, onBrush, brush, nil)
+            setTooltip(option, noPasteLabel, getText(noPaste.tooltip))
         else
             local option = context:addOption(label, nil, nil)
             option.notAvailable = true

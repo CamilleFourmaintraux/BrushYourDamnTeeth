@@ -124,11 +124,17 @@ end
 hookAntibiotics()
 Events.OnGameBoot.Add(hookAntibiotics)
 
+-- Toothpaste runs out for good in this edition: a toothbrush alone still works, less well.
+BYDT.Core.NO_TOOTHPASTE = {
+    label = "ContextMenu_BYDT_BrushTeethNoPaste",
+    tooltip = "Tooltip_BYDT_BrushNoPaste",
+}
+
 BYDT.on("brushPerform", function(player, toothbrush, toothpaste)
-    if not toothpaste then return end
+    if not toothpaste and not toothbrush then return end
     Client.send(player, "brush", {
         brush = toothbrush and toothbrush:getID() or nil,
-        paste = toothpaste:getID(),
+        paste = toothpaste and toothpaste:getID() or nil,
     })
 end)
 

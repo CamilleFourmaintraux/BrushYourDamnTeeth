@@ -84,7 +84,7 @@
   "Sandbox_BYDT_DailyBrushBonusLimit": "Tägliche Grenze für den Putzbonus",
   "Sandbox_BYDT_DailyBrushBonusLimit_tooltip": "Wie viele Putzvorgänge pro Tag den Hygienebonus gewähren können. Du kannst trotzdem öfter putzen, aber die zusätzlichen Putzvorgänge geben einfach keinen Bonus.",
   "Sandbox_BYDT_BrushBonusCooldownHours": "Abklingzeit des Putzbonus (Stunden)",
-  "Sandbox_BYDT_BrushBonusCooldownHours_tooltip": "Spielstunden, die nach einem belohnten Putzvorgang vergehen müssen, bevor ein weiterer Putzvorgang den Bonus erneut gewähren kann. Auf 0 setzen, um die Abklingzeit zu deaktivieren.",
+  "Sandbox_BYDT_BrushBonusCooldownHours_tooltip": "Spielstunden, die nach einem belohnten Putzvorgang vergehen müssen, bevor ein weiterer Putzvorgang den Bonus erneut gewähren kann. Auf 0 setzen, um die Abklingzeit zu deaktivieren. Nur diese zeitlich verteilten Putzvorgänge zählen für einen guten Tag.",
   "Sandbox_BYDT_ToothbrushTrashCondMin": "Zahnbürste - Müll: min. Zustand %",
   "Sandbox_BYDT_ToothbrushTrashCondMin_tooltip": "Niedrigster Zustand einer im Müll gefundenen Zahnbürste (alle Varianten).",
   "Sandbox_BYDT_ToothbrushTrashCondMax": "Zahnbürste - Müll: max. Zustand %",
@@ -127,7 +127,7 @@
   "Sandbox_BYDT_DentalStageProgressHours": "Karies: Stunden pro Stufe",
   "Sandbox_BYDT_DentalStageProgressHours_tooltip": "Spielstunden, die unbehandelte Karies auf jeder Stufe verbringt, bevor sie sich verschlimmert. Karies steigt in etwa dem Vierfachen dieser Zeit von beginnend bis tot auf.",
   "Sandbox_BYDT_PhantomEnabled": "Phantomzahnschmerzen: aktiviert",
-  "Sandbox_BYDT_PhantomEnabled_tooltip": "Aktiviert Phantomzahnschmerzen: wiederkehrende, unheilbare Schmerzen von Zähnen, die du verloren hast. Jede Episode baut sich auf, erreicht ihren Höhepunkt und klingt dann von selbst ab; je mehr Zähne du verloren hast, desto schlimmer kann es werden.",
+  "Sandbox_BYDT_PhantomEnabled_tooltip": "Aktiviert Phantomzahnschmerzen: Schmerzen von verlorenen Zähnen, eine Zeit lang nach dem Ziehen eines Zahns. Jede Episode baut sich auf, erreicht ihren Höhepunkt und klingt dann von selbst ab; je mehr Zähne du verloren hast, desto schlimmer kann es werden.",
   "Sandbox_BYDT_PhantomRiskChance": "Phantomzahnschmerzen: Chance pro Prüfung",
   "Sandbox_BYDT_PhantomRiskChance_tooltip": "Chance (0.0-1.0), dass bei jeder Prüfung eine Episode von Phantomzahnschmerzen beginnt, solange du Zähne verloren hast und keine Episode bereits aktiv ist.",
   "Sandbox_BYDT_PhantomRiskCheckHours": "Phantomzahnschmerzen: Stunden zwischen Prüfungen",
@@ -203,5 +203,9 @@
   "Sandbox_BYDT_OpExtractFirstAidRec": "Ziehen: empfohlene Erste Hilfe",
   "Sandbox_BYDT_OpExtractFirstAidRec_tooltip": "Erste-Hilfe-Stufe, ab der der Erfolg beim Ziehen praktisch garantiert ist.",
   "Sandbox_BYDT_CavityGraceHours": "Karies-Schonfrist (Stunden)",
-  "Sandbox_BYDT_CavityGraceHours_tooltip": "Nach einer behandelten Karies (ausgekratzt oder Zahn gezogen) kann so viele Spielstunden lang keine neue entstehen. So bleibt Zeit, die Hygiene wieder aufzubauen. 0 = keine Schonfrist."
+  "Sandbox_BYDT_CavityGraceHours_tooltip": "Nach einer behandelten Karies (ausgekratzt oder Zahn gezogen) kann so viele Spielstunden lang keine neue entstehen. So bleibt Zeit, die Hygiene wieder aufzubauen. 0 = keine Schonfrist.",
+  "Sandbox_BYDT_PhantomFadeDays": "Phantomzahnschmerzen: Tage bis zum Abklingen",
+  "Sandbox_BYDT_PhantomFadeDays_tooltip": "Nach dem Ziehen eines Zahns werden Phantomschmerz-Episoden seltener und hören nach so vielen Spieltagen auf. Ein weiterer gezogener Zahn startet es neu. 0 = klingt nie ab.",
+  "Sandbox_BYDT_NoToothpasteEfficiency": "Wirksamkeit ohne Zahnpasta",
+  "Sandbox_BYDT_NoToothpasteEfficiency_tooltip": "Ersetzt die Wirksamkeit der Zahnpasta, wenn mit Zahnbürste, aber ohne Zahnpasta geputzt wird. 0.0 = nur die Zahnbürste zählt. Standard 0.00."
 }

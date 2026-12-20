@@ -261,18 +261,20 @@ function S.brush(player, args)
     local t = now()
     local paste = S.findItem(player, args.paste)
     local brush = S.findItem(player, args.brush)
-    if not paste then return end
+    -- A toothbrush alone works too, less well: toothpaste can't be made.
+    if not paste and not brush then return end
 
     local rewarded = R.canReward(d, t)
     local effectiveness
     if rewarded then
         local hasWater = S.useWater(player)
         local brushEff = brush and C.efficiency.Toothbrush or C.efficiency.finger
-        effectiveness = R.effectiveness(brushEff, C.efficiency.Toothpaste, hasWater)
+        local pasteEff = paste and C.efficiency.Toothpaste or C.efficiency.noPaste
+        effectiveness = R.effectiveness(brushEff, pasteEff, hasWater)
         S.addXp(player, "brush")
     end
     R.brush(d, t, effectiveness)
-    S.useDrainable(paste, C.toothpasteUses)
+    if paste then S.useDrainable(paste, C.toothpasteUses) end
     if brush then S.wearToothbrush(brush) end
 
     if not rewarded then
@@ -296,11 +298,18 @@ function S.floss(player, args)
     S.pushState(player)
 end
 
--- What the character sees: hygiene, the trend since yesterday, missing teeth.
+local ADVICE = {
+    cavityScrape = "UI_BYDT_Advice_cavityScrape", cavityExtract = "UI_BYDT_Advice_cavityExtract",
+    routine = "UI_BYDT_Advice_routine", keepUp = "UI_BYDT_Advice_keepUp", onTrack = "UI_BYDT_Advice_onTrack",
+}
+
+-- What the character sees: hygiene, the trend since yesterday, missing teeth, what
+-- it does to their mood, and what to do about it.
 function S.check(player)
     local d = S.ensure(player)
     local lines = {}
-    if R.allTeethLost(d) then
+    local toothless = R.allTeethLost(d)
+    if toothless then
         lines[#lines + 1] = { key = "UI_BYDT_CheckMouth_" .. R.hygieneTier(d) }
     else
         lines[#lines + 1] = { key = "UI_BYDT_CheckTeeth_" .. R.hygieneTier(d) }
@@ -317,6 +326,15 @@ function S.check(player)
         else
             lines[#lines + 1] = { key = "UI_BYDT_MissingTeeth_many", arg = lost }
         end
+    end
+    if R.hygieneHurtsMood(d) then
+        lines[#lines + 1] = { key = toothless and "UI_BYDT_Mood_mouth" or "UI_BYDT_Mood_teeth" }
+    end
+    local advice = R.checkAdvice(d)
+    if advice then
+        local key = ADVICE[advice]
+        if advice == "routine" and toothless then key = "UI_BYDT_Advice_routineMouth" end
+        lines[#lines + 1] = { key = key }
     end
     S.send(player, "check", { lines = lines })
 end
@@ -463,7 +481,7 @@ function DEBUG.teeth(d, v) d.teethPulled = math.max(0, math.min(C.totalTeeth, v)
 function DEBUG.resetFloss(d) d.flossDay, d.flossGainToday = -1, 0 end
 function DEBUG.resetBrush(d)
     d.brushesToday, d.rewardedBrushesToday, d.lastRewardedBrushTime = 0, 0, nil
-    d.streakGameplay, d.streakDisplay = 0, 0
+    d.streakGameplay, d.streakDisplay, d.lastDayGood = 0, 0, nil
 end
 function DEBUG.resetCooldowns(d) d.infectionLastAntibiotics, d.cavityGraceUntil = nil, nil end
 function DEBUG.removePain(d, _, _, player)

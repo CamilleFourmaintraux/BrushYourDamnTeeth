@@ -185,6 +185,99 @@ do -- infection: without antibiotics a severe infection can't heal past the cap
     check(d.infectionStage == 2, "severe -> moderate")
 end
 
+-- ------------------------------------------------------------ gameplay loop fixes
+do -- only brushes a few hours apart make a good day
+    local d = {}
+    R.init(d, 0, 0, function() return 0.5 end)
+    d.dentalHygiene = 0.4
+    for day = 1, 6 do
+        local t = (day - 1) * 24 + 8
+        R.brush(d, t, R.canReward(d, t) and 1 or nil)
+        R.brush(d, t + 1, R.canReward(d, t + 1) and 1 or nil)
+        R.rollover(d, day)
+    end
+    check(near(d.dentalHygiene, 0.4), "two brushes back to back are not a good day")
+    for day = 7, 9 do
+        local t = (day - 1) * 24 + 8
+        R.brush(d, t, R.canReward(d, t) and 1 or nil)
+        R.brush(d, t + 12, R.canReward(d, t + 12) and 1 or nil)
+        R.rollover(d, day)
+    end
+    check(d.dentalHygiene > 0.4, "morning and evening brushes are good days")
+end
+
+do -- a moderate infection clears with four good days, within one cycle
+    local d = {}
+    R.init(d, 0, 0, function() return 0.5 end)
+    R.setInfection(d, 2, 0)
+    for _ = 1, 4 do R.infectionDay(d, true) end
+    check(R.infectionProgress(d, 90, function() return 0.99 end) == "improved" and d.infectionStage == 1,
+          "brushing well clears a moderate infection")
+end
+
+do -- no new cavity or infection the day after a good day
+    local d = {}
+    R.init(d, 0, 0, function() return 0.5 end)
+    d.dentalHygiene = 0
+    local zero = function() return 0 end
+    d.rewardedBrushesToday = 2
+    R.rollover(d, 1)
+    check(not R.cavityRisk(d, 30, zero), "no cavity while brushing well")
+    check(not R.infectionRisk(d, 30, zero), "no infection while brushing well")
+    R.rollover(d, 2) -- a day without brushing
+    check(R.cavityRisk(d, 54, zero), "neglect brings cavities back")
+    check(R.infectionRisk(d, 54, zero), "neglect brings infections back")
+end
+
+do -- phantom pain fades after the last extraction
+    local d = {}
+    R.init(d, 0, 0, function() return 0.5 end)
+    d.teethPulled = 1
+    local zero = function() return 0 end
+    check(not R.phantomRisk(d, 10, zero), "teeth lost before tracking don't cause phantom pain")
+    R.extractTooth(d, 100)
+    check(R.phantomRisk(d, 101, zero), "phantom pain right after an extraction")
+    R.setPhantom(d, 0, 101)
+    check(R.phantomFade(d, 100 + 7 * 24) > 0.4 and R.phantomFade(d, 100 + 7 * 24) < 0.6, "half as likely after a week")
+    check(not R.phantomRisk(d, 100 + 15 * 24, zero), "gone after two weeks")
+    C.phantom.fadeDays = 0
+    check(R.phantomRisk(d, 100 + 30 * 24, zero), "fade can be turned off")
+    C.phantom.fadeDays = 14
+end
+
+do -- operation odds shown to the player match the roll
+    check(R.opConfidence("extract", 0) == "risky" and R.opConfidence("extract", 1) == "confident", "extraction odds")
+    check(R.opConfidence("scrape", 1) == "risky" and R.opConfidence("scrape", 2) == "confident", "scrape odds")
+    for _, op in ipairs({ "scrape", "extract" }) do
+        for fa = 0, 4 do
+            local ok, n = 0, 400
+            for i = 1, n do
+                local r = (i - 0.5) / n
+                if R.opResult(op, fa, function() return r end) >= 0.5 then ok = ok + 1 end
+            end
+            check(math.abs(ok / n - R.opSuccessChance(op, fa)) < 0.01, op .. " odds at First Aid " .. fa)
+        end
+    end
+end
+
+do -- check teeth advice
+    local d = {}
+    R.init(d, 0, 0, function() return 0.5 end)
+    d.dentalHygiene = 0.9
+    check(R.checkAdvice(d) == nil, "no advice when all is well")
+    d.dentalHygiene = 0.4
+    check(R.checkAdvice(d) == "routine", "advice to brush morning and evening")
+    check(R.hygieneHurtsMood(d), "poor hygiene weighs on mood")
+    d.rewardedBrushesToday = 2
+    check(R.checkAdvice(d) == "keepUp", "encouraged on the first good day")
+    d.streakGameplay = 1
+    check(R.checkAdvice(d) == "onTrack", "on track once good days add up")
+    d.cavityStage = 1
+    check(R.checkAdvice(d) == "cavityScrape", "an early cavity can be scraped")
+    d.cavityStage = 3
+    check(R.checkAdvice(d) == "cavityExtract", "a late cavity must be pulled")
+end
+
 -- ------------------------------------------------------------ server, single player
 local p = newPlayer()
 onlinePlayers = { p }
@@ -281,6 +374,30 @@ fire("EveryTenMinutes")
 local stat = nil
 for _, m in ipairs(synced) do if type(m) == "number" then stat = m end end
 check(stat == 2, "unhappiness synced with its own stat bit")
+
+-- Brushing with a toothbrush but no toothpaste still counts, less well.
+do
+    local tb = newPlayer_give(p, "Toothbrush")
+    hours = hours + 10
+    local before = d.rewardedBrushesToday or 0
+    S.brush(p, { brush = tb.id })
+    check((d.rewardedBrushesToday or 0) == before + 1 and near(d.lastBrushEffectiveness, 0.7),
+          "brushing without toothpaste works at reduced effectiveness")
+    check(tb.cond < 60, "the toothbrush still wears")
+end
+
+-- Check teeth explains the mood cost and gives advice.
+do
+    sent = {}
+    d.dentalHygiene, d.cavityStage, d.rewardedBrushesToday, d.hygieneTrend = 0.25, 0, 0, -1
+    S.check(p)
+    local keys = {}
+    for _, m in ipairs(sent) do
+        if m[1] == "check" then for _, l in ipairs(m[2].lines) do keys[l.key] = true end end
+    end
+    check(keys["UI_BYDT_Mood_teeth"], "check teeth says bad teeth hurt the mood")
+    check(keys["UI_BYDT_Advice_routine"], "check teeth gives the brushing advice")
+end
 
 -- Admin-only debug commands.
 p.getRole = function() return { hasCapability = function() return false end } end

@@ -44,5 +44,13 @@
   "UI_BYDT_CleanMouth_Already": "Já limpei a boca há pouco, isto não é útil.",
   "UI_BYDT_Floss_Already": "Já passei o fio dentário hoje, isto não é útil.",
   "UI_BYDT_NoEffect_Recent": "Não serviu de nada, já o tinha feito há pouco.",
-  "UI_BYDT_Infection_antibiotics_warn": "Tomei antibióticos há pouco, outra dose ainda não vai ajudar a minha infeção oral."
+  "UI_BYDT_Infection_antibiotics_warn": "Tomei antibióticos há pouco, outra dose ainda não vai ajudar a minha infeção oral.",
+  "UI_BYDT_Mood_teeth": "Os meus dentes estragados deixam-me em baixo.",
+  "UI_BYDT_Mood_mouth": "O estado da minha boca deixa-me em baixo.",
+  "UI_BYDT_Advice_routine": "Devia escovar os dentes de manhã e à noite todos os dias. O fio dental também ajuda muito.",
+  "UI_BYDT_Advice_routineMouth": "Devia limpar a boca de manhã e à noite todos os dias.",
+  "UI_BYDT_Advice_keepUp": "Se continuar assim mais um dia, deve começar a notar-se.",
+  "UI_BYDT_Advice_onTrack": "Estou no bom caminho, deve continuar a melhorar.",
+  "UI_BYDT_Advice_cavityScrape": "Esta cárie ainda é pequena: podia raspá-la com um bisturi em frente a um espelho, ou arrancar o dente com um alicate.",
+  "UI_BYDT_Advice_cavityExtract": "Este dente já não tem salvação: vou ter de o arrancar com um alicate."
 }

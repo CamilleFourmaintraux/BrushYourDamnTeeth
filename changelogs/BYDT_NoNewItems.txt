@@ -15,4 +15,11 @@ Fairer cavities
 - The risk of a cavity or infection now grows with how low your hygiene is, instead of being the same just below the threshold as at rock bottom.
 - After a cavity is treated, no new cavity can start for 72 in-game hours (Sandbox: Cavity grace period).
 - You are told when your teeth get better or worse at the end of a day, and Check Teeth says whether they have been improving lately.
+- No new cavity or infection the day after a good brushing day: only neglect is punished, so you can recover in peace.
+- Only brushes a few hours apart count towards a good day: brush morning and evening. Brushing twice in a row counts once.
+- Brushing morning and evening for a few days clears a moderate mouth infection. Severe ones still need antibiotics.
+- Phantom pain fades in the two weeks after a tooth is pulled (Sandbox: Phantom dental pain days until it fades).
+- Out of toothpaste? A toothbrush alone still helps, less well (Sandbox: Efficiency without toothpaste).
+- Check Teeth tells you what to do next, and when bad teeth are dragging your mood down.
+- The Scrape and Extract options tell you whether your First Aid makes the attempt safe or risky.
 [ ------ ]

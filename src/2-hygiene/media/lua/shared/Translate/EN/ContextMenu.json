@@ -13,5 +13,6 @@
   "ContextMenu_BYDT_RemovePain": "Remove Pain",
   "ContextMenu_BYDT_ResetCooldowns": "Reset Cooldowns (mouthwash & antibiotics)",
   "ContextMenu_BYDT_SetInfection": "Set Mouth Infection Stage",
-  "ContextMenu_BYDT_SetPhantom": "Set Phantom Pain Stage"
+  "ContextMenu_BYDT_SetPhantom": "Set Phantom Pain Stage",
+  "ContextMenu_BYDT_BrushTeethNoPaste": "Brush Teeth (no toothpaste)"
 }

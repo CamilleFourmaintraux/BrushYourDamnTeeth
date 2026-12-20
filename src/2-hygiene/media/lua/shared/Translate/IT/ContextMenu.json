@@ -13,5 +13,6 @@
   "ContextMenu_BYDT_RemovePain": "Rimuovi dolore",
   "ContextMenu_BYDT_ResetCooldowns": "Azzera tempi di attesa (collutorio e antibiotici)",
   "ContextMenu_BYDT_SetInfection": "Imposta stadio dell'infezione della bocca",
-  "ContextMenu_BYDT_SetPhantom": "Imposta stadio del dolore fantasma"
+  "ContextMenu_BYDT_SetPhantom": "Imposta stadio del dolore fantasma",
+  "ContextMenu_BYDT_BrushTeethNoPaste": "Lavati i denti (senza dentifricio)"
 }
