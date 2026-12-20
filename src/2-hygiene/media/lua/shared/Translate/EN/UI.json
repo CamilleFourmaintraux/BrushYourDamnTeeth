@@ -45,8 +45,6 @@
   "UI_BYDT_Floss_Already": "I've already flossed today, this isn't useful.",
   "UI_BYDT_NoEffect_Recent": "That was useless, I had already done it recently.",
   "UI_BYDT_Infection_antibiotics_warn": "I took antibiotics recently, another dose won't help my mouth infection yet.",
-  "UI_BYDT_Mood_teeth": "My bad teeth are getting me down.",
-  "UI_BYDT_Mood_mouth": "The state of my mouth is getting me down.",
   "UI_BYDT_Advice_routine": "I should brush morning and evening every day. Dental floss is very helpful too.",
   "UI_BYDT_Advice_routineMouth": "I should clean my mouth morning and evening every day.",
   "UI_BYDT_Advice_keepUp": "If I keep it up for another day, it should start to show.",

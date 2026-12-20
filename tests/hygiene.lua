@@ -267,7 +267,6 @@ do -- check teeth advice
     check(R.checkAdvice(d) == nil, "no advice when all is well")
     d.dentalHygiene = 0.4
     check(R.checkAdvice(d) == "routine", "advice to brush morning and evening")
-    check(R.hygieneHurtsMood(d), "poor hygiene weighs on mood")
     d.rewardedBrushesToday = 2
     check(R.checkAdvice(d) == "keepUp", "encouraged on the first good day")
     d.streakGameplay = 1
@@ -335,10 +334,21 @@ p.pain = 0
 d.opPainBurstUntil, d.opPainSustainedUntil = nil, nil
 fire("EveryOneMinute")
 check(p.pain == 12, "an early cavity hurts")
+-- Long-term hygiene has no direct effect: only the visible mouth-state moodle does.
 d.dentalHygiene = 0.05
 local before = p.unhappy
 fire("EveryTenMinutes")
-check(p.unhappy > before, "rotting teeth make the character unhappy")
+check(p.unhappy == before, "low hygiene alone has no direct effect")
+check(R.painTarget(d, hours) == 12, "low hygiene alone adds no pain")
+C.hygieneUnhappyMult = 1
+fire("EveryTenMinutes")
+check(p.unhappy > before, "servers can turn the hygiene unhappiness back on")
+C.hygieneUnhappyMult = 0
+before = p.unhappy
+d.lastBrushTime = hours - 4 * 24
+fire("EveryTenMinutes")
+check(p.unhappy > before, "a filthy mouth makes the character unhappy")
+d.lastBrushTime = hours
 
 -- Daily rollover tells the player when hygiene changes.
 notes = {}
@@ -370,6 +380,7 @@ local bodySynced = false
 for _, m in ipairs(synced) do if m == "body" then bodySynced = true end end
 check(bodySynced, "head pain is synced")
 p.unhappy = 0
+d.lastBrushTime = hours - 4 * 24
 fire("EveryTenMinutes")
 local stat = nil
 for _, m in ipairs(synced) do if type(m) == "number" then stat = m end end
@@ -395,7 +406,6 @@ do
     for _, m in ipairs(sent) do
         if m[1] == "check" then for _, l in ipairs(m[2].lines) do keys[l.key] = true end end
     end
-    check(keys["UI_BYDT_Mood_teeth"], "check teeth says bad teeth hurt the mood")
     check(keys["UI_BYDT_Advice_routine"], "check teeth gives the brushing advice")
 end
 

@@ -304,8 +304,7 @@ local ADVICE = {
 }
 
 -- What the character sees, in two messages shown one after the other: first the state
--- (hygiene, trend since yesterday, missing teeth), then what it does to their mood and
--- what to do about it.
+-- (hygiene, trend since yesterday, missing teeth), then what to do about it.
 function S.check(player)
     local d = S.ensure(player)
     local lines = {}
@@ -327,9 +326,6 @@ function S.check(player)
         else
             lines[#lines + 1] = { key = "UI_BYDT_MissingTeeth_many", arg = lost }
         end
-    end
-    if R.hygieneHurtsMood(d) then
-        lines[#lines + 1] = { key = toothless and "UI_BYDT_Mood_mouth" or "UI_BYDT_Mood_teeth", part = 2 }
     end
     local advice = R.checkAdvice(d)
     if advice then

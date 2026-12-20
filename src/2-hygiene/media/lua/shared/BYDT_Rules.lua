@@ -522,12 +522,11 @@ end
 function R.painTarget(d, now)
     local pain = 0
     local band = hygieneBand(d)
-    if band then pain = band.pain end
+    if band then pain = band.pain * C.hygienePainMult end
     if C.cavity.enabled then pain = math.max(pain, C.cavity.painByStage[d.cavityStage or 0] or 0) end
     pain = math.max(pain, (C.phantom.painByStage[d.phantomStage or 0] or 0))
     pain = math.max(pain, opPain(d, now))
-    pain = pain * C.painMult
-    local infection = (C.infection.painByStage[d.infectionStage or 0] or 0) * C.painMult * C.infection.painMult
+    local infection = (C.infection.painByStage[d.infectionStage or 0] or 0) * C.infection.painMult
     return math.max(pain, infection)
 end
 
@@ -556,11 +555,6 @@ function R.hygieneTier(d)
         if h >= t.min then return t.name end
     end
     return "rotting"
-end
-
--- Long-term hygiene low enough to weigh on the character's mood.
-function R.hygieneHurtsMood(d)
-    return hygieneBand(d) ~= nil
 end
 
 -- What the character tells themselves after checking their teeth, or nil when all is

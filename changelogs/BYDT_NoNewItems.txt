@@ -20,7 +20,8 @@ Fairer cavities
 - Brushing morning and evening for a few days clears a moderate mouth infection. Severe ones still need antibiotics.
 - Phantom pain fades in the two weeks after a tooth is pulled (Sandbox: Phantom dental pain days until it fades).
 - Out of toothpaste? A toothbrush alone still helps, less well (Sandbox: Efficiency without toothpaste).
-- Check Teeth tells you what to do next, and when bad teeth are dragging your mood down.
+- Check Teeth tells you what to do next.
+- Long-term hygiene has no hidden effect any more: everything you feel comes from a moodle (dirty mouth, cavity, infection, phantom pain). Poor hygiene only makes cavities and infections likelier. Servers can bring back its own unhappiness and pain in Sandbox.
 - The Scrape and Extract options show your chance of success and the recommended First Aid level, like the game's own repairs.
 - Check Teeth speaks in two short messages, one after the other: how your teeth are, then what to do.
 - Moodle descriptions read like the game's own: short, and they tell you how to treat the problem.

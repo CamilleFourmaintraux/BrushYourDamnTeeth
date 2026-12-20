@@ -9,8 +9,10 @@ local C = BYDT.Config
 C.mouthDays = { 2, 3, 4, 5 }
 C.mouthStateEnabled = true
 
--- Unhappiness added every 10 minutes per mouth-state level, and by long-term
--- hygiene bands (with the head pain they cause).
+-- Unhappiness added every 10 minutes per mouth-state level (a visible moodle).
+-- Long-term hygiene has no direct effect by default: it only drives the risk of
+-- cavities and infections, which have their own moodles. Servers can turn the
+-- hygiene bands' unhappiness and head pain back on (sandbox multipliers).
 C.mouthUnhappy = { 0, 0.15, 0.30, 0.50 }
 C.hygieneBands = {
     { below = 0.10, unhappy = 0.60, pain = 45 },
@@ -18,8 +20,8 @@ C.hygieneBands = {
     { below = 0.50, unhappy = 0.15, pain = 0 },
 }
 C.mouthUnhappyMult = 1.0
-C.hygieneUnhappyMult = 1.0
-C.painMult = 1.0
+C.hygieneUnhappyMult = 0.0
+C.hygienePainMult = 0.0
 
 -- --------------------------------------------------------------- brushing
 -- noPaste stands in for the toothpaste when brushing without any.
@@ -168,7 +170,7 @@ function C.load()
     C.mouthStateEnabled = bool("MouthStateEnabled", C.mouthStateEnabled)
     C.mouthUnhappyMult = num("MouthStateUnhappiness", C.mouthUnhappyMult)
     C.hygieneUnhappyMult = num("DentalHygieneUnhappiness", C.hygieneUnhappyMult)
-    C.painMult = num("DentalHygienePain", C.painMult)
+    C.hygienePainMult = num("DentalHygienePain", C.hygienePainMult)
 
     C.efficiency.finger = num("FingerEfficiency", C.efficiency.finger)
     C.efficiency.Toothbrush = num("ToothbrushEfficiency", C.efficiency.Toothbrush)

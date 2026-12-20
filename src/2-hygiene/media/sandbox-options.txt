@@ -81,7 +81,7 @@ option BYDT.DentalHygieneUnhappiness
     type = double,
     min = 0.0,
     max = 5.0,
-    default = 1.0,
+    default = 0.0,
     page = BYDT_General,
     translation = BYDT_DentalHygieneUnhappiness,
 }
@@ -91,7 +91,7 @@ option BYDT.DentalHygienePain
     type = double,
     min = 0.0,
     max = 5.0,
-    default = 1.0,
+    default = 0.0,
     page = BYDT_General,
     translation = BYDT_DentalHygienePain,
 }
