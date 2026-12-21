@@ -574,12 +574,12 @@ end
 function S.opAsk(surgeon, args)
     local op, patient = args.op, S.targetOf(args)
     if not R.OPS[op] or not patient or patient == surgeon or patient:isDead() then return end
-    local name = patient:getDisplayName()
+    local name = C.playerName(patient)
     if not closeEnough(surgeon, patient) then return S.note(surgeon, "UI_BYDT_OpAsk_tooFar", name) end
     if not R.opAllowed(S.ensure(patient), op) then return S.note(surgeon, "UI_BYDT_OpAsk_notNeeded", name) end
     asks[playerKey(patient)] = { surgeon = playerKey(surgeon), op = op, at = getTimestampMs() }
     local request = S.targetArgs(surgeon)
-    request.op, request.from = op, surgeon:getDisplayName()
+    request.op, request.from = op, C.playerName(surgeon)
     S.send(patient, "opAsk", request)
     S.note(surgeon, "UI_BYDT_OpAsk_sent", name)
 end
@@ -598,7 +598,7 @@ function S.opAnswer(patient, args)
     -- Walked away before answering: the request quietly lapses (the surgeon can't
     -- know the answer, and shouldn't go looking for them).
     if not closeEnough(surgeon, patient) then return end
-    if args.accept ~= true then return S.note(surgeon, "UI_BYDT_OpAsk_declined", patient:getDisplayName()) end
+    if args.accept ~= true then return S.note(surgeon, "UI_BYDT_OpAsk_declined", C.playerName(patient)) end
     consents[ask.surgeon] = { patient = playerKey(patient), op = ask.op, untilMs = getTimestampMs() + S.CONSENT_SECONDS * 1000 }
     local reply = S.targetArgs(patient)
     reply.op = ask.op
@@ -616,7 +616,7 @@ local function consentedPatient(surgeon, args, op)
         return nil
     end
     if not closeEnough(surgeon, patient) then
-        S.note(surgeon, "UI_BYDT_OpAsk_tooFar", patient:getDisplayName())
+        S.note(surgeon, "UI_BYDT_OpAsk_tooFar", C.playerName(patient))
         return nil
     end
     return patient
@@ -656,8 +656,8 @@ function S.op(player, args)
         S.note(player, key, arg)
     else
         local outcome = op .. "_" .. tier
-        S.note(patient, "UI_BYDT_Patient_" .. outcome, player:getDisplayName())
-        S.note(player, "UI_BYDT_Surgeon_" .. outcome, patient:getDisplayName())
+        S.note(patient, "UI_BYDT_Patient_" .. outcome, C.playerName(player))
+        S.note(player, "UI_BYDT_Surgeon_" .. outcome, C.playerName(patient))
     end
     S.pushState(patient)
 end

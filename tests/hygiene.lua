@@ -610,6 +610,23 @@ do
     p.getRole = function() return { hasCapability = function() return false end } end
 end
 
+-- How players are named to each other.
+do
+    local john = { getUsername = function() return "cam3_ha" end,
+                   getDescriptor = function() return { getForename = function() return "John" end,
+                                                       getSurname = function() return "Smith" end } end }
+    local expected = { username = "cam3_ha", first = "John", last = "Smith", full = "John Smith",
+                       first_user = "John [cam3_ha]", last_user = "Smith [cam3_ha]", full_user = "John Smith [cam3_ha]" }
+    for style, name in pairs(expected) do
+        check(C.playerName(john, style) == name, "name style " .. style .. " gives " .. name)
+    end
+    local nameless = { getUsername = function() return "cam3_ha" end,
+                       getDescriptor = function() return { getForename = function() return "" end,
+                                                           getSurname = function() return "" end } end }
+    check(C.playerName(nameless, "full_user") == "cam3_ha", "no character name: the username")
+    check(C.nameStyle == "username", "username by default")
+end
+
 -- Operating on another player: ask, consent, then the surgeon's skill on the patient's mouth.
 do
     check(near(R.opSuccessChance("extract", 0, 0.5) - R.opSuccessChance("extract", 0), 0.5)

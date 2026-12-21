@@ -346,7 +346,7 @@ end
 
 -- "Treat Bob's Teeth": only what Bob's tooth needs, once Bob agrees.
 local function addOtherOptions(context, player, patient)
-    local name = patient:getDisplayName()
+    local name = C.playerName(patient)
     local needed = { cavityStage = Client.cavityStageOf(patient) }
     local ops = {}
     for _, op in ipairs(Ops.ORDER) do

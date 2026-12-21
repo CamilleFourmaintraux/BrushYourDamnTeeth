@@ -416,6 +416,16 @@ option BYDT.OpRequireMirror
     translation = BYDT_OpRequireMirror,
 }
 
+option BYDT.PlayerNameStyle
+{
+    type = enum,
+    numValues = 7,
+    default = 1,
+    page = BYDT_Operations,
+    translation = BYDT_PlayerNameStyle,
+    valueTranslation = BYDT_PlayerNameStyle_Values,
+}
+
 option BYDT.OpOtherPlayerBonus
 {
     type = enum,

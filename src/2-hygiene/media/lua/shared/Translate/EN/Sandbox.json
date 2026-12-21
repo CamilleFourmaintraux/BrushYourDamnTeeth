@@ -246,5 +246,14 @@
   "Sandbox_BYDT_OpOtherPlayerBonus_Values_option6": "+60%%",
   "Sandbox_BYDT_OpOtherPlayerBonus_Values_option7": "+75%%",
   "Sandbox_BYDT_OpOtherPlayerBonus_Values_option8": "+90%%",
-  "Sandbox_BYDT_OpOtherPlayerBonus_Values_option9": "+100%%"
+  "Sandbox_BYDT_OpOtherPlayerBonus_Values_option9": "+100%%",
+  "Sandbox_BYDT_PlayerNameStyle": "Player names",
+  "Sandbox_BYDT_PlayerNameStyle_tooltip": "How players are named to each other when one offers to treat another's teeth, and in the results. For a player cam3_ha playing John Smith: cam3_ha, John, Smith, John Smith, or with the username in brackets, such as John Smith [cam3_ha]. The username is what the game shows above players' heads.",
+  "Sandbox_BYDT_PlayerNameStyle_Values_option1": "Username",
+  "Sandbox_BYDT_PlayerNameStyle_Values_option2": "First name",
+  "Sandbox_BYDT_PlayerNameStyle_Values_option3": "Last name",
+  "Sandbox_BYDT_PlayerNameStyle_Values_option4": "First and last name",
+  "Sandbox_BYDT_PlayerNameStyle_Values_option5": "First name [username]",
+  "Sandbox_BYDT_PlayerNameStyle_Values_option6": "Last name [username]",
+  "Sandbox_BYDT_PlayerNameStyle_Values_option7": "First and last name [username]"
 }

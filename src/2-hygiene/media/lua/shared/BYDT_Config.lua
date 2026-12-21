@@ -180,6 +180,36 @@ C.ops = {
     critFail = { initial = 60, burstHours = 1.5, sustained = 30, sustainedHours = 24, stress = 0.45 },
 }
 
+-- How players are named to each other (asking to operate, results): the username
+-- shown above their head, or the character's name for roleplay servers.
+C.nameStyle = "username"
+
+local function trim(s) return (tostring(s or ""):gsub("^%s+", ""):gsub("%s+$", "")) end
+
+-- "cam3_ha", "John", "Smith", "John Smith", "John [cam3_ha]"... (see C.nameStyle).
+-- Falls back to the username when the character has no such name.
+function C.playerName(player, style)
+    style = style or C.nameStyle
+    local user = ""
+    pcall(function() user = trim(player:getUsername()) end)
+    if user == "" then pcall(function() user = trim(player:getDisplayName()) end) end
+    if style == "username" then return user end
+    local first, last = "", ""
+    pcall(function()
+        local desc = player:getDescriptor()
+        first, last = trim(desc:getForename()), trim(desc:getSurname())
+    end)
+    local name
+    if style == "first" or style == "first_user" then name = first
+    elseif style == "last" or style == "last_user" then name = last
+    else name = trim(first .. " " .. last) end
+    if name == "" then return user end
+    if string.sub(style, -5) == "_user" and user ~= "" and user ~= name then
+        return name .. " [" .. user .. "]"
+    end
+    return name
+end
+
 -- --------------------------------------------------------------- loading
 local function clamp(v, lo, hi)
     if v < lo then return lo elseif v > hi then return hi end
@@ -191,6 +221,7 @@ local STARTING = { "random", "random_pristine_fair", "random_healthy_bad", "rand
 local DISINFECTION = { "none", "dressing", "liquid", "any" }
 local SPEEDS = { 0.5, 1.0, 1.5, 2.0, 3.0, 4.0 }
 local OTHER_BONUS = { 0, 0.10, 0.25, 0.40, 0.50, 0.60, 0.75, 0.90, 1.0 }
+local NAME_STYLES = { "username", "first", "last", "full", "first_user", "last_user", "full_user" }
 
 function C.load()
     local sv = SandboxVars and SandboxVars.BYDT
@@ -295,6 +326,7 @@ function C.load()
     ops.disinfection = DISINFECTION[num("OpDisinfection", 4)] or ops.disinfection
     ops.requireMirror = bool("OpRequireMirror", ops.requireMirror)
     ops.otherBonus = OTHER_BONUS[num("OpOtherPlayerBonus", 3)] or ops.otherBonus
+    C.nameStyle = NAME_STYLES[num("PlayerNameStyle", 1)] or C.nameStyle
     ops.mirrorRadius = num("OpMirrorSearchRadius", ops.mirrorRadius)
     ops.skillWeight = clamp(num("OpSkillWeightPercent", 70) / 100, 0, 1)
     ops.successMult = num("OpSuccessMult", ops.successMult)
