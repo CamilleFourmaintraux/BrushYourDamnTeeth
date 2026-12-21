@@ -1,6 +1,9 @@
 version=1
 title=Brush Your Damn Teeth - Animations Only
 description=[h1]Brush Your Damn Teeth - Animations Only[/h1]
+description=[h1]>>> NOW WORKS IN MULTIPLAYER! <<<[/h1]
+description=[b]Your most requested feature is finally here.[/b] Dedicated servers, hosted games and split screen: everyone sees each other's animations and hears the brushing up close.
+description=
 description=Brush, floss and check your teeth in Build 42, purely for roleplay. Made for single player and multiplayer.
 description=[list]
 description=[*] [b]Brush your teeth[/b]: right-click a toothbrush or toothpaste. No toothbrush? Your finger will do.

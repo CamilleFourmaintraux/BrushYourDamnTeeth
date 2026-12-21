@@ -4,6 +4,6 @@
   "ContextMenu_BYDT_CheckTeeth": "Examinar os dentes",
   "ContextMenu_BYDT_CheckTeethMirror": "Examinar os dentes no espelho",
   "ContextMenu_BYDT_CheckTeethWindow": "Examinar os dentes no reflexo da janela",
-  "ContextMenu_BYDT_CheckTeethCarWindow": "Examinar os dentes no reflexo da janela do carro",
-  "ContextMenu_BYDT_FlossTeeth": "Passar fio dental"
+  "ContextMenu_BYDT_CheckTeethCarWindow": "Examinar os dentes no reflexo do vidro do carro",
+  "ContextMenu_BYDT_FlossTeeth": "Passar o fio dental"
 }
