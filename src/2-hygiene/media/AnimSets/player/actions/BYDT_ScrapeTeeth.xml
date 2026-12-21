@@ -8,6 +8,7 @@
     <m_EarlyBlendOut>false</m_EarlyBlendOut>
     <m_SpeedScale>1.00</m_SpeedScale>
     <m_BlendTime>0.20</m_BlendTime>
+    <m_SyncTrackingEnabled>false</m_SyncTrackingEnabled>
     <m_Conditions>
         <m_Name>PerformingAction</m_Name>
         <m_Type>STRING</m_Type>

@@ -14,7 +14,7 @@ module BrushYourDamnTeeth
         }
     }
 
-    /* Brushing with a finger: as quiet as the toothbrush, as short-range as scraping. */
+    /* Brushing with a finger: as loud as the toothbrush (the file is levelled to it), as short-range as scraping. */
     sound BYDT_BrushingFinger
     {
         category = Item,
