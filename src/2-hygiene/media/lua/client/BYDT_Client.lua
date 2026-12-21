@@ -131,6 +131,8 @@ end
 -- Another player's cavity stage as far as this client knows (0 if unknown).
 function Client.cavityStageOf(other)
     if isClient() then return Client.cavities[other:getOnlineID()] or 0 end
+    -- Single player: only another local player (split screen) can be treated.
+    if getSpecificPlayer(other:getPlayerNum()) ~= other then return 0 end
     return Client.state(other).cavityStage or 0
 end
 
@@ -189,7 +191,7 @@ function Client.playerFrom(args)
 end
 
 -- A character is drawn over the squares around the one they stand on: the player
--- nearest to a clicked square, within one square of it.
+-- (not an animal) nearest to a clicked square, within one square of it.
 function Client.clickedPlayer(worldobjects)
     local cell = getCell()
     local best, bestDistance
@@ -205,7 +207,9 @@ function Client.clickedPlayer(worldobjects)
                     for i = 0, (moving and moving:size() or 0) - 1 do
                         local o = moving:get(i)
                         local distance = dx * dx + dy * dy
-                        if instanceof(o, "IsoPlayer") and (not bestDistance or distance < bestDistance) then
+                        -- Animals are IsoPlayers too in Build 42.
+                        if instanceof(o, "IsoPlayer") and not instanceof(o, "IsoAnimal")
+                           and (not bestDistance or distance < bestDistance) then
                             best, bestDistance = o, distance
                         end
                     end
