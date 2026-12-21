@@ -158,6 +158,9 @@ C.ops = {
     disinfection = "any",     -- none, dressing, liquid, any
     requireMirror = true,
     mirrorRadius = 3,
+    -- Operating on someone else (with their consent) is easier than on yourself:
+    -- this much is added to the chance of success (0.5 = +50 points).
+    otherBonus = 0.5,
     skillWeight = 0.70,
     successMult = 1.0,
     painMult = 1.0,
@@ -187,6 +190,7 @@ local STARTING = { "random", "random_pristine_fair", "random_healthy_bad", "rand
                    "pristine", "healthy", "fair", "poor", "bad", "rotting" }
 local DISINFECTION = { "none", "dressing", "liquid", "any" }
 local SPEEDS = { 0.5, 1.0, 1.5, 2.0, 3.0, 4.0 }
+local OTHER_BONUS = { 0, 0.25, 0.5, 0.75, 1.0 }
 
 function C.load()
     local sv = SandboxVars and SandboxVars.BYDT
@@ -290,6 +294,7 @@ function C.load()
     ops.canFail = bool("OperationsCanFail", ops.canFail)
     ops.disinfection = DISINFECTION[num("OpDisinfection", 4)] or ops.disinfection
     ops.requireMirror = bool("OpRequireMirror", ops.requireMirror)
+    ops.otherBonus = OTHER_BONUS[num("OpOtherPlayerBonus", 3)] or ops.otherBonus
     ops.mirrorRadius = num("OpMirrorSearchRadius", ops.mirrorRadius)
     ops.skillWeight = clamp(num("OpSkillWeightPercent", 70) / 100, 0, 1)
     ops.successMult = num("OpSuccessMult", ops.successMult)

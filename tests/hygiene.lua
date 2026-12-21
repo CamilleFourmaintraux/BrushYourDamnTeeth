@@ -601,6 +601,69 @@ do
     p.getRole = function() return { hasCapability = function() return false end } end
 end
 
+-- Operating on another player: ask, consent, then the surgeon's skill on the patient's mouth.
+do
+    check(near(R.opSuccessChance("extract", 0, 0.5) - R.opSuccessChance("extract", 0), 0.5)
+          or R.opSuccessChance("extract", 0, 0.5) == 1, "the bonus adds 50 points of success chance")
+    local clock = 0
+    getTimestampMs = function() return clock end
+    local function placed(pl, id, name, x)
+        pl.getOnlineID = function() return id end
+        pl.getDisplayName = function() return name end
+        pl.getX = function() return x end
+        pl.getY = function() return 0 end
+        pl.getZ = function() return 0 end
+        return pl
+    end
+    local surgeon = placed(newPlayer(), 20, "Doc", 0)
+    local patient = placed(newPlayer(), 21, "Bob", 1)
+    S.hello(surgeon); S.hello(patient)
+    local pd = S.data(patient)
+    getPlayerByOnlineID = function(id) return (id == 20 and surgeon) or (id == 21 and patient) or nil end
+    local function lastTo(pl, command)
+        for i = #sent, 1, -1 do if sent[i].to == pl and sent[i][1] == command then return sent[i][2] end end
+    end
+    local saved = sendServerCommand
+    sendServerCommand = function(pl, _, command, args) table.insert(sent, { command, args, to = pl }) end
+    pd.cavityStage, pd.cavityStageTime = 0, hours
+    S.opAsk(surgeon, { op = "extract", targetId = 21 })
+    check(lastTo(surgeon, "note").key == "UI_BYDT_OpAsk_notNeeded" and not lastTo(patient, "opAsk"), "no asking for a healthy tooth")
+    pd.cavityStage = 3
+    S.opAsk(surgeon, { op = "extract", targetId = 21 })
+    check(lastTo(patient, "opAsk").from == "Doc", "the patient is asked")
+    S.opAnswer(patient, { accept = false })
+    check(lastTo(surgeon, "note").key == "UI_BYDT_OpAsk_declined" and not lastTo(surgeon, "opConsent"), "a no stops it")
+    local pliers2 = newPlayer_give(surgeon, "Pliers")
+    local wipes2 = newPlayer_give(surgeon, "AlcoholWipes")
+    S.op(surgeon, { op = "extract", tool = pliers2.id, disinfection = wipes2.id, targetId = 21 })
+    check(lastTo(surgeon, "note").key == "UI_BYDT_OpAsk_noConsent" and pd.cavityStage == 3, "no operating without consent")
+    S.opAsk(surgeon, { op = "extract", targetId = 21 })
+    clock = 61000
+    S.opAnswer(patient, { accept = true })
+    check(not lastTo(surgeon, "opConsent"), "a late answer is ignored")
+    S.opAsk(surgeon, { op = "extract", targetId = 21 })
+    S.opAnswer(patient, { accept = true })
+    check(lastTo(surgeon, "opConsent").targetId == 21, "a yes lets the surgeon operate")
+    surgeon.firstAid, patient.firstAid = 5, 0
+    randValue = 0.99
+    local surgeonPain, teeth = surgeon.pain, pd.teethPulled or 0
+    S.op(surgeon, { op = "extract", tool = pliers2.id, disinfection = wipes2.id, targetId = 21 })
+    check(pd.teethPulled == teeth + 1 and pd.cavityStage == 0, "the patient's tooth is pulled")
+    check(patient.pain >= 45 and surgeon.pain == surgeonPain, "the patient feels it, not the surgeon")
+    check(lastTo(patient, "note").key:find("UI_BYDT_Patient_extract_") and lastTo(surgeon, "note").key:find("UI_BYDT_Surgeon_extract_"),
+          "both are told, each from their side")
+    local wipesLeft = surgeon.inv:getItemWithIDRecursiv(wipes2.id)
+    check(wipesLeft == nil or wipesLeft.uses < 1, "the surgeon's disinfection is used")
+    pd.cavityStage = 3
+    S.op(surgeon, { op = "extract", tool = pliers2.id, targetId = 21 })
+    check(lastTo(surgeon, "note").key == "UI_BYDT_OpAsk_noConsent", "a consent is used once")
+    S.opAsk(surgeon, { op = "extract", targetId = 21 }); S.opAnswer(patient, { accept = true })
+    patient.getX = function() return 9 end
+    S.op(surgeon, { op = "extract", tool = pliers2.id, targetId = 21 })
+    check(lastTo(surgeon, "note").key == "UI_BYDT_OpAsk_tooFar" and pd.cavityStage == 3, "the patient must stay close")
+    sendServerCommand = saved
+end
+
 -- ------------------------------------------------------------ client warnings
 mp = false
 package.path = "dist/BrushYourDamnTeeth/Contents/mods/BYDT_NoNewItems/42/media/lua/client/?.lua;" .. package.path
@@ -613,6 +676,23 @@ p.getPlayerNum = function() return 0 end
 p.setHaloNote = function(_, text) table.insert(said, text) end
 BYDT.Client.receive = BYDT.Client.receive -- real client handlers from here on
 S.pushState(p) -- single player: the server hands the state straight to the client
+
+-- The patient answers a yes/no window; the answer goes to the server.
+do
+    local shown, answers = nil, {}
+    ISModalDialog = { new = function(_, x, y, w, h, text, yesno, target, onclick, num)
+        shown = { text = text, click = function(yes) onclick(target, { internal = yes and "YES" or "NO" }) end,
+                  initialise = noop, addToUIManager = noop }
+        return shown
+    end }
+    local savedReceive = S.receive
+    S.receive = function(_, command, args) table.insert(answers, { command, args }) end
+    BYDT.Client.receive(p, "opAsk", { op = "extract", from = "Doc" })
+    check(shown and shown.text == "UI_BYDT_OpAsk_extract", "the patient sees who asks for what")
+    shown.click(true)
+    check(answers[1][1] == "opAnswer" and answers[1][2].accept == true, "yes is sent back")
+    S.receive = savedReceive
+end
 local function start(event, ...) said = {}; BYDT.fire(event, p, ...); return said[1] end
 
 hours = hours + 10

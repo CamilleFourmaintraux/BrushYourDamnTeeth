@@ -527,17 +527,19 @@ function R.opAllowed(d, op)
 end
 
 -- Success roll: mostly First Aid between the minimum and recommended level, partly luck.
-function R.opResult(op, firstAid, rand)
+-- `bonus` (operating on someone else) is extra luck: it adds exactly that much to the
+-- chance of success (0.5 = +50 points), and makes a critical success likelier too.
+function R.opResult(op, firstAid, rand, bonus)
     local o = C.ops
     local minL, recL = o.firstAidMin[op] or 0, o.firstAidRec[op] or 1
     local skill = 1
     if recL > minL then skill = 0.4 + 0.6 * clamp01((firstAid - minL) / (recL - minL)) end
-    local result = o.skillWeight * skill + (1 - o.skillWeight) * rand()
+    local result = o.skillWeight * skill + (1 - o.skillWeight) * (rand() + (bonus or 0))
     return clamp01(result * o.successMult)
 end
 
 -- Chance that an attempt at this First Aid level succeeds (same formula, luck averaged).
-function R.opSuccessChance(op, firstAid)
+function R.opSuccessChance(op, firstAid, bonus)
     local o = C.ops
     if not o.canFail then return 1 end
     if o.successMult <= 0 then return 0 end
@@ -545,7 +547,7 @@ function R.opSuccessChance(op, firstAid)
     local luck = 1 - o.skillWeight
     local need = 0.5 / o.successMult
     if luck <= 0 then return base >= need and 1 or 0 end
-    return clamp01(1 - (need - base) / luck)
+    return clamp01(1 - (need - base) / luck + (bonus or 0))
 end
 
 -- <0.2 critical failure, <0.5 failure, <0.8 success, otherwise critical success.

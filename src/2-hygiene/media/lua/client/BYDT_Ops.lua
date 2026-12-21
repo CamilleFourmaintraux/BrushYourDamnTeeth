@@ -1,5 +1,6 @@
--- Treating a cavity yourself: scrape it with a scalpel (early cavity) or pull the
--- tooth with pliers (any stage). The client checks and animates; the server decides.
+-- Treating a cavity: scrape it with a scalpel (early cavity) or pull the tooth with
+-- pliers (any stage), on yourself or on another player who agrees. The client checks
+-- and animates; the server decides.
 require "BYDT_TeethAction"
 require "BYDT_CheckTeeth"
 require "BYDT_Sound"
@@ -24,6 +25,8 @@ Ops.ANTISEPTIC_KEYWORDS = {
     "brandy", "moonshine", "mouthwash", "antiseptic", "spirit",
 }
 Ops.LIGHT = 0.30
+-- Operating on someone else: how far apart the two may stand during the operation.
+Ops.PATIENT_RANGE = 2.5
 
 BYDT.Sound.ACTIONS.ScrapeTeeth = { sound = "BYDT_ScrapeTooth", option = "soundScrape" }
 
@@ -155,6 +158,24 @@ function Ops.blockReason(player, op, hasMirror)
     return nil
 end
 
+-- On someone else: the surgeon's skill, tools and light count, no mirror needed. Their
+-- cavity is checked by the server when asking (this client doesn't know it).
+function Ops.blockReasonOther(player, op)
+    if player:getPerkLevel(Perks.Doctor) < (C.ops.firstAidMin[op] or 0) then return "Tooltip_BYDT_Op_NeedFirstAid" end
+    if not Ops.findTool(player, op) then return "Tooltip_BYDT_Op_NeedTool" end
+    if C.ops.disinfection ~= "none" and not Ops.findDisinfection(player) then
+        return DISINFECTION_TOOLTIPS[C.ops.disinfection] or DISINFECTION_TOOLTIPS.any
+    end
+    if R.OPS[op].needsLight and not Ops.hasLight(player) then return "Tooltip_BYDT_Op_NeedLight" end
+    return nil
+end
+
+local function near(a, b, range)
+    if math.floor(a:getZ()) ~= math.floor(b:getZ()) then return false end
+    local dx, dy = a:getX() - b:getX(), a:getY() - b:getY()
+    return dx * dx + dy * dy <= range * range
+end
+
 -- ============================================================ timed action
 BYDT_DentalOpAction = BYDT_TeethAction:derive("BYDT_DentalOpAction")
 
@@ -162,28 +183,45 @@ function BYDT_DentalOpAction:isValid()
     local inv = self.character:getInventory()
     if not inv:containsRecursive(self.tool) then return false end
     if self.disinfection and not inv:containsRecursive(self.disinfection) then return false end
+    if self.patient then
+        -- The patient must stay put, like being bandaged.
+        return not self.patient:isDead() and near(self.character, self.patient, Ops.PATIENT_RANGE)
+    end
     return R.opAllowed(Client.state(self.character), self.op)
 end
 
 function BYDT_DentalOpAction:start()
     BYDT.Core.saveAndClearHands(self.character, self.tool, self.disinfection)
+    if self.patient then
+        -- The game's own animation for treating someone else.
+        self.character:faceThisObject(self.patient)
+        self:setActionAnim("Loot")
+        self.character:SetVariable("LootPosition", "Mid")
+        return
+    end
     if self.faceObject then self.character:faceThisObject(self.faceObject) end
     self:setActionAnim(Ops.ANIMS[self.op])
 end
 
+function BYDT_DentalOpAction:update()
+    BYDT_TeethAction.update(self)
+    if self.patient then self.character:faceThisObject(self.patient) end
+end
+
 function BYDT_DentalOpAction:perform()
     self:finish(true)
-    Client.send(self.character, "op", {
-        op = self.op,
-        tool = self.tool:getID(),
-        disinfection = self.disinfection and self.disinfection:getID() or nil,
-    })
+    local args = self.patient and Client.targetArgs(self.patient) or {}
+    args.op = self.op
+    args.tool = self.tool:getID()
+    args.disinfection = self.disinfection and self.disinfection:getID() or nil
+    Client.send(self.character, "op", args)
     ISBaseTimedAction.perform(self)
 end
 
-function BYDT_DentalOpAction:new(character, op, tool, disinfection, faceObject)
+-- `patient`: another player who agreed, or nil to operate on yourself.
+function BYDT_DentalOpAction:new(character, op, tool, disinfection, faceObject, patient)
     local o = BYDT_TeethAction.new(self, character, C.ops.time[op], true)
-    o.op, o.tool, o.disinfection, o.faceObject = op, tool, disinfection, faceObject
+    o.op, o.tool, o.disinfection, o.faceObject, o.patient = op, tool, disinfection, faceObject, patient
     return o
 end
 
@@ -200,6 +238,23 @@ function Ops.queue(player, op, mirror)
     BYDT.Core.queueTake(player, tool, action)
     if disinfection then BYDT.Core.queueTake(player, disinfection, action) end
     ISTimedActionQueue.add(action)
+end
+
+-- The patient said yes: walk next to them and operate.
+function Ops.queueOther(player, op, patient)
+    local tool = Ops.findTool(player, op)
+    local disinfection = C.ops.disinfection ~= "none" and Ops.findDisinfection(player) or nil
+    if not tool or not patient:getCurrentSquare() then return end
+    if not near(player, patient, 1.5) then luautils.walkAdj(player, patient:getCurrentSquare(), true) end
+    local action = BYDT_DentalOpAction:new(player, op, tool, disinfection, nil, patient)
+    BYDT.Core.queueTake(player, tool, action)
+    if disinfection then BYDT.Core.queueTake(player, disinfection, action) end
+    ISTimedActionQueue.add(action)
+end
+
+Client.HANDLERS.opConsent = function(player, args)
+    local patient = Client.playerFrom(args)
+    if patient and patient ~= player and R.OPS[args.op] then Ops.queueOther(player, args.op, patient) end
 end
 
 -- ============================================================ menus
@@ -226,7 +281,7 @@ local function chanceColor(chance)
     return chance >= 0.5 and "<RGB:0.6,0.9,0.6>" or "<RGB:1,0.55,0.55>"
 end
 
-function Ops.oddsText(player, op)
+function Ops.oddsText(player, op, bonus)
     if not C.ops.canFail then return nil end
     local level = player:getPerkLevel(Perks.Doctor)
     local recommended = C.ops.firstAidRec[op] or 0
@@ -235,7 +290,7 @@ function Ops.oddsText(player, op)
         lines[#lines + 1] = " <BHC> " .. getText("Tooltip_vehicle_recommendedSkill", getText("IGUI_perks_Doctor"),
                                                  level .. "/" .. recommended)
     end
-    local chance = R.opSuccessChance(op, level)
+    local chance = R.opSuccessChance(op, level, bonus)
     lines[#lines + 1] = " " .. chanceColor(chance) .. " " .. getText("Tooltip_chanceSuccess") .. " "
                         .. math.floor(chance * 100 + 0.5) .. "%"
     return table.concat(lines, " <LINE> ")
@@ -281,12 +336,47 @@ local function onInventoryMenu(playerNum, context, items)
     if any then addOptions(context, player, ops, nil) end
 end
 
+local OTHER_LABELS = { scrape = "ContextMenu_BYDT_ScrapeOther", extract = "ContextMenu_BYDT_ExtractOther" }
+
+local function ask(player, patient, op)
+    local args = Client.targetArgs(patient)
+    args.op = op
+    Client.send(player, "opAsk", args)
+end
+
+-- "Treat Bob's Teeth": scrape or extract, once Bob agrees.
+local function addOtherOptions(context, player, patient)
+    local name = patient:getDisplayName()
+    local menu = ISContextMenu:getNew(context)
+    context:addSubMenu(context:addOption(getText("ContextMenu_BYDT_TreatOther", name)), menu)
+    for _, op in ipairs(Ops.ORDER) do
+        local label = getText(OTHER_LABELS[op])
+        local reason = Ops.blockReasonOther(player, op)
+        if reason then
+            local option = menu:addOption(label, nil, nil)
+            option.notAvailable = true
+            setTooltip(option, label, getText(reason))
+        else
+            local option = menu:addOption(label, player, ask, patient, op)
+            local lines = { getText("Tooltip_BYDT_Op_AskFirst", name) }
+            local odds = Ops.oddsText(player, op, C.ops.otherBonus)
+            if odds then lines[#lines + 1] = odds end
+            if C.ops.otherBonus > 0 then
+                lines[#lines + 1] = " <RGB:1,1,1> " .. getText("Tooltip_BYDT_Op_OtherBonus", math.floor(C.ops.otherBonus * 100 + 0.5))
+            end
+            setTooltip(option, label, table.concat(lines, " <LINE> "))
+        end
+    end
+end
+
 local function onWorldMenu(playerNum, context, worldobjects, test)
     if test then return end
     local player = getSpecificPlayer(playerNum)
     if not player or player:getVehicle() then return end
     local mirror = BYDT.Mirror.find(worldobjects, player)
     if mirror then addOptions(context, player, { scrape = true, extract = true }, mirror) end
+    local patient = Client.clickedPlayer(worldobjects)
+    if patient and patient ~= player and not patient:isDead() then addOtherOptions(context, player, patient) end
 end
 
 Events.OnFillInventoryObjectContextMenu.Add(onInventoryMenu)

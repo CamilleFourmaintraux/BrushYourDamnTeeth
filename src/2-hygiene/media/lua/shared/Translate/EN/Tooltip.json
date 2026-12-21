@@ -18,5 +18,7 @@
   "Tooltip_BYDT_AntibioticsHelp": "Will help your mouth infection.",
   "Tooltip_BYDT_AntibioticsTooSoon": "Too soon to help your mouth infection again.",
   "Tooltip_BYDT_AntibioticsIn": "It will help again in about %1 h.",
-  "Tooltip_BYDT_AfterMeal": "Just had something to eat or drink: +%1%% efficiency"
+  "Tooltip_BYDT_AfterMeal": "Just had something to eat or drink: +%1%% efficiency",
+  "Tooltip_BYDT_Op_AskFirst": "%1 will be asked first. Your First Aid and tools count; the pain is theirs.",
+  "Tooltip_BYDT_Op_OtherBonus": "Easier than on yourself: +%1%% chance of success."
 }

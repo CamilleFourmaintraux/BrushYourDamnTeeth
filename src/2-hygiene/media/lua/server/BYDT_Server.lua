@@ -492,10 +492,96 @@ local function opMessage(op, tier, achieved, lost)
     return "UI_BYDT_Scrape_" .. tier
 end
 
+-- ============================================================ operating on someone else
+-- Like a trade: the surgeon asks, the patient gets a yes/no window, and only then the
+-- surgeon walks over and operates. The surgeon's First Aid, tools and disinfection
+-- count; the patient's mouth, pain and stress take the result.
+S.ASK_SECONDS = 60       -- the patient has this long to answer
+S.CONSENT_SECONDS = 300  -- then the surgeon has this long to operate
+S.PATIENT_RANGE = 3      -- tiles between them when asking and when operating
+
+local asks, consents = {}, {}
+
+-- Who a command is about: an online id on a server, a local player number otherwise.
+function S.targetOf(args)
+    if isServer() and args.targetId ~= nil then return getPlayerByOnlineID(args.targetId) end
+    if not isServer() and args.targetNum ~= nil then return getSpecificPlayer(args.targetNum) end
+    return nil
+end
+
+function S.targetArgs(player)
+    if isServer() then return { targetId = player:getOnlineID() } end
+    return { targetNum = player:getPlayerNum() }
+end
+
+local function playerKey(player)
+    if isServer() then return player:getOnlineID() end
+    return player:getPlayerNum()
+end
+
+local function closeEnough(a, b)
+    if math.floor(a:getZ()) ~= math.floor(b:getZ()) then return false end
+    local dx, dy = a:getX() - b:getX(), a:getY() - b:getY()
+    return dx * dx + dy * dy <= S.PATIENT_RANGE * S.PATIENT_RANGE
+end
+
+function S.opAsk(surgeon, args)
+    local op, patient = args.op, S.targetOf(args)
+    if not R.OPS[op] or not patient or patient == surgeon or patient:isDead() then return end
+    local name = patient:getDisplayName()
+    if not closeEnough(surgeon, patient) then return S.note(surgeon, "UI_BYDT_OpAsk_tooFar", name) end
+    if not R.opAllowed(S.ensure(patient), op) then return S.note(surgeon, "UI_BYDT_OpAsk_notNeeded", name) end
+    asks[playerKey(patient)] = { surgeon = playerKey(surgeon), op = op, at = getTimestampMs() }
+    S.send(patient, "opAsk", { op = op, from = surgeon:getDisplayName() })
+    S.note(surgeon, "UI_BYDT_OpAsk_sent", name)
+end
+
+local function playerByKey(key)
+    if isServer() then return getPlayerByOnlineID(key) end
+    return getSpecificPlayer(key)
+end
+
+function S.opAnswer(patient, args)
+    local ask = asks[playerKey(patient)]
+    asks[playerKey(patient)] = nil
+    if not ask or getTimestampMs() - ask.at > S.ASK_SECONDS * 1000 then return end
+    local surgeon = playerByKey(ask.surgeon)
+    if not surgeon or surgeon:isDead() then return end
+    if args.accept ~= true then return S.note(surgeon, "UI_BYDT_OpAsk_declined", patient:getDisplayName()) end
+    consents[ask.surgeon] = { patient = playerKey(patient), op = ask.op, untilMs = getTimestampMs() + S.CONSENT_SECONDS * 1000 }
+    local reply = S.targetArgs(patient)
+    reply.op = ask.op
+    S.send(surgeon, "opConsent", reply)
+end
+
+-- The patient the surgeon has a fresh agreement for, still close by; the agreement
+-- is used up.
+local function consentedPatient(surgeon, args, op)
+    local consent, patient = consents[playerKey(surgeon)], S.targetOf(args)
+    consents[playerKey(surgeon)] = nil
+    if not consent or not patient or consent.patient ~= playerKey(patient) or consent.op ~= op
+       or getTimestampMs() > consent.untilMs or patient:isDead() then
+        S.note(surgeon, "UI_BYDT_OpAsk_noConsent")
+        return nil
+    end
+    if not closeEnough(surgeon, patient) then
+        S.note(surgeon, "UI_BYDT_OpAsk_tooFar", patient:getDisplayName())
+        return nil
+    end
+    return patient
+end
+
+-- On yourself, or on a patient who agreed (args.targetId / targetNum).
 function S.op(player, args)
-    local d = S.ensure(player)
     local op = args.op
     if not R.OPS[op] then return end
+    local patient, bonus = player, 0
+    if args.targetId ~= nil or args.targetNum ~= nil then
+        patient = consentedPatient(player, args, op)
+        if not patient then return end
+        bonus = C.ops.otherBonus
+    end
+    local d = S.ensure(patient)
     local tool = S.findItem(player, args.tool)
     local disinfection = S.findItem(player, args.disinfection)
     local blocked = S.opBlocked(player, d, op, tool, disinfection)
@@ -506,17 +592,23 @@ function S.op(player, args)
     if C.ops.disinfection ~= "none" then useDisinfection(player, disinfection) end
 
     local t = now()
-    local result = R.opResult(op, firstAid(player), rand)
+    local result = R.opResult(op, firstAid(player), rand, bonus)
     local tier = R.opTier(result)
     local achieved, lost, stress = R.applyOp(d, op, tier, t)
-    S.addStress(player, stress)
+    S.addStress(patient, stress)
     S.addXp(player, op, achieved and 1 or 0.4)
     if tier == "critfail" then R.critFailInfection(d, result, t, rand) end
-    S.headPainAtLeast(player, R.painTarget(d, t))
+    S.headPainAtLeast(patient, R.painTarget(d, t))
 
-    local key, arg = opMessage(op, tier, achieved, lost)
-    S.note(player, key, arg)
-    S.pushState(player)
+    if patient == player then
+        local key, arg = opMessage(op, tier, achieved, lost)
+        S.note(player, key, arg)
+    else
+        local outcome = op .. "_" .. tier
+        S.note(patient, "UI_BYDT_Patient_" .. outcome, player:getDisplayName())
+        S.note(player, "UI_BYDT_Surgeon_" .. outcome, patient:getDisplayName())
+    end
+    S.pushState(patient)
 end
 
 -- Antibiotics are eaten or taken as pills: see BYDT_ServerTicks.lua.
@@ -581,12 +673,7 @@ end
 
 -- The player the debug command is about: the clicked one, or the sender by default.
 local function debugTarget(player, args)
-    if isServer() and args.targetId ~= nil then
-        return getPlayerByOnlineID(args.targetId)
-    end
-    if not isServer() and args.targetNum ~= nil then
-        return getSpecificPlayer(args.targetNum)
-    end
+    if args.targetId ~= nil or args.targetNum ~= nil then return S.targetOf(args) end
     return player
 end
 
@@ -602,6 +689,7 @@ end
 -- ============================================================ commands
 S.COMMANDS = {
     hello = S.hello, brush = S.brush, floss = S.floss, check = S.check, op = S.op, debug = S.debug,
+    opAsk = S.opAsk, opAnswer = S.opAnswer,
 }
 
 -- Called directly in single player, through OnClientCommand on a server.

@@ -116,6 +116,63 @@ function HANDLERS.check(player, args)
     end
 end
 
+-- Other files add their own server messages: BYDT.Client.HANDLERS.name = fn(player, args)
+Client.HANDLERS = HANDLERS
+
+-- The patient is asked, like a trade request; the answer goes back to the server.
+function HANDLERS.opAsk(player, args)
+    local text = getText("UI_BYDT_OpAsk_" .. tostring(args.op), args.from or "?")
+    local function answer(_, button)
+        Client.send(player, "opAnswer", { accept = button.internal == "YES" })
+    end
+    local modal = ISModalDialog:new(0, 0, 350, 150, text, true, nil, answer, player:getPlayerNum())
+    modal:initialise()
+    modal:addToUIManager()
+    if JoypadState and JoypadState.players[player:getPlayerNum() + 1] then
+        setJoypadFocus(player:getPlayerNum(), modal)
+    end
+end
+
+-- Who a command is about: an online id on a server, a local player number otherwise.
+function Client.targetArgs(target)
+    if isClient() then return { targetId = target:getOnlineID() } end
+    return { targetNum = target:getPlayerNum() }
+end
+
+function Client.playerFrom(args)
+    if isClient() and args.targetId ~= nil then return getPlayerByOnlineID(args.targetId) end
+    if args.targetNum ~= nil then return getSpecificPlayer(args.targetNum) end
+    return nil
+end
+
+-- A character is drawn over the squares around the one they stand on: the player
+-- nearest to a clicked square, within one square of it.
+function Client.clickedPlayer(worldobjects)
+    local cell = getCell()
+    local best, bestDistance
+    local seen = {}
+    for _, object in ipairs(worldobjects) do
+        local clicked = object.getSquare and object:getSquare() or nil
+        if clicked and not seen[clicked] then
+            seen[clicked] = true
+            for dx = -1, 1 do
+                for dy = -1, 1 do
+                    local sq = cell:getGridSquare(clicked:getX() + dx, clicked:getY() + dy, clicked:getZ())
+                    local moving = sq and sq:getMovingObjects()
+                    for i = 0, (moving and moving:size() or 0) - 1 do
+                        local o = moving:get(i)
+                        local distance = dx * dx + dy * dy
+                        if instanceof(o, "IsoPlayer") and (not bestDistance or distance < bestDistance) then
+                            best, bestDistance = o, distance
+                        end
+                    end
+                end
+            end
+        end
+    end
+    return best
+end
+
 function Client.receive(player, command, args)
     local fn = HANDLERS[command]
     if fn and player then fn(player, args or {}) end

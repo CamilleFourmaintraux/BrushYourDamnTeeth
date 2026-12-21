@@ -14,39 +14,9 @@ local function canDebug(player)
     return ok and allowed == true
 end
 
--- A character is drawn over the squares around the one they stand on: the player
--- nearest to a clicked square, within one square of it.
-function Debug.clickedPlayer(worldobjects)
-    local cell = getCell()
-    local best, bestDistance
-    local seen = {}
-    for _, object in ipairs(worldobjects) do
-        local clicked = object.getSquare and object:getSquare() or nil
-        if clicked and not seen[clicked] then
-            seen[clicked] = true
-            for dx = -1, 1 do
-                for dy = -1, 1 do
-                    local sq = cell:getGridSquare(clicked:getX() + dx, clicked:getY() + dy, clicked:getZ())
-                    local moving = sq and sq:getMovingObjects()
-                    for i = 0, (moving and moving:size() or 0) - 1 do
-                        local o = moving:get(i)
-                        local distance = dx * dx + dy * dy
-                        if instanceof(o, "IsoPlayer") and (not bestDistance or distance < bestDistance) then
-                            best, bestDistance = o, distance
-                        end
-                    end
-                end
-            end
-        end
-    end
-    return best
-end
+Debug.clickedPlayer = Client.clickedPlayer
 
--- Who the server should change: an online id on a server, a local player number otherwise.
-local function targetArgs(target)
-    if isClient() then return { targetId = target:getOnlineID() } end
-    return { targetNum = target:getPlayerNum() }
-end
+local targetArgs = Client.targetArgs
 
 local function set(player, target, what, value)
     local args = targetArgs(target)
