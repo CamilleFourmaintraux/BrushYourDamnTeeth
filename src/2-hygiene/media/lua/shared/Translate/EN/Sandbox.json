@@ -211,5 +211,17 @@
   "Sandbox_BYDT_BrushRecoveryHours": "Brushing recovery (hours)",
   "Sandbox_BYDT_BrushRecoveryHours_tooltip": "Right after brushing, brushing again is worth nothing; it is worth a full brush again after this many hours, in a straight line (3 hours later: half a brush). 0 = every brush counts fully.",
   "Sandbox_BYDT_FlossRecoveryHours": "Flossing recovery (hours)",
-  "Sandbox_BYDT_FlossRecoveryHours_tooltip": "Right after flossing, flossing again does nothing; it gives its full gain again after this many hours, in a straight line. 0 = every floss counts fully."
+  "Sandbox_BYDT_FlossRecoveryHours_tooltip": "Right after flossing, flossing again does nothing; it gives its full gain again after this many hours, in a straight line. 0 = every floss counts fully.",
+  "Sandbox_BYDT_FoodHygieneLoss": "Hygiene lost eating or drinking",
+  "Sandbox_BYDT_FoodHygieneLoss_tooltip": "Hygiene lost each time you eat a whole item or drink anything but water (0.005 = half a point out of 100). A partly eaten item costs its share. 0 = eating never dirties your teeth.",
+  "Sandbox_BYDT_SugaryFoodLossMult": "Sugary food multiplier",
+  "Sandbox_BYDT_SugaryFoodLossMult_tooltip": "How many times more sweets, cakes, sodas and juices dirty your teeth than other food.",
+  "Sandbox_BYDT_FoodHygieneLossDailyCap": "Most hygiene lost to food a day",
+  "Sandbox_BYDT_FoodHygieneLossDailyCap_tooltip": "Eating and drinking can't cost more than this in a day (0.03 = 3 points out of 100), so snacking isn't punished too hard. 0 = no limit.",
+  "Sandbox_BYDT_FoodLossSugaryOnly": "Only sugary food dirties teeth",
+  "Sandbox_BYDT_FoodLossSugaryOnly_tooltip": "If enabled, only sweets, cakes, sodas and juices cost hygiene. Any meal still makes brushing right after it work better.",
+  "Sandbox_BYDT_AfterMealBonus": "Brushing after a meal",
+  "Sandbox_BYDT_AfterMealBonus_tooltip": "Brushing or flossing soon after eating or drinking is worth this many times more (1.5 = half as much again), never more than a full brush. Right after brushing it is still worth nothing. 1 = no bonus.",
+  "Sandbox_BYDT_AfterMealBonusHours": "After a meal: bonus hours",
+  "Sandbox_BYDT_AfterMealBonusHours_tooltip": "How long after eating or drinking brushing and flossing work better."
 }

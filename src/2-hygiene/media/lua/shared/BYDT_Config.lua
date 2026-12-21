@@ -76,6 +76,17 @@ C.hygieneTiers = { pristine = 1.00, healthy = 0.80, fair = 0.60, poor = 0.40, ba
 -- ------------------------------------------------------------------ floss
 C.flossUses = 15
 C.flossGain = 0.08
+-- Eating or drinking anything but water dirties the teeth a little (sugary food and
+-- drinks count double), at most dailyCap a day. Brushing or flossing soon after a
+-- meal works better: their worth is multiplied by bonusMult (never above a full one).
+C.food = {
+    loss = 0.005,
+    sugaryMult = 2.0,
+    dailyCap = 0.03,
+    sugaryOnly = false,
+    bonusMult = 1.5,
+    bonusHours = 1.0,
+}
 C.flossRecoveryHours = 20         -- flossing is worth nothing right after, fully again after this
 
 -- ----------------------------------------------------------- first aid xp
@@ -225,6 +236,12 @@ function C.load()
 
     C.flossUses = math.max(1, num("FlossUses", C.flossUses))
     C.flossGain = num("FlossGain", C.flossGain)
+    C.food.loss = num("FoodHygieneLoss", C.food.loss)
+    C.food.sugaryMult = num("SugaryFoodLossMult", C.food.sugaryMult)
+    C.food.dailyCap = num("FoodHygieneLossDailyCap", C.food.dailyCap)
+    C.food.sugaryOnly = bool("FoodLossSugaryOnly", C.food.sugaryOnly)
+    C.food.bonusMult = math.max(1, num("AfterMealBonus", C.food.bonusMult))
+    C.food.bonusHours = num("AfterMealBonusHours", C.food.bonusHours)
     C.flossRecoveryHours = num("FlossRecoveryHours", C.flossRecoveryHours)
 
     C.xp.brush = num("FirstAidXpBrush", C.xp.brush)

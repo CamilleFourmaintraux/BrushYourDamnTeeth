@@ -158,8 +158,84 @@ Events.EveryOneMinute.Add(everyMinute)
 Events.EveryTenMinutes.Add(everyTenMinutes)
 Events.EveryHours.Add(everyHour)
 
--- ============================================================ antibiotics
+-- ============================================================ food and drink
+-- Sugary food: by its food type, or by what it is (cakes, sweets, sodas...).
+local SUGARY_FOOD_TYPES = { Candy = true, Sugar = true, Chocolate = true, Cocoa = true, Juice = true }
+local SUGARY_WORDS = {
+    "cake", "cookie", "candy", "chocolate", "donut", "doughnut", "muffin", "pie", "pop",
+    "soda", "sugar", "syrup", "jam", "jelly", "honey", "marshmallow", "brownie", "icecream",
+    "lollipop", "gum", "dessert", "pudding", "cereal", "pancake", "waffle", "cola", "juice",
+}
+-- Drinks that are just water, and sugary ones (by fluid name).
+local WATER_FLUIDS = { water = true, taintedwater = true, carbonatedwater = true }
+local SUGARY_FLUID_WORDS = { "cola", "soda", "juice", "gingerale", "chocolate", "honey", "syrup", "punch" }
+
+local function hasWord(name, words)
+    name = string.lower(name or "")
+    for _, word in ipairs(words) do
+        if string.find(name, word, 1, true) then return true end
+    end
+    return false
+end
+
+function S.isSugaryFood(item)
+    local ok, foodType = pcall(function() return item:getFoodType() end)
+    if ok and foodType and SUGARY_FOOD_TYPES[foodType] then return true end
+    return hasWord(item:getType(), SUGARY_WORDS)
+end
+
+function S.ate(player, portion, sugary)
+    local d = S.ensure(player)
+    R.ate(d, now(), portion, sugary)
+    S.pushState(player)
+end
+
 local ANTIBIOTICS = { Antibiotics = true, PillsAntibiotics = true }
+
+-- Food that feeds or quenches (not cigarettes, not pills).
+local function mealOf(action)
+    local item = action.item
+    if not item or ANTIBIOTICS[item:getType()] or not instanceof(item, "Food") then return nil end
+    local ok, feeds = pcall(function() return item:getHungChange() < 0 or item:getThirstChange() < 0 end)
+    if not (ok and feeds) then return nil end
+    return { portion = action.percentage or 1, sugary = S.isSugaryFood(item) }
+end
+
+local function drinkOf(action)
+    local fc = action.fluidContainer
+    if not fc then return nil end
+    local name
+    pcall(function()
+        local fluid = fc:getPrimaryFluid()
+        if fluid then name = string.lower(tostring(fluid:getFluidTypeString())) end
+    end)
+    if not name or WATER_FLUIDS[name] then return nil end
+    local sugary = hasWord(name, SUGARY_FLUID_WORDS) and not string.find(name, "diet", 1, true)
+        and name ~= "juicetomato"
+    return { portion = action.percentage or 1, sugary = sugary }
+end
+
+local function hookMeal(className, read)
+    local class = _G[className]
+    if not class or not class.complete or class.BYDT_mealHooked then return end
+    local original = class.complete
+    class.complete = function(self, ...)
+        local meal = self.character and read(self)
+        local result = original(self, ...)
+        if meal then S.ate(self.character, meal.portion, meal.sugary) end
+        return result
+    end
+    class.BYDT_mealHooked = true
+end
+
+local function hookMeals()
+    hookMeal("ISEatFoodAction", mealOf)
+    hookMeal("ISDrinkFluidAction", drinkOf)
+end
+hookMeals()
+Events.OnGameBoot.Add(hookMeals)
+
+-- ============================================================ antibiotics
 
 local function hookComplete(className)
     local class = _G[className]

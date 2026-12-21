@@ -15,7 +15,7 @@ end
 
 -- Time fields, shifted together when a character is away (see R.pause).
 local TIME_FIELDS = {
-    "lastBrushTime", "lastBrushDoneTime", "lastFlossTime", "cavityStageTime", "lastDentalCheck",
+    "lastBrushTime", "lastBrushDoneTime", "lastFlossTime", "lastMealTime", "cavityStageTime", "lastDentalCheck",
     "deadToothInfectTime", "cavityGraceUntil", "infectionStageTime", "lastInfectionCheck",
     "infectionLastAntibiotics", "phantomPhaseTime", "lastPhantomCheck",
     "opPainBurstUntil", "opPainSustainedUntil", "lastSeen", "lastExtractionTime",
@@ -120,10 +120,31 @@ local function recovered(last, now, hours)
 end
 R.recovered = recovered
 
+-- Brushing or flossing soon after eating works better (C.food.bonusMult).
+function R.mealBonus(d, now)
+    local last = d.lastMealTime
+    if not last or C.food.bonusHours <= 0 or now < last or now - last > C.food.bonusHours then return 1 end
+    return C.food.bonusMult
+end
+
+-- Eating or drinking (not water): `portion` 0 to 1 of the item. Returns the hygiene lost.
+function R.ate(d, now, portion, sugary)
+    d.lastMealTime = now
+    if C.food.sugaryOnly and not sugary then return 0 end
+    local loss = C.food.loss * clamp01(portion or 1) * (sugary and C.food.sugaryMult or 1)
+    if C.food.dailyCap > 0 then
+        loss = math.min(loss, math.max(0, C.food.dailyCap - (d.foodLossToday or 0)))
+    end
+    if loss <= 0 then return 0 end
+    d.foodLossToday = (d.foodLossToday or 0) + loss
+    d.dentalHygiene = clamp01((d.dentalHygiene or 1) - loss)
+    return loss
+end
+
 -- A brush is worth up to one brush (100 points): less if the last one was recent,
 -- and nothing once the day holds as many points as it can count.
 function R.brushValue(d, now)
-    local value = recovered(d.lastBrushDoneTime, now, C.brushRecoveryHours)
+    local value = math.min(1, recovered(d.lastBrushDoneTime, now, C.brushRecoveryHours) * R.mealBonus(d, now))
     local room = (C.rewardedBrushesPerDay * 100 - (d.brushPointsToday or 0)) / 100
     return math.max(0, math.min(value, room))
 end
@@ -153,7 +174,7 @@ end
 -- ================================================================== floss
 -- What flossing is worth now, 0 to 1 (see recovered).
 function R.flossValue(d, now)
-    return recovered(d.lastFlossTime, now, C.flossRecoveryHours)
+    return math.min(1, recovered(d.lastFlossTime, now, C.flossRecoveryHours) * R.mealBonus(d, now))
 end
 
 -- Returns what it was worth (0 to 1); the hygiene gain scales with it.
@@ -210,6 +231,7 @@ function R.rollover(d, today)
     for _ = 2, days do rateDay(d, 0, 4, 0) end
     d.brushesToday, d.brushPointsToday = 0, 0
     d.worstLevelToday, d.bestEffToday = 0, 0
+    d.foodLossToday = 0
     d.lastRolloverDay = today
     local change = (d.dentalHygiene or 1) - before
     if change > 0.001 then d.hygieneTrend = 1 elseif change < -0.001 then d.hygieneTrend = -1 end

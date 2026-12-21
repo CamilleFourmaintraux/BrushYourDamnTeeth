@@ -154,7 +154,7 @@ end
 function Client.valueText(value, last, hours)
     local text = " " .. Client.valueColor(value) .. " " .. getText("Tooltip_BYDT_Efficiency",
                                                                   math.floor(value * 100 + 0.5))
-    if value < 1 and last and hours > 0 then
+    if value < 1 and last and hours > 0 and R.recovered(last, now(), hours) < 1 then
         local left = math.max(0, last + hours - now())
         if left > 0 then
             text = text .. " <LINE> <RGB:1,1,1> " .. getText("Tooltip_BYDT_FullIn", math.max(1, math.ceil(left)))
@@ -184,6 +184,8 @@ BYDT.on("brushOption", function(player, option, label)
     if value <= 0 and R.brushesCounted(state) >= C.rewardedBrushesPerDay - 0.005 then
         text = " " .. Client.valueColor(0) .. " " .. getText("Tooltip_BYDT_Efficiency", 0)
                .. " <LINE> <RGB:1,1,1> " .. getText("Tooltip_BYDT_DayFull")
+    elseif value > 0 and R.mealBonus(state, now()) > 1 then
+        text = text .. " <LINE> <RGB:1,1,1> " .. getText("Tooltip_BYDT_AfterMeal")
     end
     addTooltipText(option, label, text)
 end)
@@ -191,7 +193,11 @@ end)
 BYDT.on("flossOption", function(player, option, label)
     local state = Client.state(player)
     local value = R.flossValue(state, now())
-    addTooltipText(option, label, Client.valueText(value, state.lastFlossTime, C.flossRecoveryHours))
+    local text = Client.valueText(value, state.lastFlossTime, C.flossRecoveryHours)
+    if value > 0 and R.mealBonus(state, now()) > 1 then
+        text = text .. " <LINE> <RGB:1,1,1> " .. getText("Tooltip_BYDT_AfterMeal")
+    end
+    addTooltipText(option, label, text)
 end)
 
 -- Antibiotics: whether a dose would help the mouth infection now. Too soon, it still

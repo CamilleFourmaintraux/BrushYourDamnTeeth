@@ -217,6 +217,27 @@ do -- infection: without antibiotics a severe infection can't heal past the cap
 end
 
 -- ------------------------------------------------------------ gameplay loop fixes
+do -- eating dirties the teeth a little; brushing soon after works better
+    local f = { dentalHygiene = 0.5 }
+    check(near(R.ate(f, 10, 1, false), C.food.loss) and near(f.dentalHygiene, 0.5 - C.food.loss), "a meal costs a little hygiene")
+    check(near(R.ate(f, 10, 1, true), C.food.loss * C.food.sugaryMult), "sugary food costs double")
+    check(near(R.ate(f, 10, 0.5, false), C.food.loss * 0.5), "half an item costs half")
+    for _ = 1, 20 do R.ate(f, 10, 1, true) end
+    check(near(f.foodLossToday, C.food.dailyCap), "no more than the daily cap")
+    local g = { lastBrushDoneTime = 0 }
+    check(near(R.brushValue(g, 3), 0.5), "half a brush 3 hours later")
+    R.ate(g, 2.5, 1, false)
+    check(near(R.brushValue(g, 3), 0.75) and near(R.flossValue({ lastFlossTime = 0, lastMealTime = 2.5 }, 3), 0.225),
+          "after a meal: half as much again")
+    local h = { lastBrushDoneTime = 3 }
+    R.ate(h, 3, 1, true)
+    check(R.brushValue(h, 3) == 0, "brush, eat, brush again: still nothing")
+    check(R.brushValue(g, 5) == 5 / 6, "the bonus fades after an hour")
+    C.food.sugaryOnly = true
+    check(R.ate({ dentalHygiene = 1 }, 0, 1, false) == 0, "sugary only: other food costs nothing")
+    C.food.sugaryOnly = false
+end
+
 do -- three brushes make a great day: more hygiene, faster infection healing
     local good = { dentalHygiene = 0.5, streakGameplay = 2, brushPointsToday = 200, bestEffToday = 1, lastRolloverDay = 1 }
     local great = { dentalHygiene = 0.5, streakGameplay = 2, brushPointsToday = 300, bestEffToday = 1, lastRolloverDay = 1 }

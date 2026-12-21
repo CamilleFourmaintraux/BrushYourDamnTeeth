@@ -54,7 +54,7 @@ end
 local STATE_FIELDS = {
     "dentalHygiene", "lastBrushTime", "cavityStage", "infectionStage", "phantomStage",
     "teethPulled", "hygieneTrend", "streakDisplay", "worstLevelToday", "lastFlossTime",
-    "brushPointsToday", "lastBrushDoneTime", "infectionLastAntibiotics",
+    "brushPointsToday", "lastBrushDoneTime", "lastMealTime", "infectionLastAntibiotics",
 }
 
 function S.pushState(player)
