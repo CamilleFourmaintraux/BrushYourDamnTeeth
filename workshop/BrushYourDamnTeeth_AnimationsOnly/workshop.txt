@@ -1,4 +1,5 @@
 version=1
+id=3860712286
 title=Brush Your Damn Teeth - Animations Only
 description=[h1]Brush Your Damn Teeth - Animations Only[/h1]
 description=[h1]>>> NOW WORKS IN MULTIPLAYER! <<<[/h1]
@@ -13,7 +14,7 @@ description=[*] Standing, walking or sitting. Items taken from a container or th
 description=[/list]
 description=[h2]Animations, nothing else[/h2]
 description=No gameplay effect, no moodles and no new items. Toothbrush, toothpaste and dental floss are never used up. No other mod required.
-description=Want dental hygiene too? See [b]Brush Your Damn Teeth - No New Items[/b].
+description=Want dental hygiene too? See [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3860713214]Brush Your Damn Teeth - No New Items[/url].
 description=[h2]Settings[/h2]
 description=[list]
 description=[*] [b]Sandbox:[/b] duration of each animation, whether walking cancels it (you can brush your teeth while walking by default), and checking your teeth in window reflections.

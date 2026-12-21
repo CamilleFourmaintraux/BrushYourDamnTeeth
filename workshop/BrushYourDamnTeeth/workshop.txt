@@ -1,4 +1,5 @@
 version=1
+id=3860713214
 title=Brush Your Damn Teeth - No New Items
 description=[h1]Brush Your Damn Teeth - No New Items[/h1]
 description=[h1]>>> NOW WORKS IN MULTIPLAYER! <<<[/h1]
@@ -6,7 +7,7 @@ description=[b]Your most requested feature is finally here.[/b] Dedicated server
 description=
 description=Dental hygiene for Build 42, with vanilla items only: brush, floss, check your teeth, and live with the consequences if you don't. Made for single player and multiplayer. Requires [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3396446795]MoodleFramework[/url].
 description=
-description=Just want the animations, with no gameplay? See [b]Brush Your Damn Teeth - Animations Only[/b].
+description=Just want the animations, with no gameplay? See [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3860712286]Brush Your Damn Teeth - Animations Only[/url].
 description=
 description=[h2]Your daily routine[/h2]
 description=[list]
