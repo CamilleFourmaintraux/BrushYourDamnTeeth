@@ -5,8 +5,8 @@ Each published mod is standalone: players enable one edition, and no code is dup
 
 | Layer | Adds | Status |
 |---|---|---|
-| `1-animations` | brushing, flossing and checking animations, no gameplay | done |
-| `2-hygiene` | hygiene, moodles, cavities (scrape, extract), infection, phantom pain; vanilla items only; server-authoritative | done, in-game test pending for the last changes |
+| `1-animations` | brushing, flossing and checking animations, no gameplay (mod `BYDT_AnimationsOnly`) | done |
+| `2-hygiene` | hygiene, moodles, cavities (scrape, extract, on yourself or another player), infection, phantom pain, food; vanilla items only; server-authoritative (mod `BYDT_NoNewItems`) | done |
 | `3-light` | toothbrush, toothpaste and dental floss variants | planned |
 | `4-full` | filling, mouthwash, toothpicks and the other new items | planned |
 | `experimental` | features still being tested, as an add-on to the full edition | planned |
@@ -28,3 +28,4 @@ python3 build.py --deploy    # also copy to ~/Zomboid/Workshop to test in game
 - Upper layers plug into lower ones through `BYDT.on(event, fn)` and the item tables in `BYDT_Core.lua`.
 - `2-hygiene` keeps each character's state in player modData on the server (`lua/server/BYDT_Server.lua`). Clients report finished actions with `sendClientCommand(player, "BYDT", ...)` and get back `state`, `note` and `check`. In single player the same functions are called directly.
 - `lua/shared/BYDT_Rules.lua` holds the game rules as plain functions on a data table, so they can be tested without the game.
+- Translations: `src/<layer>/media/lua/shared/Translate/<LANG>/*.json`. English is the reference; a literal `%` is written `%%`.

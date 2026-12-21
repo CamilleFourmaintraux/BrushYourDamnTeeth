@@ -6,7 +6,8 @@ link1 = Workshop = https://steamcommunity.com/profiles/76561198166686168/myworks
 Added
 - First release of the No New Items edition: dental hygiene using only vanilla items.
 - Saves from the old Brush Your Damn Teeth Light carry over: dental hygiene, streak and infection are kept.
-- Brushing with a finger has its own quiet sound (heard within 3 tiles).
+- Brushing with a finger has its own sound (heard within 3 tiles).
+- Animations play at normal speed when sitting.
 - Treat another player's teeth: right-click them, choose Scrape or Extract, and they get a yes/no window, like a trade. Your First Aid, tools and disinfection count; the pain and the result are theirs. It goes better than on yourself (+25% chance of success by default, Sandbox). Players are named by their username, or by their character's name on roleplay servers (Sandbox).
 - Multiplayer: the server keeps every character's dental state, so it is the same for everyone and survives reconnecting. Time offline doesn't count.
 - Toothpaste tubes empty and toothbrushes wear out. Water nearby (sink, barrel, bottle) makes brushing more effective.
@@ -25,7 +26,7 @@ Fairer cavities
 - Out of toothpaste? A toothbrush alone still helps, less well (Sandbox: Efficiency without toothpaste).
 - Check Teeth tells you what to do next.
 - Long-term hygiene has no hidden effect any more: everything you feel comes from a moodle (dirty mouth, cavity, infection, phantom pain). Poor hygiene only makes cavities and infections likelier. Servers can bring back its own unhappiness and pain in Sandbox.
-- The Scrape and Extract options show your chance of success and the recommended First Aid level, like the game's own repairs.
+- The Scrape and Extract options show your chance of success and, until you reach 90%, the First Aid level that gets you there, like the game's own repairs.
 - Check Teeth lasts as long as your character takes to say what they see, one line at a time: when it ends, everything has been said.
 - Toothpaste substitutes: right-click baking soda, salt, charcoal (found or made) or a mint leaf (fresh or dried) to brush with it. It needs water nearby and works less well than toothpaste, but charcoal and mint can always be found again. Each brush visibly uses some of it, and the menu shows how many brushes are left.
 - Fixed: dental floss never ran out (the game rounded each use away).

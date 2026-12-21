@@ -80,7 +80,7 @@
   "Sandbox_BYDT_FlossGain": "Dental floss - hygiene gain",
   "Sandbox_BYDT_FlossGain_tooltip": "Long-term dental hygiene gained per use (0.0-1.0).",
   "Sandbox_BYDT_DailyBrushBonusLimit": "Most brushes counted per day",
-  "Sandbox_BYDT_DailyBrushBonusLimit_tooltip": "How many full brushes a day can count. Brushing makes a day worse (0), keeps it (1), improves your teeth (2) or improves them a lot (3).",
+  "Sandbox_BYDT_DailyBrushBonusLimit_tooltip": "How many full brushes a day can count. With the default settings: no brush makes your teeth worse, 1 keeps them as they are, 2 improve them and 3 improve them a lot.",
   "Sandbox_BYDT_ToothbrushTrashCondMin": "Toothbrush - trash: min condition %%",
   "Sandbox_BYDT_ToothbrushTrashCondMin_tooltip": "Lowest condition for a toothbrush (all variants) found in trash.",
   "Sandbox_BYDT_ToothbrushTrashCondMax": "Toothbrush - trash: max condition %%",
