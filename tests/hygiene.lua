@@ -243,9 +243,16 @@ do -- sugary names: start of a part of the name, not anywhere in it
     for _, n in ipairs({ "CakeSlice", "ConeIcecream", "HardCandies", "FudgeePop", "Cupcake", "Chocolate_Candy" }) do
         check(S.isSugaryName(n), n .. " is sugary")
     end
-    for _, n in ipairs({ "BlackCrappie", "PoppySeed", "Popcorn", "TinnedSoupOpen", "PotatoPancakes", "Apple" }) do
+    -- Modded food (Vanilla Foods Expanded names).
+    for _, n in ipairs({ "RockyRoadIceCream", "VFXCheesecakeSlice", "CobblerPeach", "SwissRoll", "Painauchocolat" }) do
+        check(S.isSugaryName(n), n .. " is sugary")
+    end
+    for _, n in ipairs({ "BlackCrappie", "PoppySeed", "Popcorn", "TinnedSoupOpen", "PotatoPancakes", "Apple",
+                         "PlateChickenPotPie", "BagWingsHoneyBBQ", "SwissCheese", "TartarSauce" }) do
         check(not S.isSugaryName(n), n .. " is not sugary")
     end
+    check(S.isSugaryFluid("VFX_RootBeer") and S.isSugaryFluid("Grenadine") and not S.isSugaryFluid("ColaDiet")
+          and not S.isSugaryFluid("JuiceTomato") and not S.isSugaryFluid("VFX_Pilsner"), "sugary drinks")
 end
 
 do -- three brushes make a great day: more hygiene, faster infection healing

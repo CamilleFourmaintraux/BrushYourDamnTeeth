@@ -159,21 +159,34 @@ Events.EveryTenMinutes.Add(everyTenMinutes)
 Events.EveryHours.Add(everyHour)
 
 -- ============================================================ food and drink
--- Sugary food: by its food type, or by a word its name starts with (CakeSlice,
--- ConeIcecream...). Words are matched at the start of each part of the name, so
--- Crappie isn't a pie and PoppySeed isn't a pop; PotatoPancakes aren't sweet.
-local SUGARY_FOOD_TYPES = { Candy = true, Sugar = true, Chocolate = true, Cocoa = true, Juice = true }
-local SUGARY_WORDS = {
-    "cake", "cupcake", "cookie", "candy", "candies", "candied", "chocolate", "painauchocolat",
-    "donut", "doughnut", "muffin", "pie", "popsicle", "fudgee", "soda", "sugar", "syrup",
-    "jam", "jelly", "honey", "marshmallow", "brownie", "icecream", "lollipop", "gum", "gummy",
-    "licorice", "allsorts", "jujubes", "dessert", "pudding", "cereal", "pancake", "waffle",
-    "cola", "juice",
+-- Sugary food and drinks, for any mod that names its items in English: by food
+-- type, or by words in the name. Long words are found anywhere (RockyRoadIceCream,
+-- VFXCheesecakeSlice); short ones only at the start of a part of the name, so
+-- Crappie isn't a pie and PoppySeed isn't a pop. Other mods can add to these lists.
+S.SUGARY_FOOD_TYPES = { Candy = true, Sugar = true, Chocolate = true, Cocoa = true, Juice = true }
+S.SUGARY_WORDS_ANYWHERE = {
+    "chocolat", "icecream", "cheesecake", "cupcake", "cookie", "doughnut", "donut", "muffin",
+    "brownie", "marshmallow", "lollipop", "popsicle", "licorice", "pudding", "dessert",
+    "pancake", "waffle", "frosting", "cobbler", "strudel", "milkshake", "caramel", "toffee",
+    "candies", "candied", "syrup", "granola", "sundae", "eclair", "lemonade", "rootbeer",
+    "creamer", "gummy", "jujube", "allsorts", "cereal", "frosty", "swissroll",
 }
-local NOT_SUGARY_WORDS = { "potato" }
--- Drinks that are just water, and sugary ones (by fluid name).
-local WATER_FLUIDS = { water = true, taintedwater = true, carbonatedwater = true }
-local SUGARY_FLUID_WORDS = { "cola", "soda", "juice", "gingerale", "chocolate", "honey", "syrup", "punch" }
+S.SUGARY_WORDS_START = {
+    "cake", "candy", "pie", "jam", "jelly", "gum", "honey", "sugar", "soda", "cola", "juice",
+    "fudge", "fudgee", "scone", "danish",
+}
+-- Never sugary, even with a sugary word in the name: savoury dishes and sauces.
+S.NOT_SUGARY_WORDS = {
+    "potato", "tartar", "chili", "onion", "pizza", "sausage", "potpie", "meatpie", "shepherd",
+    "cottagepie", "bbq", "barbecue", "mustard", "seasoning", "ricecake",
+}
+-- Drinks: fluid names (sports drinks, bottled iced tea, flavoured milk, liqueurs count).
+S.WATER_FLUIDS = { water = true, taintedwater = true, carbonatedwater = true, ice = true, vfx_ice = true }
+S.SUGARY_FLUID_WORDS = {
+    "cola", "soda", "juice", "gingerale", "chocolate", "honey", "syrup", "punch", "lemonade",
+    "rootbeer", "sports", "icedtea", "drink", "strawberrymilk", "bananamilk", "shake", "creamer",
+    "grenadine", "liqueur", "curacao",
+}
 
 local function hasWord(name, words)
     name = string.lower(name or "")
@@ -193,15 +206,21 @@ local function namePartStartsWith(name, words)
     end
     return false
 end
-S.namePartStartsWith = namePartStartsWith
 
 function S.isSugaryName(name)
-    return namePartStartsWith(name, SUGARY_WORDS) and not namePartStartsWith(name, NOT_SUGARY_WORDS)
+    if hasWord(name, S.NOT_SUGARY_WORDS) then return false end
+    return hasWord(name, S.SUGARY_WORDS_ANYWHERE) or namePartStartsWith(name, S.SUGARY_WORDS_START)
+end
+
+function S.isSugaryFluid(name)
+    name = string.lower(name or "")
+    return hasWord(name, S.SUGARY_FLUID_WORDS) and not string.find(name, "diet", 1, true)
+        and not string.find(name, "tomato", 1, true)
 end
 
 function S.isSugaryFood(item)
     local ok, foodType = pcall(function() return item:getFoodType() end)
-    if ok and foodType and SUGARY_FOOD_TYPES[foodType] then return true end
+    if ok and foodType and S.SUGARY_FOOD_TYPES[foodType] then return true end
     return S.isSugaryName(item:getType())
 end
 
@@ -234,9 +253,8 @@ local function drinkOf(action)
         local fluid = fc:getPrimaryFluid()
         if fluid then name = string.lower(tostring(fluid:getFluidTypeString())) end
     end)
-    if not name or WATER_FLUIDS[name] then return nil end
-    local sugary = hasWord(name, SUGARY_FLUID_WORDS) and not string.find(name, "diet", 1, true)
-        and name ~= "juicetomato"
+    if not name or S.WATER_FLUIDS[name] then return nil end
+    local sugary = S.isSugaryFluid(name)
     return { fc = fc, before = fc:getAmount(), sugary = sugary }
 end
 
