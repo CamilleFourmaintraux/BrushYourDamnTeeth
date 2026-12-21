@@ -8,7 +8,8 @@ local handlers = { inv = {}, world = {} }
 Events = {
     OnFillInventoryObjectContextMenu = { Add = function(f) table.insert(handlers.inv, f) end },
     OnFillWorldObjectContextMenu = { Add = function(f) table.insert(handlers.world, f) end },
-    OnTick = { Add = function(f) handlers.tick = f end },
+    -- Sounds are checked every few ticks: one test tick stands for that many.
+    OnTick = { Add = function(f) handlers.tick = function() for _ = 1, 4 do f() end end end },
 }
 getText = function(k) return k end
 local refreshes = 0

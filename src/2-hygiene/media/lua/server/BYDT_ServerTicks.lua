@@ -159,13 +159,18 @@ Events.EveryTenMinutes.Add(everyTenMinutes)
 Events.EveryHours.Add(everyHour)
 
 -- ============================================================ food and drink
--- Sugary food: by its food type, or by what it is (cakes, sweets, sodas...).
+-- Sugary food: by its food type, or by a word its name starts with (CakeSlice,
+-- ConeIcecream...). Words are matched at the start of each part of the name, so
+-- Crappie isn't a pie and PoppySeed isn't a pop; PotatoPancakes aren't sweet.
 local SUGARY_FOOD_TYPES = { Candy = true, Sugar = true, Chocolate = true, Cocoa = true, Juice = true }
 local SUGARY_WORDS = {
-    "cake", "cookie", "candy", "chocolate", "donut", "doughnut", "muffin", "pie", "pop",
-    "soda", "sugar", "syrup", "jam", "jelly", "honey", "marshmallow", "brownie", "icecream",
-    "lollipop", "gum", "dessert", "pudding", "cereal", "pancake", "waffle", "cola", "juice",
+    "cake", "cupcake", "cookie", "candy", "candies", "candied", "chocolate", "painauchocolat",
+    "donut", "doughnut", "muffin", "pie", "popsicle", "fudgee", "soda", "sugar", "syrup",
+    "jam", "jelly", "honey", "marshmallow", "brownie", "icecream", "lollipop", "gum", "gummy",
+    "licorice", "allsorts", "jujubes", "dessert", "pudding", "cereal", "pancake", "waffle",
+    "cola", "juice",
 }
+local NOT_SUGARY_WORDS = { "potato" }
 -- Drinks that are just water, and sugary ones (by fluid name).
 local WATER_FLUIDS = { water = true, taintedwater = true, carbonatedwater = true }
 local SUGARY_FLUID_WORDS = { "cola", "soda", "juice", "gingerale", "chocolate", "honey", "syrup", "punch" }
@@ -178,10 +183,26 @@ local function hasWord(name, words)
     return false
 end
 
+-- Does a part of this CamelCase name start with one of the words?
+local function namePartStartsWith(name, words)
+    for part in string.gmatch(name or "", "%u?[%l%d]+") do
+        part = string.lower(part)
+        for _, word in ipairs(words) do
+            if string.sub(part, 1, #word) == word then return true end
+        end
+    end
+    return false
+end
+S.namePartStartsWith = namePartStartsWith
+
+function S.isSugaryName(name)
+    return namePartStartsWith(name, SUGARY_WORDS) and not namePartStartsWith(name, NOT_SUGARY_WORDS)
+end
+
 function S.isSugaryFood(item)
     local ok, foodType = pcall(function() return item:getFoodType() end)
     if ok and foodType and SUGARY_FOOD_TYPES[foodType] then return true end
-    return hasWord(item:getType(), SUGARY_WORDS)
+    return S.isSugaryName(item:getType())
 end
 
 function S.ate(player, portion, sugary)
@@ -201,6 +222,10 @@ local function mealOf(action)
     return { portion = action.percentage or 1, sugary = S.isSugaryFood(item) }
 end
 
+-- A drink counts by what was drunk: a can (0.33 L) is a whole serving, a sip
+-- from a big bottle only part of one.
+local SERVING_LITRES = 0.33
+
 local function drinkOf(action)
     local fc = action.fluidContainer
     if not fc then return nil end
@@ -212,7 +237,7 @@ local function drinkOf(action)
     if not name or WATER_FLUIDS[name] then return nil end
     local sugary = hasWord(name, SUGARY_FLUID_WORDS) and not string.find(name, "diet", 1, true)
         and name ~= "juicetomato"
-    return { portion = action.percentage or 1, sugary = sugary }
+    return { fc = fc, before = fc:getAmount(), sugary = sugary }
 end
 
 local function hookMeal(className, read)
@@ -222,7 +247,11 @@ local function hookMeal(className, read)
     class.complete = function(self, ...)
         local meal = self.character and read(self)
         local result = original(self, ...)
-        if meal then S.ate(self.character, meal.portion, meal.sugary) end
+        if meal then
+            local portion = meal.portion
+            if meal.fc then portion = math.min(1, math.max(0, meal.before - meal.fc:getAmount()) / SERVING_LITRES) end
+            if portion > 0 then S.ate(self.character, portion, meal.sugary) end
+        end
         return result
     end
     class.BYDT_mealHooked = true

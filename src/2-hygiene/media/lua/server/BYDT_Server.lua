@@ -519,7 +519,7 @@ function S.op(player, args)
     S.pushState(player)
 end
 
--- Antibiotics are eaten or taken as pills: see BYDT_ServerHooks.lua.
+-- Antibiotics are eaten or taken as pills: see BYDT_ServerTicks.lua.
 function S.antibiotics(player)
     local d = S.ensure(player)
     local outcome = R.antibiotics(d, now())

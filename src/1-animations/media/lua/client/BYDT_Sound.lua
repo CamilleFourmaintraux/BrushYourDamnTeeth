@@ -55,7 +55,15 @@ local function eachCharacter(fn)
     end
 end
 
+-- A few times a second is plenty to start or stop a sound, and keeps the cost low
+-- on a busy server (every visible character is looked at).
+local EVERY_TICKS = 4
+local ticks = 0
+
 function BYDT.Sound.update()
+    ticks = ticks + 1
+    if ticks < EVERY_TICKS then return end
+    ticks = 0
     eachCharacter(BYDT.Sound.updateCharacter)
     -- Characters that left the area keep no sound running.
     for character, state in pairs(playing) do

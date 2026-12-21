@@ -238,6 +238,16 @@ do -- eating dirties the teeth a little; brushing soon after works better
     C.food.sugaryOnly = false
 end
 
+do -- sugary names: start of a part of the name, not anywhere in it
+    local S = BYDT.Server
+    for _, n in ipairs({ "CakeSlice", "ConeIcecream", "HardCandies", "FudgeePop", "Cupcake", "Chocolate_Candy" }) do
+        check(S.isSugaryName(n), n .. " is sugary")
+    end
+    for _, n in ipairs({ "BlackCrappie", "PoppySeed", "Popcorn", "TinnedSoupOpen", "PotatoPancakes", "Apple" }) do
+        check(not S.isSugaryName(n), n .. " is not sugary")
+    end
+end
+
 do -- three brushes make a great day: more hygiene, faster infection healing
     local good = { dentalHygiene = 0.5, streakGameplay = 2, brushPointsToday = 200, bestEffToday = 1, lastRolloverDay = 1 }
     local great = { dentalHygiene = 0.5, streakGameplay = 2, brushPointsToday = 300, bestEffToday = 1, lastRolloverDay = 1 }

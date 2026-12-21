@@ -163,6 +163,13 @@ function Client.valueText(value, last, hours)
     return text
 end
 
+-- "Just had something to eat or drink: +50% efficiency" while the bonus lasts.
+function Client.mealText(state)
+    local bonus = R.mealBonus(state, now())
+    if bonus <= 1 then return "" end
+    return " <LINE> <RGB:1,1,1> " .. getText("Tooltip_BYDT_AfterMeal", math.floor((bonus - 1) * 100 + 0.5))
+end
+
 local function addTooltipText(option, label, text)
     if not option then return end
     if not option.toolTip then
@@ -184,8 +191,8 @@ BYDT.on("brushOption", function(player, option, label)
     if value <= 0 and R.brushesCounted(state) >= C.rewardedBrushesPerDay - 0.005 then
         text = " " .. Client.valueColor(0) .. " " .. getText("Tooltip_BYDT_Efficiency", 0)
                .. " <LINE> <RGB:1,1,1> " .. getText("Tooltip_BYDT_DayFull")
-    elseif value > 0 and R.mealBonus(state, now()) > 1 then
-        text = text .. " <LINE> <RGB:1,1,1> " .. getText("Tooltip_BYDT_AfterMeal")
+    elseif value > 0 then
+        text = text .. Client.mealText(state)
     end
     addTooltipText(option, label, text)
 end)
@@ -194,9 +201,7 @@ BYDT.on("flossOption", function(player, option, label)
     local state = Client.state(player)
     local value = R.flossValue(state, now())
     local text = Client.valueText(value, state.lastFlossTime, C.flossRecoveryHours)
-    if value > 0 and R.mealBonus(state, now()) > 1 then
-        text = text .. " <LINE> <RGB:1,1,1> " .. getText("Tooltip_BYDT_AfterMeal")
-    end
+    if value > 0 then text = text .. Client.mealText(state) end
     addTooltipText(option, label, text)
 end)
 
