@@ -1,5 +1,5 @@
 {
   "UI_options_BYDT_title": "Brush Your Damn Teeth",
   "UI_options_BYDT_soundBrush": "Activar el efecto de sonido del cepillado de dientes",
-  "UI_options_BYDT_soundBrush_tooltip": "Reproduce el efecto de sonido cuando tú u otro jugador os cepilláis los dientes con un cepillo."
+  "UI_options_BYDT_soundBrush_tooltip": "Reproduce el efecto de sonido cuando tú u otro jugador os cepilláis los dientes, con cepillo o con el dedo."
 }

@@ -1,0 +1,18 @@
+{
+  "Sandbox_BYDT_General": "Brush Your Damn Teeth - Général",
+  "Sandbox_BYDT_ActionTime": "Brush Your Damn Teeth - Durée des actions",
+  "Sandbox_BYDT_WindowReflectionCheckTeeth": "Examiner ses dents dans le reflet des fenêtres",
+  "Sandbox_BYDT_WindowReflectionCheckTeeth_tooltip": "Si activé, vous pouvez aussi examiner vos dents avec un clic droit sur une fenêtre, dans son reflet, et pas seulement dans un miroir. Désactivé par défaut.",
+  "Sandbox_BYDT_BrushActionTime": "Durée du brossage",
+  "Sandbox_BYDT_BrushActionTime_tooltip": "Temps que prend le brossage des dents, en unités de temps d'action. Plus bas = plus rapide.",
+  "Sandbox_BYDT_FlossActionTime": "Durée du fil dentaire",
+  "Sandbox_BYDT_FlossActionTime_tooltip": "Temps que prend le passage du fil dentaire, en unités de temps d'action. Plus bas = plus rapide.",
+  "Sandbox_BYDT_CheckTeethActionTime": "Durée de l'examen des dents",
+  "Sandbox_BYDT_CheckTeethActionTime_tooltip": "Temps que prend l'examen de vos dents, en unités de temps d'action. Plus bas = plus rapide.",
+  "Sandbox_BYDT_WalkingCancelsBrushing": "Marcher interrompt le brossage",
+  "Sandbox_BYDT_WalkingCancelsBrushing_tooltip": "Si activé, marcher interrompt le brossage des dents. Courir l'interrompt toujours. Désactivé par défaut.",
+  "Sandbox_BYDT_WalkingCancelsFlossing": "Marcher interrompt le fil dentaire",
+  "Sandbox_BYDT_WalkingCancelsFlossing_tooltip": "Si activé, marcher interrompt le passage du fil dentaire. Courir l'interrompt toujours. Activé par défaut.",
+  "Sandbox_BYDT_WalkingCancelsCheckTeeth": "Marcher interrompt l'examen des dents",
+  "Sandbox_BYDT_WalkingCancelsCheckTeeth_tooltip": "Si activé, marcher interrompt l'examen de vos dents. Courir l'interrompt toujours. Activé par défaut."
+}

@@ -2,7 +2,7 @@
   "ContextMenu_BYDT_CheckTeethCar": "Осмотреть зубы в зеркале машины",
   "ContextMenu_BYDT_SetHygiene": "Задать гигиену полости рта",
   "ContextMenu_BYDT_SetMouthState": "Задать состояние рта (мудл)",
-  "ContextMenu_BYDT_ResetFloss": "Сбросить зубную нить (разрешить сегодня)",
+  "ContextMenu_BYDT_ResetFloss": "Сбросить зубную нить",
   "ContextMenu_BYDT_ResetBrush": "Сбросить данные чистки (серии)",
   "ContextMenu_BYDT_PrintAll": "Вывести всё (консоль)",
   "ContextMenu_BYDT_SetCavity": "Задать стадию кариеса",
@@ -10,9 +10,13 @@
   "ContextMenu_BYDT_Scrape": "Зачистить зуб",
   "ContextMenu_BYDT_Extract": "Удалить зуб",
   "ContextMenu_BYDT_RemovePain": "Убрать боль",
-  "ContextMenu_BYDT_ResetCooldowns": "Сбросить перезарядку (ополаскиватель и антибиотики)",
+  "ContextMenu_BYDT_ResetCooldowns": "Сбросить перезарядки (антибиотики, передышка после кариеса)",
   "ContextMenu_BYDT_SetInfection": "Задать стадию инфекции полости рта",
   "ContextMenu_BYDT_SetPhantom": "Задать стадию фантомной боли",
   "ContextMenu_BYDT_BrushTeethNoPaste": "Почистить зубы (без пасты)",
-  "ContextMenu_BYDT_DebugPlayer": "[BYDT] Debug - %1"
+  "ContextMenu_BYDT_DebugPlayer": "[BYDT] Debug - %1",
+  "ContextMenu_BYDT_LethalFast": "Смертельная инфекция, быстро (смерть за минуты)",
+  "ContextMenu_BYDT_TreatOther": "Лечить зубы: %1",
+  "ContextMenu_BYDT_ScrapeOther": "Зачистить зуб",
+  "ContextMenu_BYDT_ExtractOther": "Удалить зуб"
 }

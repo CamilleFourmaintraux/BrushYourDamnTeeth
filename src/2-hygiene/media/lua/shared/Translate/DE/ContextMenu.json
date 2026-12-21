@@ -2,7 +2,7 @@
   "ContextMenu_BYDT_CheckTeethCar": "Zähne im Autospiegel prüfen",
   "ContextMenu_BYDT_SetHygiene": "Zahnhygiene festlegen",
   "ContextMenu_BYDT_SetMouthState": "Mundzustand festlegen (Moodle)",
-  "ContextMenu_BYDT_ResetFloss": "Zahnseide zurücksetzen (heute erlauben)",
+  "ContextMenu_BYDT_ResetFloss": "Zahnseide zurücksetzen",
   "ContextMenu_BYDT_ResetBrush": "Putzdaten zurücksetzen (Serien)",
   "ContextMenu_BYDT_PrintAll": "Alles ausgeben (Konsole)",
   "ContextMenu_BYDT_SetCavity": "Kariesstufe festlegen",
@@ -10,9 +10,13 @@
   "ContextMenu_BYDT_Scrape": "Zahn auskratzen",
   "ContextMenu_BYDT_Extract": "Zahn ziehen",
   "ContextMenu_BYDT_RemovePain": "Schmerz entfernen",
-  "ContextMenu_BYDT_ResetCooldowns": "Abklingzeiten zurücksetzen (Mundspülung & Antibiotika)",
+  "ContextMenu_BYDT_ResetCooldowns": "Abklingzeiten zurücksetzen (Antibiotika, Schonfrist nach Karies)",
   "ContextMenu_BYDT_SetInfection": "Stufe der Mundinfektion festlegen",
   "ContextMenu_BYDT_SetPhantom": "Stufe der Phantomschmerzen festlegen",
   "ContextMenu_BYDT_BrushTeethNoPaste": "Zähne putzen (ohne Zahnpasta)",
-  "ContextMenu_BYDT_DebugPlayer": "[BYDT] Debug - %1"
+  "ContextMenu_BYDT_DebugPlayer": "[BYDT] Debug - %1",
+  "ContextMenu_BYDT_LethalFast": "Tödliche Infektion, schnell (stirbt in Minuten)",
+  "ContextMenu_BYDT_TreatOther": "Zähne von %1 behandeln",
+  "ContextMenu_BYDT_ScrapeOther": "Zahn auskratzen",
+  "ContextMenu_BYDT_ExtractOther": "Zahn ziehen"
 }

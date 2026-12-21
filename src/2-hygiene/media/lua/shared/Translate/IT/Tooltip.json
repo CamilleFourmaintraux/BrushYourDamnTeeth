@@ -11,5 +11,14 @@
   "Tooltip_BYDT_HomemadePaste": "Sostituto del dentifricio: serve acqua nelle vicinanze e funziona meno bene del dentifricio vero.",
   "Tooltip_BYDT_NeedWater": "Ti serve acqua nelle vicinanze: un lavandino, un barile per la pioggia o una bottiglia d'acqua nell'inventario.",
   "Tooltip_BYDT_NeedCleanWater": "Ti serve acqua pulita nelle vicinanze: un lavandino, un barile per la pioggia o una bottiglia d'acqua potabile nell'inventario.",
-  "Tooltip_BYDT_BrushesLeft": "Lavaggi rimanenti: %1"
+  "Tooltip_BYDT_BrushesLeft": "Lavaggi rimanenti: %1",
+  "Tooltip_BYDT_Efficiency": "Efficacia: %1%%",
+  "Tooltip_BYDT_FullIn": "Efficacia piena tra circa %1 h.",
+  "Tooltip_BYDT_DayFull": "Oggi i tuoi denti sono stati lavati quanto serve.",
+  "Tooltip_BYDT_AntibioticsHelp": "Aiuterà contro la tua infezione della bocca.",
+  "Tooltip_BYDT_AntibioticsTooSoon": "Troppo presto per aiutare di nuovo contro la tua infezione della bocca.",
+  "Tooltip_BYDT_AntibioticsIn": "Tornerà ad aiutare tra circa %1 h.",
+  "Tooltip_BYDT_AfterMeal": "Hai appena mangiato o bevuto qualcosa: +%1%% di efficacia",
+  "Tooltip_BYDT_Op_AskFirst": "Prima verrà chiesto a %1. Contano il tuo Primo soccorso e i tuoi strumenti; il dolore è suo.",
+  "Tooltip_BYDT_Op_OtherBonus": "Più facile che su te stesso: +%1%% di probabilità di successo."
 }

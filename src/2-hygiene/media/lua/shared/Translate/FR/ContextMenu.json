@@ -1,0 +1,22 @@
+{
+  "ContextMenu_BYDT_CheckTeethCar": "Examiner ses dents dans le rétroviseur",
+  "ContextMenu_BYDT_SetHygiene": "Définir l'hygiène dentaire",
+  "ContextMenu_BYDT_SetMouthState": "Définir l'état de la bouche (moodle)",
+  "ContextMenu_BYDT_ResetFloss": "Réinitialiser le fil dentaire",
+  "ContextMenu_BYDT_ResetBrush": "Réinitialiser le brossage (séries)",
+  "ContextMenu_BYDT_PrintAll": "Tout afficher (console)",
+  "ContextMenu_BYDT_SetCavity": "Définir le stade de la carie",
+  "ContextMenu_BYDT_SetTeethPulled": "Définir les dents arrachées",
+  "ContextMenu_BYDT_Scrape": "Gratter la dent",
+  "ContextMenu_BYDT_Extract": "Arracher la dent",
+  "ContextMenu_BYDT_RemovePain": "Retirer la douleur",
+  "ContextMenu_BYDT_ResetCooldowns": "Réinitialiser les délais (antibiotiques, répit après une carie)",
+  "ContextMenu_BYDT_SetInfection": "Définir le stade de l'infection buccale",
+  "ContextMenu_BYDT_SetPhantom": "Définir le stade de la douleur fantôme",
+  "ContextMenu_BYDT_BrushTeethNoPaste": "Se brosser les dents (sans dentifrice)",
+  "ContextMenu_BYDT_DebugPlayer": "[BYDT] Debug - %1",
+  "ContextMenu_BYDT_LethalFast": "Infection mortelle, rapide (mort en quelques minutes)",
+  "ContextMenu_BYDT_TreatOther": "Soigner les dents de %1",
+  "ContextMenu_BYDT_ScrapeOther": "Gratter la dent",
+  "ContextMenu_BYDT_ExtractOther": "Arracher la dent"
+}

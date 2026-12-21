@@ -11,5 +11,14 @@
   "Tooltip_BYDT_HomemadePaste": "Substituto de pasta de dentes: precisa de água por perto e funciona pior do que pasta de dentes a sério.",
   "Tooltip_BYDT_NeedWater": "Precisas de água por perto: um lavatório, um barril de chuva ou uma garrafa de água no inventário.",
   "Tooltip_BYDT_NeedCleanWater": "Precisas de água limpa por perto: um lavatório, um barril de chuva ou uma garrafa de água potável no inventário.",
-  "Tooltip_BYDT_BrushesLeft": "Escovagens restantes: %1"
+  "Tooltip_BYDT_BrushesLeft": "Escovagens restantes: %1",
+  "Tooltip_BYDT_Efficiency": "Eficácia: %1%%",
+  "Tooltip_BYDT_FullIn": "Eficácia total dentro de cerca de %1 h.",
+  "Tooltip_BYDT_DayFull": "Os teus dentes já foram escovados tudo o que precisavam hoje.",
+  "Tooltip_BYDT_AntibioticsHelp": "Vai ajudar contra a tua infeção bucal.",
+  "Tooltip_BYDT_AntibioticsTooSoon": "Demasiado cedo para voltar a ajudar contra a tua infeção bucal.",
+  "Tooltip_BYDT_AntibioticsIn": "Volta a ajudar dentro de cerca de %1 h.",
+  "Tooltip_BYDT_AfterMeal": "Acabaste de comer ou beber algo: +%1%% de eficácia",
+  "Tooltip_BYDT_Op_AskFirst": "Primeiro, %1 será consultado. Contam os teus Primeiros Socorros e as tuas ferramentas; a dor é dele.",
+  "Tooltip_BYDT_Op_OtherBonus": "Mais fácil do que em ti próprio: +%1%% de probabilidade de sucesso."
 }
