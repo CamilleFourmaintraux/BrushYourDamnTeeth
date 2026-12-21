@@ -1,3 +1,5 @@
+-- The game's Lua (Kahlua) has no next(): make any use of it fail here too.
+next = nil
 -- Runs the built Animations Only mod against a mock of the game API.
 -- The mock player has no getModData, stats or body damage: touching any of them fails the test.
 local base = "dist/BrushYourDamnTeeth_AnimationsOnly/Contents/mods/BYDT_AnimationsOnly/42/media/lua/client/"

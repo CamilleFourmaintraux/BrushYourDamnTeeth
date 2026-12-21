@@ -1,3 +1,5 @@
+-- The game's Lua (Kahlua) has no next(): make any use of it fail here too.
+next = nil
 -- Runs the built No New Items mod's rules and server against a mock of the game API.
 -- Run after `python3 build.py`:  luajit tests/hygiene.lua
 local media = "dist/BrushYourDamnTeeth/Contents/mods/BYDT_NoNewItems/42/media/lua/"
@@ -18,7 +20,11 @@ local sent, synced = {}, {}
 local function noop() end
 local events = {}
 Events = setmetatable({}, { __index = function(_, name)
-    return { Add = function(f) events[name] = events[name] or {}; table.insert(events[name], f) end }
+    return { Add = function(f) events[name] = events[name] or {}; table.insert(events[name], f) end,
+             Remove = function(f)
+                 local list = events[name] or {}
+                 for i = #list, 1, -1 do if list[i] == f then table.remove(list, i) end end
+             end }
 end })
 local timeOfDay = 12
 getGameTime = function() return { getWorldAgeHours = function() return hours end,
@@ -715,6 +721,20 @@ do
     check(shown and shown.text == "UI_BYDT_OpAsk_extract", "the patient sees who asks for what")
     shown.click(true)
     check(answers[1][1] == "opAnswer" and answers[1][2].accept == true, "yes is sent back")
+    -- The window closes by itself when the patient walks away from the surgeon.
+    local doc = { getX = function() return 0 end, getY = function() return 0 end, getZ = function() return 0 end,
+                  isDead = function() return false end }
+    getSpecificPlayer = function(n) return n == 1 and doc or p end
+    p.getX, p.getY, p.getZ = function() return 1 end, function() return 0 end, function() return 0 end
+    BYDT.Client.receive(p, "opAsk", { op = "scrape", from = "Doc", targetNum = 1 })
+    local closed = false
+    shown.destroy = function() closed = true end
+    for _ = 1, 30 do shown:update() end
+    check(not closed, "stays open while they are close")
+    p.getX = function() return 9 end
+    for _ = 1, 30 do shown:update() end
+    check(closed, "closes when the patient walks away")
+    getSpecificPlayer = function() return p end
     S.receive = savedReceive
 end
 local function start(event, ...) said = {}; BYDT.fire(event, p, ...); return said[1] end

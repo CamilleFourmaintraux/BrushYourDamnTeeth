@@ -57,18 +57,27 @@ local function haloShowing(player, shownAt)
     return getTimestampMs() - shownAt < Client.tipDuration() / 60 * 1000
 end
 
+-- Runs only while messages are waiting: added to OnTick by sayInTurn, removed once
+-- every queue is empty.
+local ticking = false
 local function showWaiting()
+    local any = false
     for player, queue in pairs(waiting) do
         if player:isDead() then
             waiting[player] = nil
         elseif not haloShowing(player, queue.shownAt) then
             Client.say(player, table.remove(queue, 1))
             queue.shownAt = getTimestampMs()
-            if #queue == 0 then waiting[player] = nil end
+            if #queue == 0 then waiting[player] = nil else any = true end
+        else
+            any = true
         end
     end
+    if not any then
+        Events.OnTick.Remove(showWaiting)
+        ticking = false
+    end
 end
-Events.OnTick.Add(showWaiting)
 
 -- Shows the first message now and each next one once the previous has faded.
 function Client.sayInTurn(player, messages)
@@ -78,6 +87,10 @@ function Client.sayInTurn(player, messages)
     local queue = { shownAt = getTimestampMs() }
     for i = 2, #messages do queue[#queue + 1] = messages[i] end
     waiting[player] = queue
+    if not ticking then
+        ticking = true
+        Events.OnTick.Add(showWaiting)
+    end
 end
 
 local function text(key, arg)
@@ -137,24 +150,10 @@ function Client.cavityStageOf(other)
 end
 
 -- The patient is asked, like a trade request; the answer goes back to the server.
--- The window closes by itself if either of them walks away.
+-- The window closes by itself if either of them walks away: it checks that itself,
+-- a few times a second, only while it is open (nothing runs otherwise).
 Client.ASK_RANGE = 3
 local asking = {}
-
-function HANDLERS.opAsk(player, args)
-    local text = getText("UI_BYDT_OpAsk_" .. tostring(args.op), args.from or "?")
-    local num = player:getPlayerNum()
-    local function answer(_, button)
-        asking[num] = nil
-        Client.send(player, "opAnswer", { accept = button.internal == "YES" })
-    end
-    if asking[num] then asking[num].modal:destroy() end
-    local modal = ISModalDialog:new(0, 0, 350, 150, text, true, nil, answer, num)
-    modal:initialise()
-    modal:addToUIManager()
-    asking[num] = { modal = modal, player = player, surgeon = Client.playerFrom(args) }
-    if JoypadState and JoypadState.players[num + 1] then setJoypadFocus(num, modal) end
-end
 
 local function tooFar(a, b)
     if not a or not b or a:isDead() or b:isDead() then return true end
@@ -163,20 +162,32 @@ local function tooFar(a, b)
     return dx * dx + dy * dy > Client.ASK_RANGE * Client.ASK_RANGE
 end
 
-local askTicks = 0
-local function closeFarRequests()
-    if next(asking) == nil then return end
-    askTicks = askTicks + 1
-    if askTicks < 10 then return end
-    askTicks = 0
-    for num, entry in pairs(asking) do
-        if tooFar(entry.player, entry.surgeon) then
-            entry.modal:destroy()
+function HANDLERS.opAsk(player, args)
+    local text = getText("UI_BYDT_OpAsk_" .. tostring(args.op), args.from or "?")
+    local num = player:getPlayerNum()
+    local function answer(_, button)
+        asking[num] = nil
+        Client.send(player, "opAnswer", { accept = button.internal == "YES" })
+    end
+    if asking[num] then asking[num]:destroy() end
+    local modal = ISModalDialog:new(0, 0, 350, 150, text, true, nil, answer, num)
+    modal:initialise()
+    modal:addToUIManager()
+    asking[num] = modal
+    local surgeon, frames = Client.playerFrom(args), 0
+    local baseUpdate = modal.update
+    function modal:update()
+        if baseUpdate then baseUpdate(self) end
+        frames = frames + 1
+        if frames < 15 then return end
+        frames = 0
+        if tooFar(player, surgeon) then
             asking[num] = nil
+            self:destroy()
         end
     end
+    if JoypadState and JoypadState.players[num + 1] then setJoypadFocus(num, modal) end
 end
-Events.OnTick.Add(closeFarRequests)
 
 -- Who a command is about: an online id on a server, a local player number otherwise.
 function Client.targetArgs(target)
