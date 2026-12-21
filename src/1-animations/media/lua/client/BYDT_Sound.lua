@@ -9,6 +9,7 @@ BYDT.Sound = BYDT.Sound or {}
 -- PerformingAction value -> { sound, mod option that mutes it }. Upper layers may add to it.
 BYDT.Sound.ACTIONS = BYDT.Sound.ACTIONS or {
     BrushTeeth = { sound = "BYDT_Brushing", option = "soundBrush" },
+    BrushTeethFinger = { sound = "BYDT_BrushingFinger", option = "soundBrush" },
 }
 
 local playing = setmetatable({}, { __mode = "k" }) -- character -> { action, id }

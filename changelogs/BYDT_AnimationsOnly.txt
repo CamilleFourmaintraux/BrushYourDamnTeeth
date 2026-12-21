@@ -5,6 +5,7 @@ link1 = Workshop = https://steamcommunity.com/profiles/76561198166686168/myworks
 [ 12/17/26 v1.0.0 ]
 Added
 - First release: brush, floss and check your teeth with animations.
+- Brushing with a finger has its own quiet sound (heard within 3 tiles).
 - Multiplayer: other players see the animations and hear the toothbrush only when standing right next to you.
 - Purely cosmetic: no gameplay effect, no new items, and the toothbrush, toothpaste and dental floss are never used up.
 - Items taken from a container or the floor are put back afterwards if you are still within reach; otherwise they stay in your inventory.

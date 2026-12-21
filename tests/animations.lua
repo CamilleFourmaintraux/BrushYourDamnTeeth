@@ -161,8 +161,10 @@ assert(refreshes == 1, "inventory refreshed")
 o = menu(handlers.inv, { { items = { item("Toothpaste", inv) } } })
 assert(#o == 1 and o[1].name == "ContextMenu_BYDT_BrushTeethFinger" and o[1].toolTip)
 player.sounds = {}
-click(o[1]); run(function(a) assert(a.anim == "BrushTeethFinger" and a.model == nil and player.p == nil) end)
-assert(#player.sounds == 0, "no brushing sound without a toothbrush")
+click(o[1]); run(function(a)
+    assert(a.anim == "BrushTeethFinger" and a.model == nil and player.p == nil)
+    assert(player.playing == "BYDT_BrushingFinger", "finger brushing has its own sound")
+end)
 assert(player.p == axe)
 inv = container("none"); player.inv = inv; player.p, player.s = nil, nil
 local lone = item("Toothbrush", inv)
@@ -216,7 +218,7 @@ local remote = character()
 online = { player, remote }
 remote.performing = "BrushTeeth"; handlers.tick()
 assert(remote.playing == "BYDT_Brushing" and not player.playing, "remote brushing heard")
-remote.performing = "BrushTeethFinger"; handlers.tick(); assert(not remote.playing)
+remote.performing = "BrushTeethFinger"; handlers.tick(); assert(remote.playing == "BYDT_BrushingFinger", "switches to the finger sound")
 remote.performing = "BrushTeeth"; handlers.tick(); remote.gone = true; online = { player }
 handlers.tick(); assert(not remote.playing, "sound stops when the character leaves")
 soundOn = false; remote.gone = nil; online = { player, remote }; remote.sounds = {}

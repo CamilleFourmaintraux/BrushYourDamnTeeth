@@ -217,6 +217,13 @@ do -- infection: without antibiotics a severe infection can't heal past the cap
 end
 
 -- ------------------------------------------------------------ gameplay loop fixes
+do -- an old Light save (no cavity, teeth or phantom fields) is filled in
+    local old = { initialized = true, dentalHygiene = 0.6, rewardedBrushesToday = 1 }
+    R.migrate(old)
+    check(old.cavityStage == 0 and old.infectionStage == 0 and old.phantomStage == 0 and old.teethPulled == 0
+          and old.brushPointsToday == 100, "old Light save migrated")
+end
+
 do -- eating dirties the teeth a little; brushing soon after works better
     local f = { dentalHygiene = 0.5 }
     check(near(R.ate(f, 10, 1, false), C.food.loss) and near(f.dentalHygiene, 0.5 - C.food.loss), "a meal costs a little hygiene")

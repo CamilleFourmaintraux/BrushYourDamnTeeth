@@ -110,6 +110,12 @@ function R.migrate(d)
         d.lastRewardedBrushTime = nil
     end
     d.flossDay, d.flossGainToday = nil, nil
+    -- Old Light saves had no cavities, teeth or phantom pain.
+    d.cavityStage = d.cavityStage or 0
+    d.infectionStage = d.infectionStage or 0
+    d.phantomStage = d.phantomStage or 0
+    d.teethPulled = d.teethPulled or 0
+    d.brushPointsToday = d.brushPointsToday or 0
 end
 
 -- How much an action is worth now, 0 to 1: nothing right after doing it, then back

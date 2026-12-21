@@ -13,4 +13,17 @@ module BrushYourDamnTeeth
             distanceMax = 5,
         }
     }
+
+    /* Brushing with a finger: as quiet as the toothbrush, as short-range as scraping. */
+    sound BYDT_BrushingFinger
+    {
+        category = Item,
+        maxInstancesPerEmitter = 2,
+        clip
+        {
+            file = media/sound/BYDT_BrushingFinger.ogg,
+            volume = 0.25,
+            distanceMax = 3,
+        }
+    }
 }

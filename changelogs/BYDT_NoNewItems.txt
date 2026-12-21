@@ -5,6 +5,8 @@ link1 = Workshop = https://steamcommunity.com/profiles/76561198166686168/myworks
 [ 12/18/26 v1.0.0 ]
 Added
 - First release of the No New Items edition: dental hygiene using only vanilla items.
+- Saves from the old Brush Your Damn Teeth Light carry over: dental hygiene, streak and infection are kept.
+- Brushing with a finger has its own quiet sound (heard within 3 tiles).
 - Multiplayer: the server keeps every character's dental state, so it is the same for everyone and survives reconnecting. Time offline doesn't count.
 - Toothpaste tubes empty and toothbrushes wear out. Water nearby (sink, barrel, bottle) makes brushing more effective.
 - Mouth state, cavity, mouth infection and phantom pain moodles (MoodleFramework).
