@@ -174,14 +174,24 @@ do -- daily rating: two brushes on two days in a row raise hygiene, skipping day
     check(d.dentalHygiene < h, "skipped days lower hygiene")
 end
 
-do -- rewarded brushes: cooldown and daily limit
+do -- a brush is worth nothing right after the last one, a full brush 6 hours later
     local d = {}
     R.init(d, 0, 0, function() return 0.5 end)
-    check(R.canReward(d, 1), "first brush is rewarded")
-    R.brush(d, 1, 1)
-    check(not R.canReward(d, 2), "brush cooldown")
-    R.brush(d, 6, 1); R.brush(d, 11, 1)
-    check(not R.canReward(d, 16), "daily limit")
+    check(R.brushValue(d, 1) == 1, "the first brush is worth a full brush")
+    check(R.brush(d, 1, 1) == 1 and R.brushesCounted(d) == 1, "and counts 100 points")
+    check(R.brushValue(d, 1) == 0, "nothing right after")
+    check(near(R.brushValue(d, 4), 0.5), "half a brush 3 hours later")
+    R.brush(d, 4, 1)
+    check(near(R.brushesCounted(d), 1.5), "half a brush counts 50 points")
+    R.brush(d, 10, 1); R.brush(d, 16, 1)
+    check(near(R.brushesCounted(d), 3) and R.brushValue(d, 30) == 0, "no more than 300 points a day")
+    local f = {}
+    check(R.floss(f, 0) == 1 and R.flossValue(f, 10) == 0.5 and R.flossValue(f, 20) == 1,
+          "flossing recovers over 20 hours")
+    local old = { rewardedBrushesToday = 2, lastRewardedBrushTime = 5, flossDay = 3, flossGainToday = 0.08 }
+    R.migrate(old)
+    check(old.brushPointsToday == 200 and old.lastBrushDoneTime == 5 and old.flossDay == nil
+          and old.rewardedBrushesToday == nil, "old saves are converted")
 end
 
 do -- operation pain: a short burst without sustained pain still hurts until it ends
@@ -208,8 +218,8 @@ end
 
 -- ------------------------------------------------------------ gameplay loop fixes
 do -- three brushes make a great day: more hygiene, faster infection healing
-    local good = { dentalHygiene = 0.5, streakGameplay = 2, rewardedBrushesToday = 2, bestEffToday = 1, lastRolloverDay = 1 }
-    local great = { dentalHygiene = 0.5, streakGameplay = 2, rewardedBrushesToday = 3, bestEffToday = 1, lastRolloverDay = 1 }
+    local good = { dentalHygiene = 0.5, streakGameplay = 2, brushPointsToday = 200, bestEffToday = 1, lastRolloverDay = 1 }
+    local great = { dentalHygiene = 0.5, streakGameplay = 2, brushPointsToday = 300, bestEffToday = 1, lastRolloverDay = 1 }
     R.rollover(good, 2); R.rollover(great, 2)
     check(near(great.dentalHygiene - 0.5, (good.dentalHygiene - 0.5) * C.greatDayMult), "a great day improves hygiene 1.5 times more")
     local a = { infectionStage = 2, infectionHealing = 0 }
@@ -219,16 +229,16 @@ do -- three brushes make a great day: more hygiene, faster infection healing
 end
 
 do -- a good day protects the streak for one day; the second missed day costs
-    local t = { dentalHygiene = 0.5, streakGameplay = 2, lastDayGood = true, rewardedBrushesToday = 0, lastRolloverDay = 1 }
+    local t = { dentalHygiene = 0.5, streakGameplay = 2, lastDayGood = true, brushPointsToday = 0, lastRolloverDay = 1 }
     check(R.streakProtected(t), "a good day protects the next one")
     R.rollover(t, 2)
     check(t.streakGameplay == 2 and not R.streakProtected(t), "one missed day after a good day costs nothing")
     R.rollover(t, 3)
     check(t.streakGameplay == 1, "the second missed day in a row lowers the streak")
-    t.rewardedBrushesToday = 1
+    t.brushPointsToday = 100
     R.rollover(t, 4)
     check(t.streakGameplay == 1, "one brush a day keeps the streak")
-    t.lastDayGood, t.streakGameplay, t.rewardedBrushesToday = true, 2, 0
+    t.lastDayGood, t.streakGameplay, t.brushPointsToday = true, 2, 0
     R.rollover(t, 7) -- three days offline
     check(t.streakGameplay == 0, "only one day is protected, even offline")
 end
@@ -244,15 +254,15 @@ do -- only brushes a few hours apart make a good day
     d.dentalHygiene = 0.4
     for day = 1, 6 do
         local t = (day - 1) * 24 + 8
-        R.brush(d, t, R.canReward(d, t) and 1 or nil)
-        R.brush(d, t + 1, R.canReward(d, t + 1) and 1 or nil)
+        R.brush(d, t, 1)
+        R.brush(d, t + 1, 1)
         R.rollover(d, day)
     end
     check(near(d.dentalHygiene, 0.4), "two brushes back to back are not a good day")
     for day = 7, 9 do
         local t = (day - 1) * 24 + 8
-        R.brush(d, t, R.canReward(d, t) and 1 or nil)
-        R.brush(d, t + 12, R.canReward(d, t + 12) and 1 or nil)
+        R.brush(d, t, 1)
+        R.brush(d, t + 12, 1)
         R.rollover(d, day)
     end
     check(d.dentalHygiene > 0.4, "morning and evening brushes are good days")
@@ -272,7 +282,7 @@ do -- no new cavity or infection the day after a good day
     R.init(d, 0, 0, function() return 0.5 end)
     d.dentalHygiene = 0
     local zero = function() return 0 end
-    d.rewardedBrushesToday = 2
+    d.brushPointsToday = 200
     R.rollover(d, 1)
     check(not R.cavityRisk(d, 30, zero), "no cavity while brushing well")
     check(not R.infectionRisk(d, 30, zero), "no infection while brushing well")
@@ -319,7 +329,7 @@ do -- check teeth advice
     check(R.checkAdvice(d) == nil, "no advice when all is well")
     d.dentalHygiene = 0.4
     check(R.checkAdvice(d) == "routine", "advice to brush morning and evening")
-    d.rewardedBrushesToday = 2
+    d.brushPointsToday = 200
     check(R.checkAdvice(d) == "keepUp", "encouraged on the first good day")
     d.streakGameplay = 1
     check(R.checkAdvice(d) == "onTrack", "on track once good days add up")
@@ -342,7 +352,7 @@ notes = {}
 S.brush(p, { paste = paste.id, brush = brush.id })
 check(near(paste.uses, 0.005), "a brush uses 1/100 of the tube")
 check(brush.cond == 1, "a brush wears the toothbrush by ConditionMax/60")
-check(d.rewardedBrushesToday == 1 and #notes == 0, "first brush rewarded silently")
+check(d.brushPointsToday == 100 and #notes == 0, "a first full brush counts silently")
 hours = hours + 5
 S.brush(p, { paste = paste.id, brush = brush.id })
 check(p.inv:getItemWithIDRecursiv(paste.id) == nil, "an empty tube is removed")
@@ -357,7 +367,7 @@ notes = {}
 S.floss(p, { floss = floss.id })
 check(notes[1] == "UI_BYDT_Floss_Done" and near(floss.uses - floss.md.BYDT_owed / floss.doses, 1 - 1 / 15), "floss helps once and uses 1/15")
 S.floss(p, { floss = floss.id })
-check(notes[2] == "UI_BYDT_NoEffect_Recent", "floss limited per day")
+check(notes[2] == "UI_BYDT_NoEffect_Recent", "flossing again right away does nothing")
 
 -- Operations are decided by the server, with its own checks.
 d.cavityStage, d.cavityStageTime = 2, hours
@@ -442,9 +452,9 @@ check(stat == 2, "unhappiness synced with its own stat bit")
 do
     local tb = newPlayer_give(p, "Toothbrush")
     hours = hours + 10
-    local before = d.rewardedBrushesToday or 0
+    local before = d.brushPointsToday or 0
     S.brush(p, { brush = tb.id })
-    check((d.rewardedBrushesToday or 0) == before + 1 and near(d.lastBrushEffectiveness, 0.7),
+    check((d.brushPointsToday or 0) > before and near(d.lastBrushEffectiveness, 0.7),
           "brushing without toothpaste works at reduced effectiveness")
     check(tb.cond < 60, "the toothbrush still wears")
 end
@@ -452,7 +462,7 @@ end
 -- Check teeth explains the mood cost and gives advice.
 do
     sent = {}
-    d.dentalHygiene, d.cavityStage, d.rewardedBrushesToday, d.hygieneTrend = 0.25, 0, 0, -1
+    d.dentalHygiene, d.cavityStage, d.brushPointsToday, d.hygieneTrend = 0.25, 0, 0, -1
     S.check(p)
     local keys = {}
     for _, m in ipairs(sent) do
@@ -481,7 +491,7 @@ do
     for i = 1, 9 do hours = hours + 5; S.brush(p, { paste = charcoal.id }) end
     check(p.inv:getItemWithIDRecursiv(charcoal.id) == nil, "a piece of charcoal lasts 10 brushes")
     for i = #p.items, 1, -1 do if p.items[i] == bottle then table.remove(p.items, i) end end
-    d.rewardedBrushesToday = 0 -- leave the day as the next checks expect it
+    d.brushPointsToday = 0 -- leave the day as the next checks expect it
 end
 
 -- The game keeps whole doses: a floss with 5 doses still lasts FlossUses flosses.
@@ -562,15 +572,19 @@ local function start(event, ...) said = {}; BYDT.fire(event, p, ...); return sai
 
 hours = hours + 10
 BYDT.Client.states[0] = nil; S.pushState(p)
-check(start("brushStart") == nil, "no warning when brushing will help")
+local function tooltip(event)
+    local option = { toolTip = { description = "" } }
+    BYDT.fire(event, p, option, "label")
+    return option.toolTip.description
+end
+check(tooltip("brushOption"):find("Tooltip_BYDT_Efficiency", 1, true)
+      and not tooltip("brushOption"):find("Tooltip_BYDT_FullIn", 1, true), "full efficiency shown, nothing to wait for")
 local paste4 = newPlayer_give(p, "Toothpaste")
 S.brush(p, { paste = paste4.id })
-check(start("brushStart") == "UI_BYDT_Brush_Already", "warned at the start of a useless brush")
-check(start("flossStart") == nil, "no warning when flossing will help")
+check(tooltip("brushOption"):find("Tooltip_BYDT_FullIn", 1, true), "right after brushing: how long until full")
+check(start("brushStart") == nil, "nothing said when brushing starts")
 S.floss(p, { floss = floss.id })
-check(start("flossStart") == "UI_BYDT_Floss_Already", "warned at the start of a useless floss")
-nights = nights + 1
-check(start("flossStart") == nil, "flossing helps again the next day")
+check(tooltip("flossOption"):find("Tooltip_BYDT_FullIn", 1, true), "same for flossing")
 
 -- Check Teeth: the server is asked when the check starts, and the action says the lines.
 do
@@ -605,11 +619,20 @@ end
 
 d.infectionStage, d.infectionLastAntibiotics = 2, hours - 1
 S.pushState(p)
-said = {}
-ISTakePillAction.start({ character = p, item = item("PillsAntibiotics") })
-check(said[1] == "UI_BYDT_Infection_antibiotics_warn", "warned when antibiotics are taken too soon")
-said = {}
-ISTakePillAction.start({ character = p, item = item("Pills") })
-check(said[1] == nil, "no warning for other pills")
+do
+    local option = { toolTip = { description = "" } }
+    local context = { getOptionFromName = function(_, name) return name == "Take" and option or nil end }
+    local pill = item("Antibiotics")
+    pill.getCustomMenuOption = function() return "Take" end
+    getText = function(k) return k end
+    for _, f in ipairs(events.OnFillInventoryObjectContextMenu) do f(0, context, { { items = { pill } } }) end
+    check(option.toolTip.description:find("Tooltip_BYDT_AntibioticsTooSoon", 1, true),
+          "the antibiotics tooltip says a dose is too soon")
+    d.infectionLastAntibiotics = hours - 10
+    S.pushState(p)
+    option.toolTip.description = ""
+    for _, f in ipairs(events.OnFillInventoryObjectContextMenu) do f(0, context, { { items = { pill } } }) end
+    check(option.toolTip.description:find("Tooltip_BYDT_AntibioticsHelp", 1, true), "and when it will help")
+end
 
 if failures == 0 then print("hygiene: all checks passed") else os.exit(1) end

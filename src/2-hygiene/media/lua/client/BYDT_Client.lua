@@ -90,6 +90,10 @@ local stateListeners = {}
 function Client.onState(fn) table.insert(stateListeners, fn) end
 
 local HANDLERS = {}
+-- Debug "Print All" on a server: the server's numbers in this client's console too.
+function HANDLERS.print(player, args)
+    for _, line in ipairs(args.lines or {}) do print(line) end
+end
 function HANDLERS.state(player, args)
     Client.states[player:getPlayerNum()] = args
     for _, fn in ipairs(stateListeners) do fn(player, args) end
@@ -130,54 +134,97 @@ end
 Events.OnCreatePlayer.Add(hello)
 
 -- ============================================================ actions
--- Useless actions are never blocked: the player is warned when it starts and can
--- cancel it. If they go through with it, the server says it did nothing.
+-- Nothing is blocked: the menu tooltips say how much brushing, flossing or a dose of
+-- antibiotics is worth right now, so the player decides before starting. If they go
+-- through with something nearly useless, the server says so at the end.
 local function now() return getGameTime():getWorldAgeHours() end
-local function today() return R.today(getGameTime()) end
 
-BYDT.on("brushStart", function(player)
-    local state = Client.state(player)
-    if state.lastBrushTime and not R.canReward(state, now()) then
-        Client.say(player, getText(R.allTeethLost(state) and "UI_BYDT_CleanMouth_Already" or "UI_BYDT_Brush_Already"))
+-- Red to green, like the vanilla odds of success.
+function Client.valueColor(value)
+    local ok, tag = pcall(function()
+        local col = ColorInfo.new(1, 1, 1, 1)
+        getCore():getBadHighlitedColor():interp(getCore():getGoodHighlitedColor(), value, col)
+        return "<RGB:" .. col:getR() .. "," .. col:getG() .. "," .. col:getB() .. ">"
+    end)
+    if ok then return tag end
+    return value >= 0.5 and "<RGB:0.6,0.9,0.6>" or "<RGB:1,0.55,0.55>"
+end
+
+-- "Efficiency: 65%", and when it isn't full, how long until it is.
+function Client.valueText(value, last, hours)
+    local text = " " .. Client.valueColor(value) .. " " .. getText("Tooltip_BYDT_Efficiency",
+                                                                  math.floor(value * 100 + 0.5))
+    if value < 1 and last and hours > 0 then
+        local left = math.max(0, last + hours - now())
+        if left > 0 then
+            text = text .. " <LINE> <RGB:1,1,1> " .. getText("Tooltip_BYDT_FullIn", math.max(1, math.ceil(left)))
+        end
     end
+    return text
+end
+
+local function addTooltipText(option, label, text)
+    if not option then return end
+    if not option.toolTip then
+        local tooltip = ISToolTip:new()
+        tooltip:initialise()
+        tooltip:setName(label)
+        tooltip.description = text
+        option.toolTip = tooltip
+        return
+    end
+    local before = option.toolTip.description or ""
+    option.toolTip.description = before ~= "" and (before .. " <LINE> " .. text) or text
+end
+
+BYDT.on("brushOption", function(player, option, label)
+    local state = Client.state(player)
+    local value = R.brushValue(state, now())
+    local text = Client.valueText(value, state.lastBrushDoneTime, C.brushRecoveryHours)
+    if value <= 0 and R.brushesCounted(state) >= C.rewardedBrushesPerDay - 0.005 then
+        text = " " .. Client.valueColor(0) .. " " .. getText("Tooltip_BYDT_Efficiency", 0)
+               .. " <LINE> <RGB:1,1,1> " .. getText("Tooltip_BYDT_DayFull")
+    end
+    addTooltipText(option, label, text)
 end)
 
-BYDT.on("flossStart", function(player)
+BYDT.on("flossOption", function(player, option, label)
     local state = Client.state(player)
-    if state.lastBrushTime and not R.flossHelps(state, today()) then
-        Client.say(player, getText("UI_BYDT_Floss_Already"))
-    end
+    local value = R.flossValue(state, now())
+    addTooltipText(option, label, Client.valueText(value, state.lastFlossTime, C.flossRecoveryHours))
 end)
 
--- Antibiotics taken too soon still work as vanilla antibiotics, just not on the mouth.
+-- Antibiotics: whether a dose would help the mouth infection now. Too soon, it still
+-- works as vanilla antibiotics, just not on the mouth.
 local ANTIBIOTICS = { Antibiotics = true, PillsAntibiotics = true }
-local function warnAntibiotics(action)
-    local player, item = action.character, action.item
-    if not (player and item and ANTIBIOTICS[item:getType()]) then return end
+local function onFillInventoryMenu(playerNum, context, items)
+    local player = getSpecificPlayer(playerNum)
+    if not player then return end
     local state = Client.state(player)
-    local last = state.infectionLastAntibiotics
-    if (state.infectionStage or 0) > 0 and last and now() - last < C.infection.antibioticsCooldownHours then
-        Client.say(player, getText("UI_BYDT_Infection_antibiotics_warn"))
+    if (state.infectionStage or 0) <= 0 then return end
+    local pill = BYDT.Core.pickItem(items, function(item) return ANTIBIOTICS[item:getType()] end)
+    if not pill then return end
+    local names = { pill:getCustomMenuOption(), getText("ContextMenu_Take_pills"), getText("ContextMenu_Eat") }
+    for _, name in ipairs(names) do
+        local option = name and context:getOptionFromName(name)
+        if option then
+            local last = state.infectionLastAntibiotics
+            local hours = C.infection.antibioticsCooldownHours
+            local ready = not last or now() - last >= hours
+            local text
+            if ready then
+                text = " " .. Client.valueColor(1) .. " " .. getText("Tooltip_BYDT_AntibioticsHelp")
+            else
+                text = " " .. Client.valueColor(0) .. " " .. getText("Tooltip_BYDT_AntibioticsTooSoon")
+                       .. " <LINE> <RGB:1,1,1> " .. getText("Tooltip_BYDT_AntibioticsIn",
+                                                            math.max(1, math.ceil(last + hours - now())))
+            end
+            addTooltipText(option, name, text)
+            return
+        end
     end
 end
-
-local function hookStart(className)
-    local class = _G[className]
-    if not class or not class.start or class.BYDT_startHooked then return end
-    local original = class.start
-    class.start = function(self, ...)
-        local result = original(self, ...)
-        warnAntibiotics(self)
-        return result
-    end
-    class.BYDT_startHooked = true
-end
-local function hookAntibiotics()
-    hookStart("ISTakePillAction")
-    hookStart("ISEatFoodAction")
-end
-hookAntibiotics()
-Events.OnGameBoot.Add(hookAntibiotics)
+Events.OnFillInventoryObjectContextMenu.Add(onFillInventoryMenu)
 
 -- Toothpaste runs out for good in this edition: a toothbrush alone still works, less well.
 BYDT.Core.NO_TOOTHPASTE = {

@@ -91,6 +91,7 @@ local function onFillInventoryMenu(playerNum, context, items)
         local option = context:addOption(label, player, BYDT.Brush.queue, brush, paste)
         setTooltip(option, label, getText("Tooltip_BYDT_HomemadePaste") .. " <LINE> "
             .. getText("Tooltip_BYDT_BrushesLeft", Homemade.brushesLeft(paste)))
+        BYDT.fire("brushOption", player, option, label)
     else
         local option = context:addOption(label, nil, nil)
         option.notAvailable = true

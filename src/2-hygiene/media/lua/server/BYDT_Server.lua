@@ -53,8 +53,8 @@ end
 
 local STATE_FIELDS = {
     "dentalHygiene", "lastBrushTime", "cavityStage", "infectionStage", "phantomStage",
-    "teethPulled", "hygieneTrend", "streakDisplay", "worstLevelToday", "flossDay", "flossGainToday",
-    "rewardedBrushesToday", "lastRewardedBrushTime", "infectionLastAntibiotics",
+    "teethPulled", "hygieneTrend", "streakDisplay", "worstLevelToday", "lastFlossTime",
+    "brushPointsToday", "lastBrushDoneTime", "infectionLastAntibiotics",
 }
 
 function S.pushState(player)
@@ -282,6 +282,7 @@ end
 function S.ensure(player)
     local d = S.data(player)
     R.init(d, now(), today(), rand)
+    R.migrate(d)
     return d
 end
 
@@ -294,6 +295,10 @@ function S.hello(player)
 end
 
 -- ============================================================ actions
+-- Below this, the player is told the action barely did anything (the tooltip
+-- already showed it before they started).
+S.LOW_VALUE = 0.25
+
 function S.brush(player, args)
     local d = S.ensure(player)
     local t = now()
@@ -313,21 +318,18 @@ function S.brush(player, args)
         end
     end
 
-    local rewarded = R.canReward(d, t)
-    local effectiveness
-    if rewarded then
-        if not homemade then hasWater = S.useWater(player) end
-        local brushEff = brush and C.efficiency.Toothbrush or C.efficiency.finger
-        local pasteEff = C.efficiency.noPaste
-        if homemade then
-            pasteEff = homemade.efficiency * C.homemadeEffMult
-        elseif paste then
-            pasteEff = C.efficiency.Toothpaste
-        end
-        effectiveness = R.effectiveness(brushEff, pasteEff, hasWater)
-        S.addXp(player, "brush")
+    -- Water is a bonus with toothpaste: only used when the brush is worth something.
+    local worth = R.brushValue(d, t)
+    if worth > 0 and not homemade then hasWater = S.useWater(player) end
+    local brushEff = brush and C.efficiency.Toothbrush or C.efficiency.finger
+    local pasteEff = C.efficiency.noPaste
+    if homemade then
+        pasteEff = homemade.efficiency * C.homemadeEffMult
+    elseif paste then
+        pasteEff = C.efficiency.Toothpaste
     end
-    R.brush(d, t, effectiveness)
+    local value = R.brush(d, t, R.effectiveness(brushEff, pasteEff, hasWater))
+    S.addXp(player, "brush", value)
     if homemade then
         S.useHomemade(paste, C.homemadeUses(homemade))
     elseif paste then
@@ -335,7 +337,7 @@ function S.brush(player, args)
     end
     if brush then S.wearToothbrush(brush) end
 
-    if not rewarded then
+    if value < S.LOW_VALUE then
         S.note(player, "UI_BYDT_NoEffect_Recent")
     end
     S.pushState(player)
@@ -345,13 +347,13 @@ function S.floss(player, args)
     local d = S.ensure(player)
     local floss = S.findItem(player, args.floss)
     if not floss then return end
-    local helped = R.floss(d, today())
+    local value = R.floss(d, now())
     S.useDrainable(floss, C.flossUses)
-    if helped then
-        S.addXp(player, "floss")
-        S.note(player, "UI_BYDT_Floss_Done")
-    else
+    S.addXp(player, "floss", value)
+    if value < S.LOW_VALUE then
         S.note(player, "UI_BYDT_NoEffect_Recent")
+    else
+        S.note(player, "UI_BYDT_Floss_Done")
     end
     S.pushState(player)
 end
@@ -392,7 +394,7 @@ function S.check(player)
         lines[#lines + 1] = { key = key }
     end
     -- Least important last: the player can stop checking once they know enough.
-    if R.streakProtected(d) and (d.rewardedBrushesToday or 0) < C.brushesToAvoidDecline then
+    if R.streakProtected(d) and R.brushesCounted(d) + 0.005 < C.brushesToAvoidDecline then
         lines[#lines + 1] = { key = "UI_BYDT_Streak_protected" }
     end
     S.send(player, "check", { lines = lines })
@@ -544,9 +546,9 @@ function DEBUG.lethalFast(d, _, t)
     d.debugFastDrain = true
 end
 function DEBUG.teeth(d, v) d.teethPulled = math.max(0, math.min(C.totalTeeth, v)) end
-function DEBUG.resetFloss(d) d.flossDay, d.flossGainToday = -1, 0 end
+function DEBUG.resetFloss(d) d.lastFlossTime = nil end
 function DEBUG.resetBrush(d)
-    d.brushesToday, d.rewardedBrushesToday, d.lastRewardedBrushTime = 0, 0, nil
+    d.brushesToday, d.brushPointsToday, d.lastBrushDoneTime = 0, 0, nil
     d.streakGameplay, d.streakDisplay, d.lastDayGood = 0, 0, nil
 end
 function DEBUG.resetCooldowns(d) d.infectionLastAntibiotics, d.cavityGraceUntil = nil, nil end
@@ -556,15 +558,18 @@ function DEBUG.removePain(d, _, _, player)
     head:setAdditionalPain(0)
     if isServer() then syncBodyPart(head, FULL_BODY_MASK) end
 end
-function DEBUG.print(d, _, _, player)
+-- Printed in the server's log and sent to the console of whoever asked.
+function DEBUG.print(d, _, _, player, sender)
     -- The server's own numbers, to compare with what a client shows.
     local ok, xp = pcall(function() return player:getXp():getXP(Perks.Doctor) end)
-    print(string.format("[BYDT] %s: First Aid level %s, XP %s", tostring(player:getUsername()),
-        tostring(player:getPerkLevel(Perks.Doctor)), ok and tostring(xp) or "?"))
+    local lines = { string.format("[BYDT] %s: First Aid level %s, XP %s", tostring(player:getUsername()),
+        tostring(player:getPerkLevel(Perks.Doctor)), ok and tostring(xp) or "?") }
     local keys = {}
     for k in pairs(d) do keys[#keys + 1] = k end
     table.sort(keys)
-    for _, k in ipairs(keys) do print(string.format("[BYDT] %s = %s", k, tostring(d[k]))) end
+    for _, k in ipairs(keys) do lines[#lines + 1] = string.format("[BYDT] %s = %s", k, tostring(d[k])) end
+    for _, line in ipairs(lines) do print(line) end
+    if isServer() and sender then S.send(sender, "print", { lines = lines }) end
 end
 
 -- Debug mode in single player, admins (who can spawn items) on a server.
@@ -590,7 +595,7 @@ function S.debug(player, args)
     local fn = DEBUG[args.what]
     local target = debugTarget(player, args)
     if not fn or not target then return end
-    fn(S.ensure(target), tonumber(args.value) or 0, now(), target)
+    fn(S.ensure(target), tonumber(args.value) or 0, now(), target, player)
     S.pushState(target)
 end
 

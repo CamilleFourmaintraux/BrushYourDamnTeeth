@@ -63,8 +63,6 @@
   "Sandbox_BYDT_DentalHygieneUnhappiness_tooltip": "Extra unhappiness from poor long-term dental hygiene itself. Off by default (0): poor hygiene already leads to cavities and infections, which have their own moodles. 1.0 = the original mod's intensity.",
   "Sandbox_BYDT_DentalHygienePain": "Dental hygiene: pain intensity",
   "Sandbox_BYDT_DentalHygienePain_tooltip": "Extra tooth pain from poor long-term dental hygiene itself. Off by default (0): poor hygiene already leads to cavities and infections, which have their own moodles. 1.0 = the original mod's intensity.",
-  "Sandbox_BYDT_FlossGainLimitPerDay": "Floss - daily hygiene gain limit",
-  "Sandbox_BYDT_FlossGainLimitPerDay_tooltip": "Once the day's accumulated floss hygiene gain exceeds this, extra flossing that day gives nothing (and isn't consumed). The item crossing the limit still applies its full gain.",
   "Sandbox_BYDT_FirstAidXpBrush": "First Aid XP: brushing teeth",
   "Sandbox_BYDT_FirstAidXpBrush_tooltip": "First Aid XP gained for brushing your teeth with toothpaste. Only brushes that still give the daily hygiene bonus grant XP, so it can't be farmed. Raw XP, before skill-book and sandbox XP multipliers. For scale, First Aid level 1 takes 75 XP and the last level about 9000, while vanilla first aid actions give only a handful each. 0 gives none.",
   "Sandbox_BYDT_FirstAidXpFloss": "First Aid XP: flossing",
@@ -81,10 +79,8 @@
   "Sandbox_BYDT_FlossUses_tooltip": "Number of uses in a full dental floss.",
   "Sandbox_BYDT_FlossGain": "Dental floss - hygiene gain",
   "Sandbox_BYDT_FlossGain_tooltip": "Long-term dental hygiene gained per use (0.0-1.0).",
-  "Sandbox_BYDT_DailyBrushBonusLimit": "Daily brushing-bonus limit",
-  "Sandbox_BYDT_DailyBrushBonusLimit_tooltip": "How many brushes per day can grant the hygiene bonus. You can still brush more than this, but the extra brushes just give no bonus.",
-  "Sandbox_BYDT_BrushBonusCooldownHours": "Brushing-bonus cooldown (hours)",
-  "Sandbox_BYDT_BrushBonusCooldownHours_tooltip": "In-game hours that must pass after a rewarded brush before another brush can grant the bonus again. Set to 0 to disable the cooldown. Only these spaced-out brushes count towards a good day.",
+  "Sandbox_BYDT_DailyBrushBonusLimit": "Most brushes counted per day",
+  "Sandbox_BYDT_DailyBrushBonusLimit_tooltip": "How many full brushes a day can count. Brushing makes a day worse (0), keeps it (1), improves your teeth (2) or improves them a lot (3).",
   "Sandbox_BYDT_ToothbrushTrashCondMin": "Toothbrush - trash: min condition %",
   "Sandbox_BYDT_ToothbrushTrashCondMin_tooltip": "Lowest condition for a toothbrush (all variants) found in trash.",
   "Sandbox_BYDT_ToothbrushTrashCondMax": "Toothbrush - trash: max condition %",
@@ -211,5 +207,9 @@
   "Sandbox_BYDT_ToothpasteSubstituteEfficiency": "Toothpaste substitute efficiency",
   "Sandbox_BYDT_ToothpasteSubstituteEfficiency_tooltip": "Multiplier on how well baking soda, salt, charcoal and mint leaves work in place of toothpaste (baking soda 0.8, salt and charcoal 0.6, mint 0.4; toothpaste is 1.0). They always need water nearby.",
   "Sandbox_BYDT_ToothpasteSubstituteUses": "Toothpaste substitute uses",
-  "Sandbox_BYDT_ToothpasteSubstituteUses_tooltip": "Multiplier on how many brushes one item gives: a box of baking soda or of salt 10, a piece of charcoal 10, a mint leaf (fresh or dried) 2."
+  "Sandbox_BYDT_ToothpasteSubstituteUses_tooltip": "Multiplier on how many brushes one item gives: a box of baking soda or of salt 10, a piece of charcoal 10, a mint leaf (fresh or dried) 2.",
+  "Sandbox_BYDT_BrushRecoveryHours": "Brushing recovery (hours)",
+  "Sandbox_BYDT_BrushRecoveryHours_tooltip": "Right after brushing, brushing again is worth nothing; it is worth a full brush again after this many hours, in a straight line (3 hours later: half a brush). 0 = every brush counts fully.",
+  "Sandbox_BYDT_FlossRecoveryHours": "Flossing recovery (hours)",
+  "Sandbox_BYDT_FlossRecoveryHours_tooltip": "Right after flossing, flossing again does nothing; it gives its full gain again after this many hours, in a straight line. 0 = every floss counts fully."
 }

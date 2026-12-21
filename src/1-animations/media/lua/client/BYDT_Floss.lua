@@ -39,7 +39,9 @@ local function onFillInventoryMenu(playerNum, context, items)
 
     local floss = BYDT.Core.pickItem(items, BYDT.Core.isFloss)
     if floss then
-        context:addOption(getText("ContextMenu_BYDT_FlossTeeth"), player, onFloss, floss)
+        local label = getText("ContextMenu_BYDT_FlossTeeth")
+        local option = context:addOption(label, player, onFloss, floss)
+        BYDT.fire("flossOption", player, option, label)
     end
 end
 

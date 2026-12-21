@@ -30,6 +30,8 @@ Fairer cavities
 - A dental day now ends at 4:00 instead of the game's 7:00, so an early-morning brush counts for the right day.
 - Toothbrushes last 60 brushes (about a month).
 - The Sandbox option "Brushes for a good day" is now "Brushes to keep the streak", which is what it always did, and its default is 1: one brush a day keeps your streak, two a few hours apart improve your teeth.
+- Brushing and flossing are never "useless" any more: right after doing it, doing it again is worth nothing, then it is worth more and more until it is fully worth it again (brushing after 6 hours, flossing after 20, both in the Sandbox options). The menu tooltip shows how much it is worth right now and how long until it is full, so you know before you start; the same goes for antibiotics against a mouth infection.
+- A day counts the brushes it got in points: half a brush counts half. 100 points keep your streak, 200 improve your teeth, 300 improve them a lot.
 - Three brushes a few hours apart make a great day: hygiene improves more and a mouth infection heals faster.
 - A good day protects your streak for the next day: missing one day after it costs nothing, missing a second does. Check Teeth tells you when you are covered. Its lines come most important first: you can stop checking as soon as you know enough.
 - New mod option: reading speed, for how long what your character says stays up (and how long Check Teeth takes).

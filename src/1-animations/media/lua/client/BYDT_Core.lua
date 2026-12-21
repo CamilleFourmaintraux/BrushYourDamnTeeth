@@ -9,6 +9,8 @@ BYDT.Core = BYDT.Core or {}
 --         flossStart, flossPerform (player, floss)
 --         checkStart               (player, action)  only with CHECK_TEETH_SPEAKS
 --         checkPerform             (player)
+--         brushOption, flossOption (player, option, label)  an available menu option
+--                                  was added: upper layers may add to its tooltip
 -- Mirror helpers are in BYDT.Mirror, the check-teeth queue in BYDT.CheckTeeth.
 -- "Perform" events fire once the player's hands have been restored.
 local hooks = {}

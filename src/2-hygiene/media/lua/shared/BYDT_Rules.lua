@@ -15,7 +15,7 @@ end
 
 -- Time fields, shifted together when a character is away (see R.pause).
 local TIME_FIELDS = {
-    "lastBrushTime", "lastRewardedBrushTime", "cavityStageTime", "lastDentalCheck",
+    "lastBrushTime", "lastBrushDoneTime", "lastFlossTime", "cavityStageTime", "lastDentalCheck",
     "deadToothInfectTime", "cavityGraceUntil", "infectionStageTime", "lastInfectionCheck",
     "infectionLastAntibiotics", "phantomPhaseTime", "lastPhantomCheck",
     "opPainBurstUntil", "opPainSustainedUntil", "lastSeen", "lastExtractionTime",
@@ -36,11 +36,10 @@ function R.init(d, now, day, rand)
     if d.initialized then return false end
     d.lastBrushTime = now
     d.lastRolloverDay = day
-    d.brushesToday, d.rewardedBrushesToday = 0, 0
+    d.brushesToday, d.brushPointsToday = 0, 0
     d.worstLevelToday, d.bestEffToday = 0, 0
     d.dentalHygiene = R.startingHygiene(rand)
     d.streakGameplay, d.streakDisplay = 0, 0
-    d.flossDay, d.flossGainToday = -1, 0
     d.teethPulled = C.startingTeethLost
     d.cavityStage, d.infectionStage, d.phantomStage = 0, 0, 0
     d.infectionHealing = 0
@@ -100,39 +99,69 @@ function R.effectiveness(brushEff, pasteEff, hasWater)
     return e
 end
 
--- A brush counts towards the day only a few times a day, a few hours apart:
--- brushing twice in a row is one brush, so a good day means morning and evening.
-function R.canReward(d, now)
-    local last = d.lastRewardedBrushTime
-    if C.brushCooldownHours > 0 and last and now - last < C.brushCooldownHours then return false end
-    return (d.rewardedBrushesToday or 0) < C.rewardedBrushesPerDay
+-- Saves from before brush points: one counted brush was worth a full brush.
+function R.migrate(d)
+    if d.rewardedBrushesToday ~= nil then
+        d.brushPointsToday = d.brushPointsToday or d.rewardedBrushesToday * 100
+        d.rewardedBrushesToday = nil
+    end
+    if d.lastRewardedBrushTime ~= nil then
+        d.lastBrushDoneTime = d.lastBrushDoneTime or d.lastRewardedBrushTime
+        d.lastRewardedBrushTime = nil
+    end
+    d.flossDay, d.flossGainToday = nil, nil
 end
 
--- Any brush cleans the mouth; `effectiveness` is nil when it wasn't rewarded.
+-- How much an action is worth now, 0 to 1: nothing right after doing it, then back
+-- to full over `hours`, in a straight line.
+local function recovered(last, now, hours)
+    if not last or hours <= 0 then return 1 end
+    return clamp01((now - last) / hours)
+end
+R.recovered = recovered
+
+-- A brush is worth up to one brush (100 points): less if the last one was recent,
+-- and nothing once the day holds as many points as it can count.
+function R.brushValue(d, now)
+    local value = recovered(d.lastBrushDoneTime, now, C.brushRecoveryHours)
+    local room = (C.rewardedBrushesPerDay * 100 - (d.brushPointsToday or 0)) / 100
+    return math.max(0, math.min(value, room))
+end
+
+-- Brushes the day counts so far (200 points = 2).
+function R.brushesCounted(d)
+    return (d.brushPointsToday or 0) / 100
+end
+
+-- Any brush cleans the mouth and starts the recovery again. `effectiveness` is the
+-- tools' quality; returns what the brush was worth (0 to 1).
 function R.brush(d, now, effectiveness)
+    local value = R.brushValue(d, now)
     d.lastBrushTime = now
+    d.lastBrushDoneTime = now
     d.brushesToday = (d.brushesToday or 0) + 1
-    if effectiveness then
-        d.rewardedBrushesToday = (d.rewardedBrushesToday or 0) + 1
-        d.lastRewardedBrushTime = now
-        d.lastBrushEffectiveness = effectiveness
-        if effectiveness > (d.bestEffToday or 0) then d.bestEffToday = effectiveness end
+    if value > 0 then
+        d.brushPointsToday = (d.brushPointsToday or 0) + value * 100
+        if effectiveness then
+            d.lastBrushEffectiveness = effectiveness
+            if effectiveness > (d.bestEffToday or 0) then d.bestEffToday = effectiveness end
+        end
     end
+    return value
 end
 
 -- ================================================================== floss
--- Whether flossing now would still help (the gain is limited per day).
-function R.flossHelps(d, day)
-    return d.flossDay ~= day or (d.flossGainToday or 0) < C.flossGainPerDay
+-- What flossing is worth now, 0 to 1 (see recovered).
+function R.flossValue(d, now)
+    return recovered(d.lastFlossTime, now, C.flossRecoveryHours)
 end
 
--- Returns true if it improved hygiene.
-function R.floss(d, day)
-    if not R.flossHelps(d, day) then return false end
-    if d.flossDay ~= day then d.flossDay, d.flossGainToday = day, 0 end
-    d.dentalHygiene = clamp01((d.dentalHygiene or 1) + C.flossGain)
-    d.flossGainToday = (d.flossGainToday or 0) + C.flossGain
-    return true
+-- Returns what it was worth (0 to 1); the hygiene gain scales with it.
+function R.floss(d, now)
+    local value = R.flossValue(d, now)
+    d.lastFlossTime = now
+    d.dentalHygiene = clamp01((d.dentalHygiene or 1) + C.flossGain * value)
+    return value
 end
 
 -- =========================================================== daily rating
@@ -142,7 +171,10 @@ function R.streakProtected(d)
     return d.lastDayGood == true and (d.streakGameplay or 0) > 0
 end
 
+-- `brushes` is what the day counted, in brushes (points / 100). A small margin keeps
+-- 0.999 from missing a threshold.
 local function rateDay(d, brushes, worstLevel, bestEff)
+    brushes = brushes + 0.005
     local protected = R.streakProtected(d)
     d.lastDayGood = brushes >= C.brushesForGoodDay
     if d.lastDayGood then
@@ -167,16 +199,16 @@ local function rateDay(d, brushes, worstLevel, bestEff)
 end
 
 -- Rates every day that ended since the last call, counting only the brushes that
--- were spaced out (see R.canReward). Returns the hygiene change.
+-- were spaced out (see R.brushValue). Returns the hygiene change.
 function R.rollover(d, today)
     local last = d.lastRolloverDay
     if last == nil then d.lastRolloverDay = today; return 0 end
     local days = today - last
     if days <= 0 then return 0 end
     local before = d.dentalHygiene or 1
-    rateDay(d, d.rewardedBrushesToday or 0, d.worstLevelToday or 0, d.bestEffToday or 0)
+    rateDay(d, R.brushesCounted(d), d.worstLevelToday or 0, d.bestEffToday or 0)
     for _ = 2, days do rateDay(d, 0, 4, 0) end
-    d.brushesToday, d.rewardedBrushesToday = 0, 0
+    d.brushesToday, d.brushPointsToday = 0, 0
     d.worstLevelToday, d.bestEffToday = 0, 0
     d.lastRolloverDay = today
     local change = (d.dentalHygiene or 1) - before
@@ -586,7 +618,7 @@ function R.checkAdvice(d)
     local stage = d.cavityStage or 0
     if stage == 1 then return "cavityScrape" elseif stage > 1 then return "cavityExtract" end
     if (d.dentalHygiene or 1) >= 0.70 and d.hygieneTrend ~= -1 then return nil end
-    if (d.rewardedBrushesToday or 0) < C.brushesForGoodDay then return "routine" end
+    if R.brushesCounted(d) + 0.005 < C.brushesForGoodDay then return "routine" end
     if (d.streakGameplay or 0) + 1 < C.goodDaysToImprove then return "keepUp" end
     return "onTrack"
 end

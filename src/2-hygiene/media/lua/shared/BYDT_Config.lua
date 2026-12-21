@@ -63,8 +63,8 @@ C.brushesForGoodDay = 2
 C.brushesForGreatDay = 3
 C.greatDayMult = 1.5
 C.brushesToAvoidDecline = 1          -- sandbox MinBrushesForGoodDay ("brushes to keep the streak")
-C.rewardedBrushesPerDay = 3
-C.brushCooldownHours = 4
+C.rewardedBrushesPerDay = 3        -- most brushes (100 points each) a day can count
+C.brushRecoveryHours = 6           -- a brush is worth nothing right after the last one, a full brush after this
 C.declinePerMouthLevel = { [2] = 0.03, [3] = 0.06, [4] = 0.10 }
 C.gainPerGoodDay = 0.05
 C.goodDaysToImprove = 2
@@ -76,7 +76,7 @@ C.hygieneTiers = { pristine = 1.00, healthy = 0.80, fair = 0.60, poor = 0.40, ba
 -- ------------------------------------------------------------------ floss
 C.flossUses = 15
 C.flossGain = 0.08
-C.flossGainPerDay = 0.04
+C.flossRecoveryHours = 20         -- flossing is worth nothing right after, fully again after this
 
 -- ----------------------------------------------------------- first aid xp
 C.xp = { brush = 0, floss = 5, scrape = 50, extract = 20 }
@@ -219,13 +219,13 @@ function C.load()
 
     C.brushesToAvoidDecline = num("MinBrushesForGoodDay", C.brushesToAvoidDecline)
     C.rewardedBrushesPerDay = num("DailyBrushBonusLimit", C.rewardedBrushesPerDay)
-    C.brushCooldownHours = num("BrushBonusCooldownHours", C.brushCooldownHours)
+    C.brushRecoveryHours = num("BrushRecoveryHours", C.brushRecoveryHours)
     C.streakCap = num("StreakCap", C.streakCap)
     C.startingHygiene = STARTING[num("StartingHygiene", 2)] or C.startingHygiene
 
     C.flossUses = math.max(1, num("FlossUses", C.flossUses))
     C.flossGain = num("FlossGain", C.flossGain)
-    C.flossGainPerDay = num("FlossGainLimitPerDay", C.flossGainPerDay)
+    C.flossRecoveryHours = num("FlossRecoveryHours", C.flossRecoveryHours)
 
     C.xp.brush = num("FirstAidXpBrush", C.xp.brush)
     C.xp.floss = num("FirstAidXpFloss", C.xp.floss)
