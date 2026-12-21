@@ -111,6 +111,9 @@ local function newPlayer()
     function p:getXp() return { AddXP = noop } end
     function p:isDead() return false end
     function p:Kill() self.killed = true end
+    nextOnlineId = (nextOnlineId or 100) + 1
+    local onlineId = nextOnlineId
+    function p:getOnlineID() return onlineId end
     return p
 end
 function newPlayer_give(p, kind, fields)
@@ -631,6 +634,15 @@ do
     pd.cavityStage = 3
     S.opAsk(surgeon, { op = "extract", targetId = 21 })
     check(lastTo(patient, "opAsk").from == "Doc", "the patient is asked")
+    onlinePlayers = { surgeon, patient }
+    S.pushState(patient)
+    check(lastTo(surgeon, "cavity").stage == 3 and lastTo(surgeon, "cavity").id == 21, "others learn the patient's cavity stage")
+    local count = #sent
+    S.pushState(patient)
+    check(#sent == count + 1, "only when it changes")
+    S.hello(surgeon)
+    check(lastTo(surgeon, "cavities").list[1].stage == 3, "a player who joins learns everyone's stage")
+    onlinePlayers = {}
     S.opAnswer(patient, { accept = false })
     check(lastTo(surgeon, "note").key == "UI_BYDT_OpAsk_declined" and not lastTo(surgeon, "opConsent"), "a no stops it")
     local pliers2 = newPlayer_give(surgeon, "Pliers")
@@ -657,6 +669,18 @@ do
     pd.cavityStage = 3
     S.op(surgeon, { op = "extract", tool = pliers2.id, targetId = 21 })
     check(lastTo(surgeon, "note").key == "UI_BYDT_OpAsk_noConsent", "a consent is used once")
+    -- Walking away before answering: the request lapses without a word to the surgeon.
+    S.opAsk(surgeon, { op = "extract", targetId = 21 })
+    patient.getX = function() return 9 end
+    local before = #sent
+    S.opAnswer(patient, { accept = false })
+    check(#sent == before, "a far-away refusal says nothing")
+    patient.getX = function() return 1 end
+    S.opAsk(surgeon, { op = "extract", targetId = 21 })
+    patient.getX = function() return 9 end
+    S.opAnswer(patient, { accept = true })
+    check(#sent == before + 2, "a far-away yes doesn't send the surgeon off")
+    patient.getX = function() return 1 end
     S.opAsk(surgeon, { op = "extract", targetId = 21 }); S.opAnswer(patient, { accept = true })
     patient.getX = function() return 9 end
     S.op(surgeon, { op = "extract", tool = pliers2.id, targetId = 21 })

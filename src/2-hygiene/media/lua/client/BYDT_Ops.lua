@@ -344,12 +344,18 @@ local function ask(player, patient, op)
     Client.send(player, "opAsk", args)
 end
 
--- "Treat Bob's Teeth": scrape or extract, once Bob agrees.
+-- "Treat Bob's Teeth": only what Bob's tooth needs, once Bob agrees.
 local function addOtherOptions(context, player, patient)
     local name = patient:getDisplayName()
+    local needed = { cavityStage = Client.cavityStageOf(patient) }
+    local ops = {}
+    for _, op in ipairs(Ops.ORDER) do
+        if R.opAllowed(needed, op) then ops[#ops + 1] = op end
+    end
+    if #ops == 0 then return end
     local menu = ISContextMenu:getNew(context)
     context:addSubMenu(context:addOption(getText("ContextMenu_BYDT_TreatOther", name)), menu)
-    for _, op in ipairs(Ops.ORDER) do
+    for _, op in ipairs(ops) do
         local label = getText(OTHER_LABELS[op])
         local reason = Ops.blockReasonOther(player, op)
         if reason then

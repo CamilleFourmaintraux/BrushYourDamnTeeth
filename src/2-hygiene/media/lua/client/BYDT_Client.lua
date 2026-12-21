@@ -119,19 +119,62 @@ end
 -- Other files add their own server messages: BYDT.Client.HANDLERS.name = fn(player, args)
 Client.HANDLERS = HANDLERS
 
+-- Online id -> cavity stage of the other players (sent by the server when it changes).
+Client.cavities = Client.cavities or {}
+function HANDLERS.cavity(player, args)
+    if args.id ~= nil then Client.cavities[args.id] = args.stage end
+end
+function HANDLERS.cavities(player, args)
+    for _, entry in ipairs(args.list or {}) do Client.cavities[entry.id] = entry.stage end
+end
+
+-- Another player's cavity stage as far as this client knows (0 if unknown).
+function Client.cavityStageOf(other)
+    if isClient() then return Client.cavities[other:getOnlineID()] or 0 end
+    return Client.state(other).cavityStage or 0
+end
+
 -- The patient is asked, like a trade request; the answer goes back to the server.
+-- The window closes by itself if either of them walks away.
+Client.ASK_RANGE = 3
+local asking = {}
+
 function HANDLERS.opAsk(player, args)
     local text = getText("UI_BYDT_OpAsk_" .. tostring(args.op), args.from or "?")
+    local num = player:getPlayerNum()
     local function answer(_, button)
+        asking[num] = nil
         Client.send(player, "opAnswer", { accept = button.internal == "YES" })
     end
-    local modal = ISModalDialog:new(0, 0, 350, 150, text, true, nil, answer, player:getPlayerNum())
+    if asking[num] then asking[num].modal:destroy() end
+    local modal = ISModalDialog:new(0, 0, 350, 150, text, true, nil, answer, num)
     modal:initialise()
     modal:addToUIManager()
-    if JoypadState and JoypadState.players[player:getPlayerNum() + 1] then
-        setJoypadFocus(player:getPlayerNum(), modal)
+    asking[num] = { modal = modal, player = player, surgeon = Client.playerFrom(args) }
+    if JoypadState and JoypadState.players[num + 1] then setJoypadFocus(num, modal) end
+end
+
+local function tooFar(a, b)
+    if not a or not b or a:isDead() or b:isDead() then return true end
+    if math.floor(a:getZ()) ~= math.floor(b:getZ()) then return true end
+    local dx, dy = a:getX() - b:getX(), a:getY() - b:getY()
+    return dx * dx + dy * dy > Client.ASK_RANGE * Client.ASK_RANGE
+end
+
+local askTicks = 0
+local function closeFarRequests()
+    if next(asking) == nil then return end
+    askTicks = askTicks + 1
+    if askTicks < 10 then return end
+    askTicks = 0
+    for num, entry in pairs(asking) do
+        if tooFar(entry.player, entry.surgeon) then
+            entry.modal:destroy()
+            asking[num] = nil
+        end
     end
 end
+Events.OnTick.Add(closeFarRequests)
 
 -- Who a command is about: an online id on a server, a local player number otherwise.
 function Client.targetArgs(target)

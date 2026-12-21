@@ -57,10 +57,35 @@ local STATE_FIELDS = {
     "brushPointsToday", "lastBrushDoneTime", "lastMealTime", "infectionLastAntibiotics",
 }
 
+-- Every client knows every online player's cavity stage, so the menu for treating
+-- someone only offers what their tooth needs. Sent when it changes (rarely).
+local sharedStages = {}
+
+local function shareCavity(player, stage)
+    if not isServer() then return end -- single player: the client reads its local players
+    local id = player:getOnlineID()
+    if sharedStages[id] == stage then return end
+    sharedStages[id] = stage
+    for _, other in ipairs(S.players()) do
+        if other ~= player then sendServerCommand(other, MODULE, "cavity", { id = id, stage = stage }) end
+    end
+end
+
+-- A player who just joined learns everyone's stage.
+local function sendAllCavities(player)
+    if not isServer() then return end
+    local stages = {}
+    for _, other in ipairs(S.players()) do
+        if other ~= player then stages[#stages + 1] = { id = other:getOnlineID(), stage = S.data(other).cavityStage or 0 } end
+    end
+    sendServerCommand(player, MODULE, "cavities", { list = stages })
+end
+
 function S.pushState(player)
     local d, state = S.data(player), {}
     for _, key in ipairs(STATE_FIELDS) do state[key] = d[key] end
     S.send(player, "state", state)
+    shareCavity(player, d.cavityStage or 0)
 end
 
 -- ============================================================ stats
@@ -291,7 +316,9 @@ function S.hello(player)
     local d, t = S.ensure(player), now()
     if d.lastSeen and t - d.lastSeen > 0.5 then R.pause(d, t - d.lastSeen) end
     d.lastSeen = t
+    if isServer() then sharedStages[player:getOnlineID()] = nil end -- shared again below
     S.pushState(player)
+    sendAllCavities(player)
 end
 
 -- ============================================================ actions
@@ -532,7 +559,9 @@ function S.opAsk(surgeon, args)
     if not closeEnough(surgeon, patient) then return S.note(surgeon, "UI_BYDT_OpAsk_tooFar", name) end
     if not R.opAllowed(S.ensure(patient), op) then return S.note(surgeon, "UI_BYDT_OpAsk_notNeeded", name) end
     asks[playerKey(patient)] = { surgeon = playerKey(surgeon), op = op, at = getTimestampMs() }
-    S.send(patient, "opAsk", { op = op, from = surgeon:getDisplayName() })
+    local request = S.targetArgs(surgeon)
+    request.op, request.from = op, surgeon:getDisplayName()
+    S.send(patient, "opAsk", request)
     S.note(surgeon, "UI_BYDT_OpAsk_sent", name)
 end
 
@@ -547,6 +576,9 @@ function S.opAnswer(patient, args)
     if not ask or getTimestampMs() - ask.at > S.ASK_SECONDS * 1000 then return end
     local surgeon = playerByKey(ask.surgeon)
     if not surgeon or surgeon:isDead() then return end
+    -- Walked away before answering: the request quietly lapses (the surgeon can't
+    -- know the answer, and shouldn't go looking for them).
+    if not closeEnough(surgeon, patient) then return end
     if args.accept ~= true then return S.note(surgeon, "UI_BYDT_OpAsk_declined", patient:getDisplayName()) end
     consents[ask.surgeon] = { patient = playerKey(patient), op = ask.op, untilMs = getTimestampMs() + S.CONSENT_SECONDS * 1000 }
     local reply = S.targetArgs(patient)
