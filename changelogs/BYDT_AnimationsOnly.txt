@@ -12,5 +12,6 @@ Added
 - Check your teeth with a mirror item, a wall or furniture mirror (the tall wall mirror is easy to click, even on its frame), a car mirror and, if enabled in Sandbox, window reflections.
 - Sandbox settings for the duration of each animation, and whether walking cancels it (brushing teeth can be done while walking by default).
 - Animations play at normal speed when sitting.
+- In English, French, German, Italian, Portuguese, Brazilian Portuguese, Russian and Spanish.
 - Mod Options to turn the brushing sound off (toothbrush and finger). Flossing is silent.
 [ ------ ]

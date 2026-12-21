@@ -42,6 +42,7 @@ description=[h2]Compatibility[/h2]
 description=[list]
 description=[*] Enable only one version of Brush Your Damn Teeth. Coming from the old [b]Brush Your Damn Teeth Light[/b]? Your dental hygiene, streak and infection carry over.
 description=[*] No new items, no item changes: safe to add to an existing save.
+description=[*] Languages: English, French, German, Italian, Portuguese, Brazilian Portuguese, Russian and Spanish.
 description=[/list]
 description=
 description=Mouth Infection Moodle Bad teeth icon created by Magnific - Flaticon: https://www.flaticon.com/free-icons/bad-teeth

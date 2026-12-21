@@ -19,5 +19,6 @@ description=[*] [b]Mod Options:[/b] brushing sound on or off.
 description=[/list]
 description=[h2]Compatibility[/h2]
 description=Enable only one version of Brush Your Damn Teeth. Replaces the Animations Only part of the old Brush Your Damn Teeth Light.
+description=Languages: English, French, German, Italian, Portuguese, Brazilian Portuguese, Russian and Spanish.
 tags=Build 42;Realistic
 visibility=private
