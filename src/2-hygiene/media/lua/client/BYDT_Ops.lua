@@ -284,7 +284,8 @@ end
 function Ops.oddsText(player, op, bonus)
     if not C.ops.canFail then return nil end
     local level = player:getPerkLevel(Perks.Doctor)
-    local recommended = C.ops.firstAidRec[op] or 0
+    -- The level that reaches 90 % success with this bonus (none shown once reached).
+    local recommended = R.recommendedFirstAid(op, bonus)
     local lines = {}
     if level < recommended then
         lines[#lines + 1] = " <BHC> " .. getText("Tooltip_vehicle_recommendedSkill", getText("IGUI_perks_Doctor"),

@@ -550,6 +550,25 @@ function R.opSuccessChance(op, firstAid, bonus)
     return clamp01(1 - (need - base) / luck + (bonus or 0))
 end
 
+-- The First Aid level to recommend: the lowest one giving at least `target` (90 %)
+-- chance of success with this bonus. If no level gets there, the lowest one giving
+-- the best chance there is (the skill counts fully from firstAidRec on).
+R.RECOMMENDED_CHANCE = 0.90
+function R.recommendedFirstAid(op, bonus, target)
+    target = target or R.RECOMMENDED_CHANCE
+    local o = C.ops
+    local minL = o.firstAidMin[op] or 0
+    local topL = math.max(minL, o.firstAidRec[op] or minL, 0)
+    for level = minL, topL do
+        if R.opSuccessChance(op, level, bonus) >= target - 1e-9 then return level end
+    end
+    local best, bestChance = topL, R.opSuccessChance(op, topL, bonus)
+    for level = topL - 1, minL, -1 do
+        if R.opSuccessChance(op, level, bonus) >= bestChance - 1e-9 then best = level end
+    end
+    return best
+end
+
 -- <0.2 critical failure, <0.5 failure, <0.8 success, otherwise critical success.
 function R.opTier(result)
     if not C.ops.canFail and result < 0.5 then return "success" end

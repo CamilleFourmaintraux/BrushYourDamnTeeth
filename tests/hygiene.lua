@@ -610,6 +610,18 @@ do
     p.getRole = function() return { hasCapability = function() return false end } end
 end
 
+-- The recommended First Aid level is the lowest one reaching 90 % success.
+do
+    check(R.recommendedFirstAid("scrape", 0) == 2 and R.opSuccessChance("scrape", 2) >= 0.9
+          and R.opSuccessChance("scrape", 1) < 0.9, "scrape: level 2 reaches 90 % on yourself")
+    check(R.recommendedFirstAid("extract", 0) == 1, "extract: level 1 reaches 90 % on yourself")
+    check(R.recommendedFirstAid("scrape", 0.75) == 1, "a big bonus lowers the recommendation")
+    local saved = C.ops.successMult
+    C.ops.successMult = 0.6
+    check(R.recommendedFirstAid("scrape", 0) == C.ops.firstAidRec.scrape, "90 % out of reach: the level with the best chance")
+    C.ops.successMult = saved
+end
+
 -- How players are named to each other.
 do
     local john = { getUsername = function() return "cam3_ha" end,
