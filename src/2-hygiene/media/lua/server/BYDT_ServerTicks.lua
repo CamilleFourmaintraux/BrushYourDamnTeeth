@@ -152,6 +152,7 @@ local function everyHour()
         if infection then S.note(player, CHANGE_NOTES.infection) end
         S.pushState(player)
     end
+    S.resyncCavities()
 end
 
 Events.EveryOneMinute.Add(everyMinute)

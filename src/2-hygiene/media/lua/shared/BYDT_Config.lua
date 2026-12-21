@@ -159,8 +159,8 @@ C.ops = {
     requireMirror = true,
     mirrorRadius = 3,
     -- Operating on someone else (with their consent) is easier than on yourself:
-    -- this much is added to the chance of success (0.5 = +50 points).
-    otherBonus = 0.5,
+    -- this much is added to the chance of success (0.25 = +25 points).
+    otherBonus = 0.25,
     skillWeight = 0.70,
     successMult = 1.0,
     painMult = 1.0,
@@ -190,7 +190,7 @@ local STARTING = { "random", "random_pristine_fair", "random_healthy_bad", "rand
                    "pristine", "healthy", "fair", "poor", "bad", "rotting" }
 local DISINFECTION = { "none", "dressing", "liquid", "any" }
 local SPEEDS = { 0.5, 1.0, 1.5, 2.0, 3.0, 4.0 }
-local OTHER_BONUS = { 0, 0.25, 0.5, 0.75, 1.0 }
+local OTHER_BONUS = { 0, 0.10, 0.25, 0.40, 0.50, 0.60, 0.75, 0.90, 1.0 }
 
 function C.load()
     local sv = SandboxVars and SandboxVars.BYDT

@@ -71,14 +71,33 @@ local function shareCavity(player, stage)
     end
 end
 
+-- Everyone's stage, as a list of the players who have a cavity.
+local function cavityList()
+    local list = {}
+    for _, other in ipairs(S.players()) do
+        local stage = S.data(other).cavityStage or 0
+        if stage > 0 then list[#list + 1] = { id = other:getOnlineID(), stage = stage } end
+    end
+    return list
+end
+
 -- A player who just joined learns everyone's stage.
 local function sendAllCavities(player)
     if not isServer() then return end
-    local stages = {}
-    for _, other in ipairs(S.players()) do
-        if other ~= player then stages[#stages + 1] = { id = other:getOnlineID(), stage = S.data(other).cavityStage or 0 } end
+    sendServerCommand(player, MODULE, "cavities", { list = cavityList() })
+end
+
+-- Once an in-game hour, everyone gets the full list again, so a message missed while
+-- someone was joining is caught up. Skipped while nobody has a cavity.
+local resyncedEmpty = false
+function S.resyncCavities()
+    if not isServer() then return end
+    local list = cavityList()
+    if #list == 0 and resyncedEmpty then return end
+    resyncedEmpty = #list == 0
+    for _, player in ipairs(S.players()) do
+        sendServerCommand(player, MODULE, "cavities", { list = list })
     end
-    sendServerCommand(player, MODULE, "cavities", { list = stages })
 end
 
 function S.pushState(player)

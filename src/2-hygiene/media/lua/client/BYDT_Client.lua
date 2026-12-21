@@ -137,8 +137,11 @@ Client.cavities = Client.cavities or {}
 function HANDLERS.cavity(player, args)
     if args.id ~= nil then Client.cavities[args.id] = args.stage end
 end
+-- The full list (only players with a cavity): replaces what this client knew.
 function HANDLERS.cavities(player, args)
-    for _, entry in ipairs(args.list or {}) do Client.cavities[entry.id] = entry.stage end
+    local known = {}
+    for _, entry in ipairs(args.list or {}) do known[entry.id] = entry.stage end
+    Client.cavities = known
 end
 
 -- Another player's cavity stage as far as this client knows (0 if unknown).

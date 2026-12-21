@@ -648,6 +648,16 @@ do
     check(#sent == count + 1, "only when it changes")
     S.hello(surgeon)
     check(lastTo(surgeon, "cavities").list[1].stage == 3, "a player who joins learns everyone's stage")
+    count = #sent
+    S.resyncCavities()
+    check(#sent == count + 2 and lastTo(surgeon, "cavities").list[1].id == 21, "the hourly resync reaches everyone")
+    pd.cavityStage = 0
+    S.resyncCavities()
+    check(#lastTo(surgeon, "cavities").list == 0, "an empty list clears what clients knew")
+    count = #sent
+    S.resyncCavities()
+    check(#sent == count, "nothing is sent while nobody has a cavity")
+    pd.cavityStage = 3
     onlinePlayers = {}
     S.opAnswer(patient, { accept = false })
     check(lastTo(surgeon, "note").key == "UI_BYDT_OpAsk_declined" and not lastTo(surgeon, "opConsent"), "a no stops it")

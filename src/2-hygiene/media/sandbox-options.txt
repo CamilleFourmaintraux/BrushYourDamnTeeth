@@ -419,7 +419,7 @@ option BYDT.OpRequireMirror
 option BYDT.OpOtherPlayerBonus
 {
     type = enum,
-    numValues = 5,
+    numValues = 9,
     default = 3,
     page = BYDT_Operations,
     translation = BYDT_OpOtherPlayerBonus,
