@@ -61,4 +61,4 @@ description=[/list]
 description=
 description=Mouth Infection Moodle Bad teeth icon created by Magnific - Flaticon: https://www.flaticon.com/free-icons/bad-teeth
 tags=Build 42;Items;Multiplayer;Realistic
-visibility=private
+visibility=public
