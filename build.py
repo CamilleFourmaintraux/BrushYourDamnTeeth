@@ -82,11 +82,11 @@ def mod_info(mod_id, mod):
     return "\n".join(lines) + "\n"
 
 
-def build_mod(mod_id, mod, out):
+def build_mod(mod_id, mod, out, page):
     merge_layers(mod_id, mod["layers"], out / "42" / "media")
     for folder in (out, out / "42"):
         (folder / "mod.info").write_text(mod_info(mod_id, mod), "utf-8")
-        shutil.copyfile(ROOT / "assets" / "poster.png", folder / "poster.png")
+        shutil.copyfile(ROOT / "workshop" / page / "preview.png", folder / "poster.png")
     (out / "common").mkdir()
     changelog = (ROOT / "changelogs" / f"{mod_id}.txt").read_text("utf-8")
     if f"v{mod['version']} ]" not in changelog:
@@ -120,7 +120,7 @@ def main():
         keep_workshop_id(page)
         shutil.copytree(ROOT / "workshop" / page, DIST / page)
         for mod_id in mod_ids:
-            build_mod(mod_id, config["mods"][mod_id], DIST / page / "Contents" / "mods" / mod_id)
+            build_mod(mod_id, config["mods"][mod_id], DIST / page / "Contents" / "mods" / mod_id, page)
         print(f"built {page}: {', '.join(mod_ids)}")
 
     if args.deploy:
