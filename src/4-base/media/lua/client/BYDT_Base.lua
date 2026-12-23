@@ -38,6 +38,7 @@ end
 
 -- ============================================================ filling
 Ops.TOOLS.fill = { DentalDrill = true }
+Ops.MENU_ITEMS.fill = { ToothFiller = true, ToothCement = true }
 Ops.ORDER = { "scrape", "fill", "extract" }
 Ops.ANIMS.fill = "FillTooth"
 Ops.LABELS.fill = "ContextMenu_BYDT_Fill"
@@ -131,7 +132,8 @@ local function mouthwashText(player)
     local today = R.today(getGameTime())
     local copy = { mouthwashDay = state.mouthwashDay, mouthwashGainToday = state.mouthwashGainToday }
     local value = R.mouthwashValue(copy, today)
-    local lines = { " " .. Client.valueColor(value) .. " " .. getText("Tooltip_BYDT_Efficiency", math.floor(value * 100 + 0.5)) }
+    -- Two separate effects, each on its own line: hygiene (once a day), infection (cooldown).
+    local lines = { " " .. Client.valueColor(value) .. " " .. getText("Tooltip_BYDT_MouthwashHygiene", math.floor(value * 100 + 0.5)) }
     if value <= 0 then lines[#lines + 1] = " <RGB:1,1,1> " .. getText("Tooltip_BYDT_MouthwashDayFull") end
     if (state.infectionStage or 0) > 0 then
         local last = state.infectionLastMouthwash
@@ -139,8 +141,8 @@ local function mouthwashText(player)
         if not last or now() - last >= hours then
             lines[#lines + 1] = " " .. Client.valueColor(1) .. " " .. getText("Tooltip_BYDT_MouthwashHelps")
         else
-            lines[#lines + 1] = " " .. Client.valueColor(0) .. " " .. getText("Tooltip_BYDT_MouthwashTooSoon")
-            lines[#lines + 1] = " <RGB:1,1,1> " .. getText("Tooltip_BYDT_MouthwashIn", math.max(1, math.ceil(last + hours - now())))
+            lines[#lines + 1] = " " .. Client.valueColor(0) .. " " .. getText("Tooltip_BYDT_MouthwashTooSoon",
+                                                                           math.max(1, math.ceil(last + hours - now())))
         end
     end
     return table.concat(lines, " <LINE> ")

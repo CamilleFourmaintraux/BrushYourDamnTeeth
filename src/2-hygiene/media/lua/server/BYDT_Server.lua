@@ -696,7 +696,13 @@ function DEBUG.cavity(d, v, t)
 end
 function DEBUG.infection(d, v, t) R.setInfection(d, v, t) end
 function DEBUG.phantom(d, v, t) R.setPhantom(d, v, t) end
+-- A toggle: clicking it again ends the infection (the drain then stops).
 function DEBUG.lethalFast(d, _, t)
+    if d.debugFastDrain then
+        R.setInfection(d, 0, t)
+        d.debugFastDrain = nil
+        return
+    end
     if (d.infectionStage or 0) < 4 then R.setInfection(d, 4, t) end
     d.debugFastDrain = true
 end

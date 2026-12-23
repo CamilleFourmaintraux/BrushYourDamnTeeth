@@ -607,6 +607,10 @@ do
     while not other.killed and ticks < 200 do ticks = ticks + 1; fire("EveryTenMinutes") end
     onlinePlayers = saved
     check(other.killed and ticks <= 60, "a fast lethal infection kills within ten game hours (" .. ticks .. " ticks)")
+    -- Clicking it again stops it.
+    S.debug(p, { what = "lethalFast", value = 0 })
+    S.debug(p, { what = "lethalFast", value = 0 })
+    check((d.infectionStage or 0) == 0 and not d.debugFastDrain, "fast lethal infection is a toggle")
     p.getRole = function() return { hasCapability = function() return false end } end
 end
 

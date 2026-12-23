@@ -10,8 +10,8 @@
   "Tooltip_BYDT_ToothFiller": "An instrument for placing and shaping a filling. One of three things needed to fill a cavity. Wears down with use.",
   "Tooltip_BYDT_ToothCement": "Dental cement, what a filling is made of. One of three things needed to fill a cavity. Used up a little each time.",
   "Tooltip_BYDT_Op_NeedFillItems": "You need all three: a dental drill, a tooth filler, and tooth cement.",
-  "Tooltip_BYDT_MouthwashDayFull": "You've already rinsed enough today for your hygiene.",
-  "Tooltip_BYDT_MouthwashHelps": "Helps heal your mouth infection.",
-  "Tooltip_BYDT_MouthwashTooSoon": "Too soon after the last rinse to help your mouth infection.",
-  "Tooltip_BYDT_MouthwashIn": "It will help again in %1 h."
+  "Tooltip_BYDT_MouthwashDayFull": "You've already rinsed enough for your hygiene today.",
+  "Tooltip_BYDT_MouthwashHelps": "Mouth infection: this rinse helps it heal.",
+  "Tooltip_BYDT_MouthwashTooSoon": "Mouth infection: too soon after the last rinse, it will help again in %1 h.",
+  "Tooltip_BYDT_MouthwashHygiene": "Dental hygiene: %1%%"
 }

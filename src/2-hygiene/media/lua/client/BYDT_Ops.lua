@@ -18,6 +18,8 @@ Ops.TOOLS = {
     extract = { Pliers = true, MetalworkingPliers = true, ViseGrips = true },
 }
 Ops.ORDER = { "scrape", "extract" }
+-- Other items whose right-click menu offers an operation (its tool always does).
+Ops.MENU_ITEMS = Ops.MENU_ITEMS or {}
 Ops.ANIMS = { scrape = "ScrapeTeeth", extract = "FlossTeeth" }
 Ops.DRESSINGS = { AlcoholRippedSheets = true, AlcoholBandage = true, AlcoholedCottonBalls = true, AlcoholWipes = true }
 Ops.ANTISEPTIC_KEYWORDS = {
@@ -343,7 +345,8 @@ local function onInventoryMenu(playerNum, context, items)
         local item = instanceof(entry, "InventoryItem") and entry or (entry.items and entry.items[1])
         if item then
             for op, tools in pairs(Ops.TOOLS) do
-                if tools[item:getType()] then ops[op], any = true, true end
+                local extra = Ops.MENU_ITEMS[op]
+                if tools[item:getType()] or (extra and extra[item:getType()]) then ops[op], any = true, true end
             end
         end
     end
