@@ -107,6 +107,16 @@ def keep_workshop_id(page):
         print(f"saved Workshop id {live[1]} to {source.relative_to(ROOT)}")
     elif live and known and live[1] != known[1]:
         raise BuildError(f"{page}: Workshop id {live[1]} in {deployed} but {known[1]} in the repo")
+    # Tags and visibility are chosen in the game's upload screen, which saves them to the deployed
+    # workshop.txt: keep the user's choice instead of overwriting it with the repo's.
+    text = source.read_text("utf-8")
+    for field in ("tags", "visibility"):
+        line = re.compile(rf"^{field}=.*$", re.M)
+        chosen, ours = line.search(deployed.read_text("utf-8")), line.search(text)
+        if chosen and ours and chosen[0] != ours[0]:
+            text = text.replace(ours[0], chosen[0], 1)
+            print(f"kept {chosen[0]} from the deployed {page}/workshop.txt")
+    source.write_text(text, "utf-8")
 
 
 def main():
