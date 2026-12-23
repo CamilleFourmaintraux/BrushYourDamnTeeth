@@ -32,6 +32,18 @@ module Base
         mesh = WorldItems/BowlRamen,
         texture = BYDT_MakeshiftToothpaste,
         scale = 0.4,
+        attachment Bip01_Prop1
+        {
+            offset = 0.0 0.0542 0.0,
+            rotate = 0.0 0.0 0.0,
+            scale = 0.8424,
+        }
+        attachment Bip01_Prop2
+        {
+            offset = 0.0 0.0 0.0,
+            rotate = 0.0 0.0 0.0,
+            scale = 0.8424,
+        }
     }
 
     model BYDT_HomemadeToothpaste
@@ -39,6 +51,18 @@ module Base
         mesh = WorldItems/BowlRamen,
         texture = BYDT_HomemadeToothpaste,
         scale = 0.4,
+        attachment Bip01_Prop1
+        {
+            offset = 0.0 0.0542 0.0,
+            rotate = 0.0 0.0 0.0,
+            scale = 0.8424,
+        }
+        attachment Bip01_Prop2
+        {
+            offset = 0.0 0.0 0.0,
+            rotate = 0.0 0.0 0.0,
+            scale = 0.8424,
+        }
     }
 
     /* Same item ids as the old Classic Variants mod, so its saves keep their items.

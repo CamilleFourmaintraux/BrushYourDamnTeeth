@@ -91,11 +91,11 @@ module Base
     {
         time = 30,
         Tags = InHandCraft,
-        timedAction = Making,
+        timedAction = MixingBowl,
         category = Cooking,
         inputs
         {
-            item 1 [Base.MakeshiftToothpaste;Base.HomemadeToothpaste] mode:destroy flags[ItemCount],
+            item 1 [Base.MakeshiftToothpaste;Base.HomemadeToothpaste] mode:destroy flags[ItemCount;Prop2],
         }
         outputs
         {
