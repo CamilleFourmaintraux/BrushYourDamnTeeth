@@ -72,5 +72,9 @@
   "UI_BYDT_Surgeon_extract_critsuccess": "A clean pull. %1 got off lightly.",
   "UI_BYDT_Surgeon_extract_success": "It's out. %1 has one less tooth.",
   "UI_BYDT_Surgeon_extract_fail": "%1's tooth won't come loose.",
-  "UI_BYDT_Surgeon_extract_critfail": "The tooth cracked but held. Poor %1."
+  "UI_BYDT_Surgeon_extract_critfail": "The tooth cracked but held. Poor %1.",
+  "UI_BYDT_Trend_betterMouth": "My mouth has been getting better lately.",
+  "UI_BYDT_Trend_worseMouth": "My mouth has been getting worse lately.",
+  "UI_BYDT_MissingTeeth_all": "I've lost all of my teeth.",
+  "UI_BYDT_Rollover_worseMouth": "My mouth feels worse than yesterday. I should clean it more often."
 }

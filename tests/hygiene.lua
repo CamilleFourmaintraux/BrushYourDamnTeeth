@@ -525,6 +525,22 @@ do
     check(keys["UI_BYDT_Advice_routine"], "check teeth gives the brushing advice")
 end
 
+-- With no teeth left, every line speaks of the mouth, and says all the teeth are gone.
+do
+    sent = {}
+    local lost = d.teethPulled
+    d.teethPulled, d.hygieneTrend = C.totalTeeth, -1
+    S.check(p)
+    local said = {}
+    for _, m in ipairs(sent) do
+        if m[1] == "check" then for _, l in ipairs(m[2].lines) do said[#said + 1] = l.key end end
+    end
+    local all = table.concat(said, " ")
+    check(all:find("UI_BYDT_CheckMouth_") and all:find("UI_BYDT_Trend_worseMouth") and all:find("UI_BYDT_MissingTeeth_all")
+          and not all:find("UI_BYDT_Trend_worse ") and not all:find("CheckTeeth_"), "toothless check: " .. all)
+    d.teethPulled = lost
+end
+
 -- Homemade toothpaste needs water, and is used up.
 do
     local charcoal = newPlayer_give(p, "Charcoal")

@@ -1,4 +1,5 @@
--- Experimental: the more teeth are missing, the longer eating takes.
+-- Experimental: the more teeth are missing, the longer eating takes. Only chewing:
+-- drinking and smoking also run as an "eat" action in the game, and are left alone.
 -- Shared: in multiplayer the server and the eating player's client both time the
 -- action, so both stretch it the same way.
 require "TimedActions/ISEatFoodAction"
@@ -33,13 +34,25 @@ function BYDT.eatSlowFactor(character)
     return 1 + extra * sv("MissingTeethEatPenalty", 1.0)
 end
 
+local function chews(item)
+    if not item then return false end
+    local ok, smokable = pcall(function() return item:hasTag(ItemTag.SMOKABLE) end)
+    if ok and smokable then return false end
+    local okDrink, drink = pcall(function() return item:getCustomMenuOption() == getText("ContextMenu_Drink") end)
+    if okDrink and drink then return false end
+    local okType, eatType = pcall(function() return item:getEatType() end)
+    if okType and eatType == "popcan" then return false end
+    return true
+end
+BYDT.eatSlowChews = chews
+
 local cls = ISEatFoodAction
 local ownDuration = cls and rawget(cls, "getDuration")
 if type(ownDuration) == "function" and not cls.BYDT_slowed then
     cls.BYDT_slowed = true
     function cls:getDuration()
         local time = ownDuration(self)
-        if type(time) ~= "number" or time <= 1 or not self.character then return time end
+        if type(time) ~= "number" or time <= 1 or not self.character or not chews(self.item) then return time end
         local ok, factor = pcall(BYDT.eatSlowFactor, self.character)
         if ok and factor > 1 then return math.floor(time * factor + 0.5) end
         return time

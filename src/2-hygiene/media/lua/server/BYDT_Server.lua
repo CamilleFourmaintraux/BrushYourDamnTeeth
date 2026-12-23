@@ -423,13 +423,17 @@ function S.check(player)
     else
         lines[#lines + 1] = { key = "UI_BYDT_CheckTeeth_" .. R.hygieneTier(d) }
     end
+    -- With no teeth left, everything is said of the mouth.
+    local mouth = toothless and "Mouth" or ""
     if d.hygieneTrend == 1 then
-        lines[#lines + 1] = { key = "UI_BYDT_Trend_better" }
+        lines[#lines + 1] = { key = "UI_BYDT_Trend_better" .. mouth }
     elseif d.hygieneTrend == -1 then
-        lines[#lines + 1] = { key = "UI_BYDT_Trend_worse" }
+        lines[#lines + 1] = { key = "UI_BYDT_Trend_worse" .. mouth }
     end
     local lost = d.teethPulled or 0
-    if lost > 0 and not R.allTeethLost(d) then
+    if toothless then
+        lines[#lines + 1] = { key = "UI_BYDT_MissingTeeth_all" }
+    elseif lost > 0 then
         if lost == 1 then
             lines[#lines + 1] = { key = "UI_BYDT_MissingTeeth_one" }
         else
