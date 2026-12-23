@@ -40,7 +40,7 @@ module Base
         }
         attachment Bip01_Prop2
         {
-            offset = -0.03 0.0 0.02,
+            offset = -0.03 0.0 -0.02,
             rotate = 0.0 0.0 0.0,
             scale = 0.8424,
         }
@@ -59,7 +59,7 @@ module Base
         }
         attachment Bip01_Prop2
         {
-            offset = -0.03 0.0 0.02,
+            offset = -0.03 0.0 -0.02,
             rotate = 0.0 0.0 0.0,
             scale = 0.8424,
         }
