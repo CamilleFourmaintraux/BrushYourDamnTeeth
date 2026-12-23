@@ -1,7 +1,7 @@
 version=1
 id=3860712286
-title=Brush Your Damn Teeth - Animations Only
-description=[h1]Brush Your Damn Teeth - Animations Only[/h1]
+title=Brush Your Damn Teeth - Only Animations
+description=[h1]Brush Your Damn Teeth - Only Animations[/h1]
 description=[h1]>>> NOW WORKS IN MULTIPLAYER! <<<[/h1]
 description=[b]Your most requested feature is finally here.[/b] Dedicated servers, hosted games and split screen: everyone sees each other's animations and hears the brushing up close.
 description=
@@ -14,7 +14,7 @@ description=[*] Standing, walking or sitting. Items taken from a container or th
 description=[/list]
 description=[h2]Animations, nothing else[/h2]
 description=No gameplay effect, no moodles and no new items. Toothbrush, toothpaste and dental floss are never used up. No other mod required.
-description=Want dental hygiene too? See [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3860713214]Brush Your Damn Teeth - No New Items[/url].
+description=Want dental hygiene too? See [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3860713214]Brush Your Damn Teeth - Only Vanilla Items[/url].
 description=[h2]Settings[/h2]
 description=[list]
 description=[*] [b]Sandbox:[/b] duration of each animation, whether walking cancels it (you can brush your teeth while walking by default), and checking your teeth in window reflections.
@@ -22,7 +22,7 @@ description=[*] [b]Multiplayer:[/b] other players see the animations and hear th
 description=[*] [b]Mod Options:[/b] brushing sound on or off.
 description=[/list]
 description=[h2]Compatibility[/h2]
-description=Enable only one version of Brush Your Damn Teeth. Replaces the Animations Only part of the old Brush Your Damn Teeth Light.
+description=Enable only one version of Brush Your Damn Teeth. Replaces the Animations Only part of the old, archived Brush Your Damn Teeth Light.
 description=Languages: English, French, German, Italian, Portuguese, Brazilian Portuguese, Russian and Spanish.
 tags=Build 42;Multiplayer;Realistic
 visibility=public

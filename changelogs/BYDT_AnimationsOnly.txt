@@ -20,3 +20,9 @@ Added
 Changed
 - Marked as incompatible with the new Brush Your Damn Teeth - Extended (enable only one version).
 [ ------ ]
+
+[ 12/23/26 v1.0.2 ]
+Changed
+- Renamed Brush Your Damn Teeth - Only Animations (same mod id: existing saves and servers keep working).
+- Marked as incompatible with the new Brush Your Damn Teeth - Light, which replaces Extended (enable only one version).
+[ ------ ]

@@ -1,4 +1,4 @@
--- Extended loot: makeshift and homemade items in bathrooms (sandbox chances,
+-- Light loot: makeshift and homemade items in bathrooms (sandbox chances,
 -- 0 = never; homemade toothpaste only by default).
 if isClient() then return end
 

@@ -1,9 +1,9 @@
 {
   "mods": {
     "BYDT_AnimationsOnly": {
-      "name": "Brush Your Damn Teeth - Animations Only",
+      "name": "Brush Your Damn Teeth - Only Animations",
       "description": "Roleplay animations for brushing, flossing and checking your teeth. No gameplay impact, no new items, nothing is used up.",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "layers": [
         "1-animations"
       ],
@@ -14,13 +14,13 @@
         "BYDTLight_AnimationsOnly",
         "BYDTLight_Variants",
         "BYDT_NoNewItems",
-        "BYDT_Extended"
+        "BYDT_Light"
       ]
     },
     "BYDT_NoNewItems": {
-      "name": "Brush Your Damn Teeth - No New Items",
+      "name": "Brush Your Damn Teeth - Only Vanilla Items",
       "description": "Dental hygiene with only vanilla items: brush and floss to keep your teeth healthy, or deal with cavities, mouth infections and pulling your own teeth. Requires MoodleFramework.",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "layers": [
         "1-animations",
         "2-hygiene"
@@ -34,17 +34,17 @@
         "BYDTLight_AnimationsOnly",
         "BYDTLight_Variants",
         "BYDT_AnimationsOnly",
-        "BYDT_Extended"
+        "BYDT_Light"
       ]
     },
-    "BYDT_Extended": {
-      "name": "Brush Your Damn Teeth - Extended",
-      "description": "Everything in No New Items, plus makeshift and homemade toothbrushes and toothpastes you can craft, and fur collected from animals. Requires MoodleFramework.",
+    "BYDT_Light": {
+      "name": "Brush Your Damn Teeth - Light",
+      "description": "Everything in Only Vanilla Items, plus makeshift and homemade toothbrushes and toothpastes you can craft, and fur collected from animals. Requires MoodleFramework.",
       "version": "1.0.0",
       "layers": [
         "1-animations",
         "2-hygiene",
-        "3-extended"
+        "3-light"
       ],
       "require": [
         "MoodleFramework"
@@ -60,14 +60,14 @@
     }
   },
   "pages": {
-    "BrushYourDamnTeeth_AnimationsOnly": [
+    "BrushYourDamnTeeth_OnlyAnimations": [
       "BYDT_AnimationsOnly"
     ],
-    "BrushYourDamnTeeth": [
+    "BrushYourDamnTeeth_OnlyVanillaItems": [
       "BYDT_NoNewItems"
     ],
-    "BrushYourDamnTeeth_Extended": [
-      "BYDT_Extended"
+    "BrushYourDamnTeeth_Light": [
+      "BYDT_Light"
     ]
   }
 }

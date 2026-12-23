@@ -1,4 +1,4 @@
--- Extended (client): the new toothbrushes and toothpastes work with every
+-- Light (client): the new toothbrushes and toothpastes work with every
 -- dental action, and fur can be collected from animals.
 require "BYDT_Core"
 

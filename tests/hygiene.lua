@@ -1,8 +1,8 @@
 -- The game's Lua (Kahlua) has no next(): make any use of it fail here too.
 next = nil
--- Runs the built No New Items mod's rules and server against a mock of the game API.
+-- Runs the built Only Vanilla Items mod's rules and server against a mock of the game API.
 -- Run after `python3 build.py`:  luajit tests/hygiene.lua
-local media = "dist/BrushYourDamnTeeth/Contents/mods/BYDT_NoNewItems/42/media/lua/"
+local media = "dist/BrushYourDamnTeeth_OnlyVanillaItems/Contents/mods/BYDT_NoNewItems/42/media/lua/"
 package.path = media .. "shared/?.lua;" .. media .. "server/?.lua;" .. package.path
 
 local failures = 0
@@ -735,7 +735,7 @@ end
 
 -- ------------------------------------------------------------ client warnings
 mp = false
-package.path = "dist/BrushYourDamnTeeth/Contents/mods/BYDT_NoNewItems/42/media/lua/client/?.lua;" .. package.path
+package.path = "dist/BrushYourDamnTeeth_OnlyVanillaItems/Contents/mods/BYDT_NoNewItems/42/media/lua/client/?.lua;" .. package.path
 getText = function(k) return k end
 getSpecificPlayer = function() return p end
 sendClientCommand = noop

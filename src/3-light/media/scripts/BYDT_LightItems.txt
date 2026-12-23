@@ -66,7 +66,7 @@ module Base
     }
 
     /* Same item ids as the old Classic Variants mod, so its saves keep their items.
-       Wear and uses come from the sandbox (see BYDT_ExtendedConfig.lua). */
+       Wear and uses come from the sandbox (see BYDT_LightConfig.lua). */
     item MakeshiftToothbrush
     {
         DisplayCategory      = Household,

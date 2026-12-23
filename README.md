@@ -2,22 +2,23 @@
 
 Project Zomboid (Build 42) mods about dental hygiene, built from shared layers.
 Each published mod is standalone: players enable one edition, and no code is duplicated here.
+Editions, smallest first: Only Animations, Only Vanilla Items, Light, Brush Your Damn Teeth, and Experimental. Mod ids of published editions never change (`BYDT_AnimationsOnly`, `BYDT_NoNewItems`), even when their name does.
 
 | Layer | Adds | Status |
 |---|---|---|
-| `1-animations` | brushing, flossing and checking animations, no gameplay (mod `BYDT_AnimationsOnly`) | done |
-| `2-hygiene` | hygiene, moodles, cavities (scrape, extract, on yourself or another player), infection, phantom pain, food; vanilla items only; server-authoritative (mod `BYDT_NoNewItems`) | done |
-| `3-extended` | makeshift and homemade toothbrushes and toothpastes (crafted), Collect Fur on animals (mod `BYDT_Extended`) | in test |
-| `4-full` | filling, mouthwash, toothpicks and the other new items | planned |
-| `experimental` | features still being tested, as an add-on to the full edition | planned |
+| `1-animations` | brushing, flossing and checking animations, no gameplay (mod `BYDT_AnimationsOnly`, page Only Animations) | done |
+| `2-hygiene` | hygiene, moodles, cavities (scrape, extract, on yourself or another player), infection, phantom pain, food; vanilla items only; server-authoritative (mod `BYDT_NoNewItems`, page Only Vanilla Items) | done |
+| `3-light` | makeshift and homemade toothbrushes and toothpastes (crafted), Collect Fur on animals (mod `BYDT_Light`, page Light) | done |
+| `4-base` | filling, mouthwash, toothpicks and the other new items (the main Brush Your Damn Teeth page) | planned |
+| `experimental` | features still being tested, as an add-on to the main Brush Your Damn Teeth | planned |
 
 ## Build and test
 
 ```sh
 python3 build.py             # build into dist/
 luajit tests/animations.lua  # run after a build
-luajit tests/hygiene.lua     # rules, server and client warnings of the No New Items mod
-luajit tests/extended.lua    # item values, sandbox loading, fur and item priority of the Extended mod
+luajit tests/hygiene.lua     # rules, server and client warnings of the Only Vanilla Items mod
+luajit tests/light.lua       # item values, sandbox loading, fur and item priority of the Light mod
 python3 build.py --deploy    # also copy to ~/Zomboid/Workshop to test in game
 ```
 

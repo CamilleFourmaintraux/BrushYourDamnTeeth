@@ -4,7 +4,7 @@ link1 = Workshop = https://steamcommunity.com/profiles/76561198166686168/myworks
 
 [ 12/23/26 v1.0.0 ]
 Added
-- First release of the Extended edition: everything in No New Items, plus crafted dental items.
+- First release of the new Light edition: everything in Only Vanilla Items, plus crafted dental items. Replaces the old, archived Light.
 - Makeshift toothbrush (twigs, thread, ripped sheet; Carving 2) and homemade toothbrush (handle, thread, fur tuft; Carving 4).
 - Makeshift toothpaste (baking soda and water in a bowl; Cooking 3) and homemade toothpaste (baking soda, vegetable oil, a dried herb or charcoal; Cooking 5). Throw a bowl away to get the bowl back.
 - Collect Fur: right-click an animal (not birds) for a fur tuft. It stresses the animal a little.

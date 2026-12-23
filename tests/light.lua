@@ -1,7 +1,7 @@
 next = nil
--- Extended edition: item definitions, sandbox loading, fur, and the best item first.
--- Run after `python3 build.py`:  luajit tests/extended.lua
-local media = "dist/BrushYourDamnTeeth_Extended/Contents/mods/BYDT_Extended/42/media/lua/"
+-- Light edition: item definitions, sandbox loading, fur, and the best item first.
+-- Run after `python3 build.py`:  luajit tests/light.lua
+local media = "dist/BrushYourDamnTeeth_Light/Contents/mods/BYDT_Light/42/media/lua/"
 package.path = media .. "shared/?.lua;" .. media .. "client/?.lua;" .. package.path
 
 local failures = 0
@@ -14,10 +14,10 @@ isClient = function() return true end
 isServer = function() return false end
 
 require "BYDT_Config"
-require "BYDT_ExtendedConfig"
+require "BYDT_LightConfig"
 local C = BYDT.Config
 
--- Store items keep the No New Items values; new items have their own.
+-- Store items keep the Only Vanilla Items values; new items have their own.
 check(C.toothbrushDef("Toothbrush").efficiency == C.efficiency.Toothbrush, "store toothbrush efficiency")
 check(C.toothpasteDef("Toothpaste").uses == C.toothpasteUses, "store toothpaste uses")
 check(C.toothbrushDef("MakeshiftToothbrush").efficiency == 0.70, "makeshift toothbrush default")
@@ -46,8 +46,8 @@ BYDT.Core = { TOOTHBRUSH_TYPES = { Toothbrush = true }, TOOTHPASTE_TYPES = { Too
               TOOTHBRUSH_HAND_MODELS = {}, ITEM_PRIORITY = {} }
 package.loaded["BYDT_Core"] = true
 AnimalContextMenu = nil
-require "BYDT_Extended"
+require "BYDT_Light"
 check(BYDT.Core.TOOTHPASTE_TYPES.MakeshiftToothpaste and BYDT.Core.ITEM_PRIORITY.Toothpaste > BYDT.Core.ITEM_PRIORITY.HomemadeToothpaste
       and BYDT.Core.ITEM_PRIORITY.HomemadeToothpaste > BYDT.Core.ITEM_PRIORITY.MakeshiftToothpaste, "toothpaste priority")
 
-if failures == 0 then print("extended: all checks passed") else print("extended: " .. failures .. " failure(s)"); os.exit(1) end
+if failures == 0 then print("light: all checks passed") else print("light: " .. failures .. " failure(s)"); os.exit(1) end

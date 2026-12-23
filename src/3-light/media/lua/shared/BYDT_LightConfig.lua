@@ -1,4 +1,4 @@
--- Extended: makeshift and homemade toothbrushes and toothpastes, and fur.
+-- Light: makeshift and homemade toothbrushes and toothpastes, and fur.
 -- Shared: the server uses the efficiency and uses, the client the menus.
 BYDT = BYDT or {}
 BYDT.Config = BYDT.Config or {}
@@ -36,7 +36,7 @@ C.fur = {
     birds = { "chick", "hen", "cockerel", "rooster", "turkey", "gobbler", "poult", "duck", "bird" },
 }
 
-local function loadExtended(sv, num, bool)
+local function loadLight(sv, num, bool)
     local b, p = C.extraToothbrushes, C.extraToothpastes
     b.HomemadeToothbrush.efficiency = num("HomemadeToothbrushEfficiency", b.HomemadeToothbrush.efficiency)
     b.MakeshiftToothbrush.efficiency = num("MakeshiftToothbrushEfficiency", b.MakeshiftToothbrush.efficiency)
@@ -52,7 +52,7 @@ local function loadExtended(sv, num, bool)
 end
 
 C.loaders = C.loaders or {}
-table.insert(C.loaders, loadExtended)
+table.insert(C.loaders, loadLight)
 if C.load then C.load() end
 
 -- The animal's type in lower case ("" if unknown).
