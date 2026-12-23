@@ -20,5 +20,8 @@
   "Tooltip_BYDT_AntibioticsIn": "It will help again in about %1 h.",
   "Tooltip_BYDT_AfterMeal": "Just had something to eat or drink: +%1%% efficiency",
   "Tooltip_BYDT_Op_AskFirst": "%1 will be asked first. Your First Aid and tools count; the pain is theirs.",
-  "Tooltip_BYDT_Op_OtherBonus": "Easier than on yourself: +%1%% chance of success."
+  "Tooltip_BYDT_Op_OtherBonus": "Easier than on yourself: +%1%% chance of success.",
+  "Tooltip_BYDT_NeedToothpasteMouth": "You need toothpaste to clean your mouth.",
+  "Tooltip_BYDT_DayFullMouth": "Your mouth has had all the cleaning it needs today.",
+  "Tooltip_BYDT_NoTeethToFloss": "No teeth left to floss."
 }

@@ -25,9 +25,13 @@ local function valueForLevel(level)
     return (4 - level) / 4
 end
 
+-- Moodles set up for a character with no teeth left (their mouth-state texts differ).
+local setUpToothless = {}
+
 local function titles(player, which, level)
     if which == "mouth" then
-        return getText("Moodles_BYDT_lvl" .. level), getText("Moodles_BYDT_desc_lvl" .. level)
+        local mouth = R.allTeethLost(Client.state(player)) and "Mouth" or ""
+        return getText("Moodles_BYDT_lvl" .. level .. mouth), getText("Moodles_BYDT_desc_lvl" .. level .. mouth)
     elseif which == "cavity" then
         return getText("Moodles_BYDT_Cavity_lvl" .. level), getText("Moodles_BYDT_Cavity_desc_lvl" .. level)
     elseif which == "infection" then
@@ -39,6 +43,7 @@ local function titles(player, which, level)
 end
 
 local function setup(player)
+    setUpToothless[player:getPlayerNum()] = R.allTeethLost(Client.state(player))
     for which, m in pairs(MOODLES) do
         local moodle = MF.getMoodle(m.name, player:getPlayerNum())
         if moodle then
@@ -69,6 +74,7 @@ end
 
 local function update(player)
     if not player then return end
+    if setUpToothless[player:getPlayerNum()] ~= R.allTeethLost(Client.state(player)) then setup(player) end
     local current = levels(player)
     for which, m in pairs(MOODLES) do
         local moodle = MF.getMoodle(m.name, player:getPlayerNum())

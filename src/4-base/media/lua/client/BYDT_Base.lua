@@ -161,10 +161,15 @@ local function onFillInventoryMenu(playerNum, context, items)
         local label = getText("ContextMenu_BYDT_PickTeeth")
         local option = context:addOption(label, player, onPick, pick)
         local state = Client.state(player)
-        local value = R.pickValue(state, now())
-        local text = Client.valueText(value, state.lastPickTime, C.flossRecoveryHours)
-        if value > 0 then text = text .. Client.mealText(state) end
-        setTooltip(option, label, text)
+        if R.allTeethLost(state) then
+            option.notAvailable = true
+            setTooltip(option, label, getText("Tooltip_BYDT_NoTeethToPick"))
+        else
+            local value = R.pickValue(state, now())
+            local text = Client.valueText(value, state.lastPickTime, C.flossRecoveryHours)
+            if value > 0 then text = text .. Client.mealText(state) end
+            setTooltip(option, label, text)
+        end
     end
 
     local wash = Core.pickItem(items, isMouthwash)

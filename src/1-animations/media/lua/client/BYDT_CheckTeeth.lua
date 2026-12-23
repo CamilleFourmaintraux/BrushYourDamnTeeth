@@ -125,8 +125,8 @@ function BYDT_CheckTeethAction:new(character, mirrorItem, faceObject)
     return o
 end
 
-local function checkLabel(suffix)
-    return getText("ContextMenu_BYDT_CheckTeeth" .. suffix)
+local function checkLabel(suffix, player)
+    return BYDT.Core.text(player, "ContextMenu_BYDT_CheckTeeth" .. suffix)
 end
 
 local function queueCheckTeeth(player, mirrorItem, faceObject)
@@ -172,7 +172,7 @@ local function onFillInventoryMenu(playerNum, context, items)
 
     local mirror = BYDT.Core.pickItem(items, isMirrorInventoryItem)
     if mirror then
-        context:addOption(checkLabel(""), player, queueCheckTeeth, mirror)
+        context:addOption(checkLabel("", player), player, queueCheckTeeth, mirror)
     end
 end
 
@@ -467,7 +467,7 @@ local function onFillWorldMenu(playerNum, context, worldobjects, test)
     local mirror = findWorldMirror(worldobjects, player)
     if mirror then
         context:addOption(
-            checkLabel("Mirror"),
+            checkLabel("Mirror", player),
             worldobjects,
             onCheckTeethAtMirror,
             player,
@@ -487,7 +487,7 @@ local function onFillWorldMenu(playerNum, context, worldobjects, test)
 
     if clickedVehicle then
         context:addOption(
-            checkLabel("CarWindow"),
+            checkLabel("CarWindow", player),
             player,
             queueCheckTeeth
         )
@@ -497,7 +497,7 @@ local function onFillWorldMenu(playerNum, context, worldobjects, test)
     local window = findWorldWindow(worldobjects, player)
     if window then
         context:addOption(
-            checkLabel("Window"),
+            checkLabel("Window", player),
             worldobjects,
             onCheckTeethAtWindow,
             player,

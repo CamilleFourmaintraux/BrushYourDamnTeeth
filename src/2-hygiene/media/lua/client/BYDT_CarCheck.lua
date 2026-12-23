@@ -5,5 +5,5 @@ Events.OnFillWorldObjectContextMenu.Add(function(playerNum, context, worldobject
     if test then return end
     local player = getSpecificPlayer(playerNum)
     if not player or not player:getVehicle() then return end
-    context:addOption(BYDT.CheckTeeth.label("Car"), player, BYDT.CheckTeeth.queue)
+    context:addOption(BYDT.CheckTeeth.label("Car", player), player, BYDT.CheckTeeth.queue)
 end)

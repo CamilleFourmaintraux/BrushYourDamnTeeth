@@ -86,7 +86,7 @@ local function onFillInventoryMenu(playerNum, context, items)
     if not paste then return end
 
     local brush = BYDT.Core.findToothbrush(player, paste:getContainer())
-    local label = getText(brush and "ContextMenu_BYDT_BrushTeeth" or "ContextMenu_BYDT_BrushTeethFinger")
+    local label = BYDT.Core.text(player, brush and "ContextMenu_BYDT_BrushTeeth" or "ContextMenu_BYDT_BrushTeethFinger")
     if Homemade.hasWater(player) then
         local option = context:addOption(label, player, BYDT.Brush.queue, brush, paste)
         setTooltip(option, label, getText("Tooltip_BYDT_HomemadePaste") .. " <LINE> "

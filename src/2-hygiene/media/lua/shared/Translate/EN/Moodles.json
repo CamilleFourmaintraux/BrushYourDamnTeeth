@@ -34,5 +34,13 @@
   "Moodles_BYDT_PhantomPain_desc_lvl1": "A faint ache where a tooth used to be. Nothing to treat, it will pass.",
   "Moodles_BYDT_PhantomPain_desc_lvl2": "A nagging ache in the gaps. It will pass. Painkillers help.",
   "Moodles_BYDT_PhantomPain_desc_lvl3": "Throbbing pain where teeth should be. It will pass, but not soon. Painkillers help.",
-  "Moodles_BYDT_PhantomPain_desc_lvl4": "As if every lost tooth were screaming at once. Painkillers help until it fades."
+  "Moodles_BYDT_PhantomPain_desc_lvl4": "As if every lost tooth were screaming at once. Painkillers help until it fades.",
+  "Moodles_BYDT_lvl1Mouth": "Bad Breath",
+  "Moodles_BYDT_lvl2Mouth": "Dirty Mouth",
+  "Moodles_BYDT_lvl3Mouth": "Grimy Mouth",
+  "Moodles_BYDT_lvl4Mouth": "Filthy Mouth",
+  "Moodles_BYDT_desc_lvl1Mouth": "Your mouth could use a clean. Nothing serious yet, but your breath has turned.",
+  "Moodles_BYDT_desc_lvl2Mouth": "Your mouth feels unclean. Cleaning it would fix it.",
+  "Moodles_BYDT_desc_lvl3Mouth": "Your gums are coated and grimy. This is getting uncomfortable.",
+  "Moodles_BYDT_desc_lvl4Mouth": "Your mouth is in a disgusting state. You really need to clean it."
 }

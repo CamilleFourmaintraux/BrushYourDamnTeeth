@@ -313,4 +313,17 @@ do
     check(string.find(lastNote() or "", "^UI_BYDT_Fill_") ~= nil, "fill message: " .. tostring(lastNote()))
 end
 
+-- ------------------------------------------------------------ no teeth left
+do
+    local p = newPlayer()
+    local d = S.ensure(p)
+    d.teethPulled, d.dentalHygiene = C.totalTeeth, 0.5
+    local pick = newPlayer_give(p, "Toothpick", { cond = 100, condMax = 100 })
+    local floss = newPlayer_give(p, "HomemadeDentalFloss")
+    S.pick(p, { item = pick.id })
+    S.floss(p, { floss = floss.id })
+    check(d.dentalHygiene == 0.5 and #p.items == 2 and floss:getCurrentUses() == 1000,
+          "no teeth: toothpicks and floss do nothing and aren't used")
+end
+
 if failures == 0 then print("base: all checks passed") else print("base: " .. failures .. " failure(s)"); os.exit(1) end

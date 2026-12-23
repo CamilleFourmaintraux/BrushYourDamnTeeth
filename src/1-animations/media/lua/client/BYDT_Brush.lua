@@ -62,7 +62,7 @@ local function onFillInventoryMenu(playerNum, context, items)
     local player = getSpecificPlayer(playerNum)
     if not player then return end
 
-    local label = getText("ContextMenu_BYDT_BrushTeeth")
+    local label = BYDT.Core.text(player, "ContextMenu_BYDT_BrushTeeth")
 
     local brush = BYDT.Core.pickItem(items, BYDT.Core.isToothbrush)
     if brush then
@@ -72,14 +72,14 @@ local function onFillInventoryMenu(playerNum, context, items)
             BYDT.fire("brushOption", player, option, label)
         elseif BYDT.Core.NO_TOOTHPASTE then
             local noPaste = BYDT.Core.NO_TOOTHPASTE
-            local noPasteLabel = getText(noPaste.label)
+            local noPasteLabel = BYDT.Core.text(player, noPaste.label)
             local option = context:addOption(noPasteLabel, player, onBrush, brush, nil)
             setTooltip(option, noPasteLabel, getText(noPaste.tooltip))
             BYDT.fire("brushOption", player, option, noPasteLabel)
         else
             local option = context:addOption(label, nil, nil)
             option.notAvailable = true
-            setTooltip(option, label, getText("Tooltip_BYDT_NeedToothpaste"))
+            setTooltip(option, label, BYDT.Core.text(player, "Tooltip_BYDT_NeedToothpaste"))
         end
         return
     end
@@ -92,7 +92,7 @@ local function onFillInventoryMenu(playerNum, context, items)
         local option = context:addOption(label, player, onBrush, brush, paste)
         BYDT.fire("brushOption", player, option, label)
     else
-        local fingerLabel = getText("ContextMenu_BYDT_BrushTeethFinger")
+        local fingerLabel = BYDT.Core.text(player, "ContextMenu_BYDT_BrushTeethFinger")
         local option = context:addOption(fingerLabel, player, onBrush, nil, paste)
         setTooltip(option, fingerLabel, getText("Tooltip_BYDT_NoBrushFinger"))
         BYDT.fire("brushOption", player, option, fingerLabel)

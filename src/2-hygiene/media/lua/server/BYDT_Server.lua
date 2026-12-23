@@ -394,7 +394,7 @@ end
 function S.floss(player, args)
     local d = S.ensure(player)
     local floss = S.findItem(player, args.floss)
-    if not floss then return end
+    if not floss or R.allTeethLost(d) then return end
     local def = C.flossDef(floss:getType())
     local value = R.flossWith(d, now(), def.gain)
     S.useDrainable(floss, def.uses)

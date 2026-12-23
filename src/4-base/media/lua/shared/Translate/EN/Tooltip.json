@@ -13,5 +13,6 @@
   "Tooltip_BYDT_MouthwashDayFull": "You've already rinsed enough for your hygiene today.",
   "Tooltip_BYDT_MouthwashHelps": "Mouth infection: this rinse helps it heal.",
   "Tooltip_BYDT_MouthwashTooSoon": "Mouth infection: too soon after the last rinse, it will help again in %1 h.",
-  "Tooltip_BYDT_MouthwashHygiene": "Dental hygiene: %1%%"
+  "Tooltip_BYDT_MouthwashHygiene": "Dental hygiene: %1%%",
+  "Tooltip_BYDT_NoTeethToPick": "No teeth left to pick."
 }

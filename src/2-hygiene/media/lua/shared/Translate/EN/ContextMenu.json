@@ -18,5 +18,13 @@
   "ContextMenu_BYDT_LethalFast": "Lethal Infection, Fast (dies in minutes; again to stop)",
   "ContextMenu_BYDT_TreatOther": "Treat %1's Teeth",
   "ContextMenu_BYDT_ScrapeOther": "Scrape Tooth",
-  "ContextMenu_BYDT_ExtractOther": "Extract Tooth"
+  "ContextMenu_BYDT_ExtractOther": "Extract Tooth",
+  "ContextMenu_BYDT_CleanMouth": "Clean Mouth",
+  "ContextMenu_BYDT_CleanMouthFinger": "Clean Mouth (with finger)",
+  "ContextMenu_BYDT_CleanMouthNoPaste": "Clean Mouth (no toothpaste)",
+  "ContextMenu_BYDT_CheckMouth": "Check Mouth",
+  "ContextMenu_BYDT_CheckMouthMirror": "Check mouth in the mirror",
+  "ContextMenu_BYDT_CheckMouthWindow": "Check mouth in the window's reflection",
+  "ContextMenu_BYDT_CheckMouthCar": "Check mouth in the car's mirror",
+  "ContextMenu_BYDT_CheckMouthCarWindow": "Check mouth in the car window's reflection"
 }

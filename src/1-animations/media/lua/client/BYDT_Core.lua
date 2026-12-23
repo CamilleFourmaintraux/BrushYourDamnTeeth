@@ -26,6 +26,18 @@ function BYDT.fire(event, ...)
     end
 end
 
+-- ======================= NO TEETH LEFT ===========================
+-- A layer that counts teeth sets BYDT.Core.isToothless(player) and fills MOUTH_TEXTS
+-- (text key -> the same text about the mouth); menus then say "Clean Mouth" and so on.
+BYDT.Core.MOUTH_TEXTS = BYDT.Core.MOUTH_TEXTS or {}
+function BYDT.Core.text(player, key, ...)
+    local toothless = BYDT.Core.isToothless
+    if player and toothless and BYDT.Core.MOUTH_TEXTS[key] and toothless(player) then
+        key = BYDT.Core.MOUTH_TEXTS[key]
+    end
+    return getText(key, ...)
+end
+
 -- =========================== SANDBOX =============================
 function BYDT.sandbox(key, default)
     local vars = SandboxVars and SandboxVars.BYDT

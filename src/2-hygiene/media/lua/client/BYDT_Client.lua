@@ -308,7 +308,7 @@ BYDT.on("brushOption", function(player, option, label)
     local text = Client.valueText(value, state.lastBrushDoneTime, C.brushRecoveryHours)
     if value <= 0 and R.brushesCounted(state) >= C.rewardedBrushesPerDay - 0.005 then
         text = " " .. Client.valueColor(0) .. " " .. getText("Tooltip_BYDT_Efficiency", 0)
-               .. " <LINE> <RGB:1,1,1> " .. getText("Tooltip_BYDT_DayFull")
+               .. " <LINE> <RGB:1,1,1> " .. BYDT.Core.text(player, "Tooltip_BYDT_DayFull")
     elseif value > 0 then
         text = text .. Client.mealText(state)
     end
@@ -317,6 +317,11 @@ end)
 
 BYDT.on("flossOption", function(player, option, label)
     local state = Client.state(player)
+    if R.allTeethLost(state) then
+        option.notAvailable = true
+        addTooltipText(option, label, getText("Tooltip_BYDT_NoTeethToFloss"))
+        return
+    end
     local value = R.flossValue(state, now())
     local text = Client.valueText(value, state.lastFlossTime, C.flossRecoveryHours)
     if value > 0 then text = text .. Client.mealText(state) end
@@ -354,6 +359,20 @@ local function onFillInventoryMenu(playerNum, context, items)
     end
 end
 Events.OnFillInventoryObjectContextMenu.Add(onFillInventoryMenu)
+
+-- With no teeth left, menus and tooltips speak of the mouth.
+function BYDT.Core.isToothless(player) return R.allTeethLost(Client.state(player)) end
+local MOUTH = BYDT.Core.MOUTH_TEXTS
+MOUTH.ContextMenu_BYDT_BrushTeeth = "ContextMenu_BYDT_CleanMouth"
+MOUTH.ContextMenu_BYDT_BrushTeethFinger = "ContextMenu_BYDT_CleanMouthFinger"
+MOUTH.ContextMenu_BYDT_BrushTeethNoPaste = "ContextMenu_BYDT_CleanMouthNoPaste"
+MOUTH.ContextMenu_BYDT_CheckTeeth = "ContextMenu_BYDT_CheckMouth"
+MOUTH.ContextMenu_BYDT_CheckTeethMirror = "ContextMenu_BYDT_CheckMouthMirror"
+MOUTH.ContextMenu_BYDT_CheckTeethWindow = "ContextMenu_BYDT_CheckMouthWindow"
+MOUTH.ContextMenu_BYDT_CheckTeethCar = "ContextMenu_BYDT_CheckMouthCar"
+MOUTH.ContextMenu_BYDT_CheckTeethCarWindow = "ContextMenu_BYDT_CheckMouthCarWindow"
+MOUTH.Tooltip_BYDT_NeedToothpaste = "Tooltip_BYDT_NeedToothpasteMouth"
+MOUTH.Tooltip_BYDT_DayFull = "Tooltip_BYDT_DayFullMouth"
 
 -- Toothpaste runs out for good in this edition: a toothbrush alone still works, less well.
 BYDT.Core.NO_TOOTHPASTE = {
