@@ -35,6 +35,8 @@
   "Sandbox_BYDT_WaterPerBrushML_tooltip": "Milliliter Wasser, die pro Putzvorgang beim Nachspülen verbraucht werden.",
   "Sandbox_BYDT_AllowTaintedWater": "Verunreinigtes Wasser zum Spülen erlauben",
   "Sandbox_BYDT_AllowTaintedWater_tooltip": "Wenn aktiviert, zählt verunreinigtes Wasser für den Spülbonus, einschließlich Pfützen, Seen und Flüssen. Wenn deaktiviert, zählen nur saubere Quellen (Waschbecken, Brunnen, Wasserhähne).",
+  "Sandbox_BYDT_ToothpasteSubstitutesEnabled": "Direkt mit Natron, Salz, Kohle oder Minze putzen",
+  "Sandbox_BYDT_ToothpasteSubstitutesEnabled_tooltip": "Wenn aktiviert, können Natron, Salz, Kohle und Minzblätter Zahnpasta ersetzen, wenn Wasser in der Nähe ist. Ein Notbehelf, wenn keine Zahnpasta mehr da ist.",
   "Sandbox_BYDT_StartingTeethPulled": "Bereits fehlende Zähne zu Beginn",
   "Sandbox_BYDT_StartingTeethPulled_tooltip": "Wie viele Zähne dein Charakter zu Beginn eines neuen Spiels bereits verloren hat. Begrenzt auf die maximale Anzahl an Zähnen, die verloren gehen können. Beeinflusst Phantomschmerzen und den zahnlosen Zustand.",
   "Sandbox_BYDT_MirrorProcMultiplier": "Multiplikator Weltbeute Spiegel",

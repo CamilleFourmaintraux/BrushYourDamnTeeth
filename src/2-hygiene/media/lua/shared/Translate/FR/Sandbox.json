@@ -35,6 +35,8 @@
   "Sandbox_BYDT_WaterPerBrushML_tooltip": "Millilitres d'eau consommés par brossage pour le rinçage.",
   "Sandbox_BYDT_AllowTaintedWater": "Autoriser l'eau contaminée pour le rinçage",
   "Sandbox_BYDT_AllowTaintedWater_tooltip": "Si activé, l'eau contaminée compte pour le bonus de rinçage, y compris les flaques, lacs et rivières. Si désactivé, seules les sources propres (éviers, puits, robinets) comptent.",
+  "Sandbox_BYDT_ToothpasteSubstitutesEnabled": "Se brosser directement avec du bicarbonate, du sel, du charbon ou de la menthe",
+  "Sandbox_BYDT_ToothpasteSubstitutesEnabled_tooltip": "Si activé, le bicarbonate, le sel, le charbon et les feuilles de menthe peuvent remplacer le dentifrice, avec de l'eau à proximité. Une solution de secours quand il n'y a plus de dentifrice.",
   "Sandbox_BYDT_StartingTeethPulled": "Dents déjà manquantes au départ",
   "Sandbox_BYDT_StartingTeethPulled_tooltip": "Combien de dents votre personnage a déjà perdues au début d'une nouvelle partie. Limité au nombre maximal de dents pouvant être perdues. Influe sur la douleur fantôme et l'état édenté.",
   "Sandbox_BYDT_MirrorProcMultiplier": "Multiplicateur de butin : miroir",

@@ -11,4 +11,6 @@ Added
 - When you carry several, the best toothbrush and toothpaste are used first: store-bought, then homemade, then makeshift.
 - Homemade toothpaste can be found in bathrooms.
 - Saves from the old Classic Variants keep their makeshift and homemade items.
+- Brushing straight from baking soda, salt, charcoal or mint can be turned off in Sandbox.
+- In English, French, German, Italian, Portuguese, Brazilian Portuguese, Russian and Spanish.
 [ ------ ]

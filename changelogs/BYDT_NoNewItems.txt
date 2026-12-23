@@ -45,3 +45,10 @@ Fairer cavities
 - The tooth-scraping sound is very quiet, quieter than the toothbrush, and only heard right next to you.
 - Debug menu (debug mode or admins): right-click a player, yourself included, to change their dental state.
 [ ------ ]
+
+[ 12/23/26 v1.0.1 ]
+Added
+- Sandbox: brushing straight from baking soda, salt, charcoal or mint can be turned off (on by default).
+Changed
+- Marked as incompatible with the new Brush Your Damn Teeth - Extended (enable only one version).
+[ ------ ]

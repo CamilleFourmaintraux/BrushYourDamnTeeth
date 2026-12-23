@@ -3,7 +3,7 @@
     "BYDT_AnimationsOnly": {
       "name": "Brush Your Damn Teeth - Animations Only",
       "description": "Roleplay animations for brushing, flossing and checking your teeth. No gameplay impact, no new items, nothing is used up.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "layers": [
         "1-animations"
       ],
@@ -20,7 +20,7 @@
     "BYDT_NoNewItems": {
       "name": "Brush Your Damn Teeth - No New Items",
       "description": "Dental hygiene with only vanilla items: brush and floss to keep your teeth healthy, or deal with cavities, mouth infections and pulling your own teeth. Requires MoodleFramework.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "layers": [
         "1-animations",
         "2-hygiene"

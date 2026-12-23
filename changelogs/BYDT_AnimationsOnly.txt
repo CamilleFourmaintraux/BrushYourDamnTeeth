@@ -15,3 +15,8 @@ Added
 - In English, French, German, Italian, Portuguese, Brazilian Portuguese, Russian and Spanish.
 - Mod Options to turn the brushing sound off (toothbrush and finger). Flossing is silent.
 [ ------ ]
+
+[ 12/23/26 v1.0.1 ]
+Changed
+- Marked as incompatible with the new Brush Your Damn Teeth - Extended (enable only one version).
+[ ------ ]

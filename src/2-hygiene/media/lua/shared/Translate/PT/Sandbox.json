@@ -35,6 +35,8 @@
   "Sandbox_BYDT_WaterPerBrushML_tooltip": "Mililitros de água gastos por escovagem ao bochechar.",
   "Sandbox_BYDT_AllowTaintedWater": "Permitir água contaminada para bochechar",
   "Sandbox_BYDT_AllowTaintedWater_tooltip": "Se ativado, a água contaminada conta para o bónus de bochecho, incluindo poças, lagos e rios. Se desativado, só contam as fontes limpas (lavatórios, poços, torneiras).",
+  "Sandbox_BYDT_ToothpasteSubstitutesEnabled": "Escovar diretamente com bicarbonato, sal, carvão ou hortelã",
+  "Sandbox_BYDT_ToothpasteSubstitutesEnabled_tooltip": "Se ativado, o bicarbonato, o sal, o carvão e as folhas de hortelã podem substituir a pasta de dentes, com água por perto. Um recurso para quando já não há pasta.",
   "Sandbox_BYDT_StartingTeethPulled": "Dentes já em falta no início",
   "Sandbox_BYDT_StartingTeethPulled_tooltip": "Quantos dentes a tua personagem já perdeu ao começar um novo jogo. Limitado ao máximo de dentes que podem ser perdidos. Afeta a dor fantasma e o estado desdentado.",
   "Sandbox_BYDT_MirrorProcMultiplier": "Multiplicador de saque: espelho",

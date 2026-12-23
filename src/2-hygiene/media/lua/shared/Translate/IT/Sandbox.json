@@ -35,6 +35,8 @@
   "Sandbox_BYDT_WaterPerBrushML_tooltip": "Millilitri d'acqua consumati a ogni lavaggio dei denti quando ti sciacqui.",
   "Sandbox_BYDT_AllowTaintedWater": "Consenti acqua contaminata per il risciacquo",
   "Sandbox_BYDT_AllowTaintedWater_tooltip": "Se attivo, l'acqua contaminata conta per il bonus del risciacquo, comprese pozzanghere, laghi e fiumi. Se disattivo, contano solo le fonti pulite (lavandini, pozzi, rubinetti).",
+  "Sandbox_BYDT_ToothpasteSubstitutesEnabled": "Lavarsi i denti direttamente con bicarbonato, sale, carbone o menta",
+  "Sandbox_BYDT_ToothpasteSubstitutesEnabled_tooltip": "Se attivo, bicarbonato, sale, carbone e foglie di menta possono sostituire il dentifricio, con acqua vicina. Un ripiego quando il dentifricio è finito.",
   "Sandbox_BYDT_StartingTeethPulled": "Denti già mancanti all'inizio",
   "Sandbox_BYDT_StartingTeethPulled_tooltip": "Quanti denti ha già perso il tuo personaggio all'inizio di una nuova partita. Limitato al numero massimo di denti che si possono perdere. Influisce sul dolore fantasma e sullo stato senza denti.",
   "Sandbox_BYDT_MirrorProcMultiplier": "Moltiplicatore bottino nel mondo: specchio",

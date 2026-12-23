@@ -35,6 +35,8 @@
   "Sandbox_BYDT_WaterPerBrushML_tooltip": "Mililitros de agua gastados por cepillado al enjuagarse.",
   "Sandbox_BYDT_AllowTaintedWater": "Permitir agua contaminada para enjuagarse",
   "Sandbox_BYDT_AllowTaintedWater_tooltip": "Si está activado, el agua contaminada cuenta para la bonificación por enjuague, incluidos charcos, lagos y ríos. Si está desactivado, solo cuentan las fuentes limpias (lavabos, pozos, grifos).",
+  "Sandbox_BYDT_ToothpasteSubstitutesEnabled": "Cepillarse directamente con bicarbonato, sal, carbón o menta",
+  "Sandbox_BYDT_ToothpasteSubstitutesEnabled_tooltip": "Si está activado, el bicarbonato, la sal, el carbón y las hojas de menta pueden sustituir a la pasta de dientes, con agua cerca. Un recurso para cuando ya no queda pasta.",
   "Sandbox_BYDT_StartingTeethPulled": "Dientes que ya faltan al empezar",
   "Sandbox_BYDT_StartingTeethPulled_tooltip": "Cuántos dientes ha perdido ya tu personaje al empezar una partida nueva. Se limita al máximo de dientes que se pueden perder. Afecta al dolor fantasma y al estado de no tener dientes.",
   "Sandbox_BYDT_MirrorProcMultiplier": "Multiplicador de botín de espejos en el mundo",

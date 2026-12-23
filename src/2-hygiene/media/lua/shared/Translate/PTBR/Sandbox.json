@@ -35,6 +35,8 @@
   "Sandbox_BYDT_WaterPerBrushML_tooltip": "Mililitros de água gastos por escovação ao enxaguar.",
   "Sandbox_BYDT_AllowTaintedWater": "Permitir água contaminada para enxaguar",
   "Sandbox_BYDT_AllowTaintedWater_tooltip": "Se ativado, água contaminada conta para o bônus de enxágue, incluindo poças, lagos e rios. Se desativado, só fontes limpas (pias, poços, torneiras) contam.",
+  "Sandbox_BYDT_ToothpasteSubstitutesEnabled": "Escovar direto com bicarbonato, sal, carvão ou hortelã",
+  "Sandbox_BYDT_ToothpasteSubstitutesEnabled_tooltip": "Se ativado, bicarbonato, sal, carvão e folhas de hortelã podem substituir o creme dental, com água por perto. Um quebra-galho quando o creme dental acaba.",
   "Sandbox_BYDT_StartingTeethPulled": "Dentes já ausentes no início",
   "Sandbox_BYDT_StartingTeethPulled_tooltip": "Quantos dentes seu personagem já perdeu no início de um novo jogo. Limitado ao máximo de dentes que podem ser perdidos. Afeta a dor fantasma e o estado banguela.",
   "Sandbox_BYDT_MirrorProcMultiplier": "Multiplicador de saque do espelho no mundo",
