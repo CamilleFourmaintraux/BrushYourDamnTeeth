@@ -1,0 +1,147 @@
+option BYDT.RestrictFurCollectToPigs
+{
+    type = boolean,
+    default = false,
+    page = BYDT_General,
+    translation = BYDT_RestrictFurCollectToPigs,
+}
+
+option BYDT.FurStressPerCollect
+{
+    type = double,
+    min = 0.0,
+    max = 100.0,
+    default = 10.0,
+    page = BYDT_General,
+    translation = BYDT_FurStressPerCollect,
+}
+
+option BYDT.HomemadeToothbrushCondition
+{
+    type = integer,
+    min = 1,
+    max = 1000,
+    default = 40,
+    page = BYDT_Durability,
+    translation = BYDT_HomemadeToothbrushCondition,
+}
+
+option BYDT.MakeshiftToothbrushCondition
+{
+    type = integer,
+    min = 1,
+    max = 1000,
+    default = 20,
+    page = BYDT_Durability,
+    translation = BYDT_MakeshiftToothbrushCondition,
+}
+
+option BYDT.HomemadeToothpasteUses
+{
+    type = integer,
+    min = 1,
+    max = 1000,
+    default = 60,
+    page = BYDT_Durability,
+    translation = BYDT_HomemadeToothpasteUses,
+}
+
+option BYDT.MakeshiftToothpasteUses
+{
+    type = integer,
+    min = 1,
+    max = 1000,
+    default = 30,
+    page = BYDT_Durability,
+    translation = BYDT_MakeshiftToothpasteUses,
+}
+
+option BYDT.HomemadeToothbrushEfficiency
+{
+    type = double,
+    min = 0.0,
+    max = 2.0,
+    default = 0.90,
+    page = BYDT_Efficiency,
+    translation = BYDT_HomemadeToothbrushEfficiency,
+}
+
+option BYDT.MakeshiftToothbrushEfficiency
+{
+    type = double,
+    min = 0.0,
+    max = 2.0,
+    default = 0.70,
+    page = BYDT_Efficiency,
+    translation = BYDT_MakeshiftToothbrushEfficiency,
+}
+
+option BYDT.HomemadeToothpasteEfficiency
+{
+    type = double,
+    min = 0.0,
+    max = 2.0,
+    default = 0.95,
+    page = BYDT_Efficiency,
+    translation = BYDT_HomemadeToothpasteEfficiency,
+}
+
+option BYDT.MakeshiftToothpasteEfficiency
+{
+    type = double,
+    min = 0.0,
+    max = 2.0,
+    default = 0.85,
+    page = BYDT_Efficiency,
+    translation = BYDT_MakeshiftToothpasteEfficiency,
+}
+
+option BYDT.CollectFurActionTime
+{
+    type = integer,
+    min = 10,
+    max = 2000,
+    default = 120,
+    page = BYDT_ActionTime,
+    translation = BYDT_CollectFurActionTime,
+}
+
+option BYDT.HomemadeToothpasteProcChance
+{
+    type = double,
+    min = 0.0,
+    max = 100.0,
+    default = 0.6,
+    page = BYDT_Distribution,
+    translation = BYDT_HomemadeToothpasteProcChance,
+}
+
+option BYDT.HomemadeToothbrushProcChance
+{
+    type = double,
+    min = 0.0,
+    max = 100.0,
+    default = 0.0,
+    page = BYDT_Distribution,
+    translation = BYDT_HomemadeToothbrushProcChance,
+}
+
+option BYDT.MakeshiftToothpasteProcChance
+{
+    type = double,
+    min = 0.0,
+    max = 100.0,
+    default = 0.0,
+    page = BYDT_Distribution,
+    translation = BYDT_MakeshiftToothpasteProcChance,
+}
+
+option BYDT.MakeshiftToothbrushProcChance
+{
+    type = double,
+    min = 0.0,
+    max = 100.0,
+    default = 0.0,
+    page = BYDT_Distribution,
+    translation = BYDT_MakeshiftToothbrushProcChance,
+}

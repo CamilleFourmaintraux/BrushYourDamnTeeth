@@ -13,7 +13,8 @@
         "BrushYourDamnTeethExperimental",
         "BYDTLight_AnimationsOnly",
         "BYDTLight_Variants",
-        "BYDT_NoNewItems"
+        "BYDT_NoNewItems",
+        "BYDT_Extended"
       ]
     },
     "BYDT_NoNewItems": {
@@ -32,7 +33,29 @@
         "BrushYourDamnTeethExperimental",
         "BYDTLight_AnimationsOnly",
         "BYDTLight_Variants",
-        "BYDT_AnimationsOnly"
+        "BYDT_AnimationsOnly",
+        "BYDT_Extended"
+      ]
+    },
+    "BYDT_Extended": {
+      "name": "Brush Your Damn Teeth - Extended",
+      "description": "Everything in No New Items, plus makeshift and homemade toothbrushes and toothpastes you can craft, and fur collected from animals. Requires MoodleFramework.",
+      "version": "1.0.0",
+      "layers": [
+        "1-animations",
+        "2-hygiene",
+        "3-extended"
+      ],
+      "require": [
+        "MoodleFramework"
+      ],
+      "incompatible": [
+        "BrushYourDamnTeeth",
+        "BrushYourDamnTeethExperimental",
+        "BYDTLight_AnimationsOnly",
+        "BYDTLight_Variants",
+        "BYDT_AnimationsOnly",
+        "BYDT_NoNewItems"
       ]
     }
   },
@@ -42,6 +65,9 @@
     ],
     "BrushYourDamnTeeth": [
       "BYDT_NoNewItems"
+    ],
+    "BrushYourDamnTeeth_Extended": [
+      "BYDT_Extended"
     ]
   }
 }

@@ -259,7 +259,7 @@ end
 
 function S.wearToothbrush(item)
     local maxCond = item:getConditionMax()
-    local step = maxCond / math.max(1, C.toothbrushUses)
+    local step = maxCond / math.max(1, C.toothbrushDef(item:getType()).uses)
     local cond = math.floor(item:getCondition() - step + 0.5)
     if cond <= 0 then
         removeItem(item)
@@ -352,7 +352,8 @@ function S.brush(player, args)
     local brush = S.findItem(player, args.brush)
     -- A toothbrush alone works too, less well.
     if not paste and not brush then return end
-    local homemade = paste and C.homemade[paste:getType()] or nil
+    local homemade = paste and C.substitute(paste:getType()) or nil
+    if paste and not homemade and C.homemade[paste:getType()] then return end -- substitutes off
 
     -- Homemade toothpaste can't be used dry: nothing happens without water.
     local hasWater = false
@@ -367,19 +368,19 @@ function S.brush(player, args)
     -- Water is a bonus with toothpaste: only used when the brush is worth something.
     local worth = R.brushValue(d, t)
     if worth > 0 and not homemade then hasWater = S.useWater(player) end
-    local brushEff = brush and C.efficiency.Toothbrush or C.efficiency.finger
+    local brushEff = brush and C.toothbrushDef(brush:getType()).efficiency or C.efficiency.finger
     local pasteEff = C.efficiency.noPaste
     if homemade then
         pasteEff = homemade.efficiency * C.homemadeEffMult
     elseif paste then
-        pasteEff = C.efficiency.Toothpaste
+        pasteEff = C.toothpasteDef(paste:getType()).efficiency
     end
     local value = R.brush(d, t, R.effectiveness(brushEff, pasteEff, hasWater))
     S.addXp(player, "brush", value)
     if homemade then
         S.useHomemade(paste, C.homemadeUses(homemade))
     elseif paste then
-        S.useDrainable(paste, C.toothpasteUses)
+        S.useDrainable(paste, C.toothpasteDef(paste:getType()).uses)
     end
     if brush then S.wearToothbrush(brush) end
 

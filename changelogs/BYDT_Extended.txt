@@ -1,0 +1,14 @@
+[ ALERT_CONFIG ]
+link1 = Workshop = https://steamcommunity.com/profiles/76561198166686168/myworkshopfiles/?appid=108600,
+[ ------ ]
+
+[ 12/23/26 v1.0.0 ]
+Added
+- First release of the Extended edition: everything in No New Items, plus crafted dental items.
+- Makeshift toothbrush (twigs, thread, ripped sheet; Carving 2) and homemade toothbrush (handle, thread, fur tuft; Carving 4).
+- Makeshift toothpaste (baking soda and water in a bowl; Cooking 3) and homemade toothpaste (baking soda, vegetable oil, a dried herb or charcoal; Cooking 5). Throw a bowl away to get the bowl back.
+- Collect Fur: right-click an animal (not birds) for a fur tuft. It stresses the animal a little.
+- When you carry several, the best toothbrush and toothpaste are used first: store-bought, then homemade, then makeshift.
+- Homemade toothpaste can be found in bathrooms.
+- Saves from the old Classic Variants keep their makeshift and homemade items.
+[ ------ ]

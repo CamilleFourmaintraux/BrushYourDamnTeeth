@@ -1,0 +1,8 @@
+version=1
+title=Brush Your Damn Teeth - Extended
+description=[h1]Brush Your Damn Teeth - Extended[/h1]
+description=(Draft, written in full before publishing.)
+description=
+description=Everything in Brush Your Damn Teeth - No New Items, plus makeshift and homemade toothbrushes and toothpastes, and fur collected from animals. Single player and multiplayer. Requires MoodleFramework.
+tags=Build 42;Realistic;Items
+visibility=private

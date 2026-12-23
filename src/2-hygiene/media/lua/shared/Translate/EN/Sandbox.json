@@ -35,6 +35,8 @@
   "Sandbox_BYDT_WaterPerBrushML_tooltip": "Millilitres of water drained per brushing when rinsing.",
   "Sandbox_BYDT_AllowTaintedWater": "Allow tainted water for rinsing",
   "Sandbox_BYDT_AllowTaintedWater_tooltip": "If on, tainted water counts for the rinse bonus, including puddles, lakes and rivers. If off, only clean sources (sinks, wells, taps) count.",
+  "Sandbox_BYDT_ToothpasteSubstitutesEnabled": "Brush straight from baking soda, salt, charcoal or mint",
+  "Sandbox_BYDT_ToothpasteSubstitutesEnabled_tooltip": "If on, baking soda, salt, charcoal and mint leaves can stand in for toothpaste, with water nearby. A fallback for when no toothpaste is left.",
   "Sandbox_BYDT_StartingTeethPulled": "Teeth already missing at start",
   "Sandbox_BYDT_StartingTeethPulled_tooltip": "How many teeth your character has already lost when a new game begins. Clamped to the maximum teeth that can be lost. Affects phantom pain and the toothless state.",
   "Sandbox_BYDT_MirrorProcMultiplier": "Mirror world loot multiplier",

@@ -46,6 +46,14 @@ option BYDT.AllowTaintedWater
     translation = BYDT_AllowTaintedWater,
 }
 
+option BYDT.ToothpasteSubstitutesEnabled
+{
+    type = boolean,
+    default = true,
+    page = BYDT_General,
+    translation = BYDT_ToothpasteSubstitutesEnabled,
+}
+
 option BYDT.WaterPerBrushML
 {
     type = integer,

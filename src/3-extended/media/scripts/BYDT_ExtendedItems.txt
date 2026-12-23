@@ -1,0 +1,100 @@
+module Base
+{
+    model BYDT_MakeshiftToothbrush
+    {
+        mesh = WorldItems/Toothbrush,
+        texture = BYDT_MakeshiftToothbrush,
+        scale = 0.6,
+    }
+
+    /* Shown in hand only while brushing (BYDT.Core.TOOTHBRUSH_HAND_MODELS). */
+    model BYDT_MakeshiftToothbrushHand
+    {
+        mesh = WorldItems/Toothbrush,
+        texture = BYDT_MakeshiftToothbrush,
+        scale = 0.6,
+        attachment Bip01_Prop1
+        {
+            offset = 0.01 0.04 0.02,
+            rotate = 72.0 0.0 0.0,
+            scale = 0.8,
+        }
+        attachment Bip01_Prop2
+        {
+            offset = -0.01 0.05 0.02,
+            rotate = 72.0 0.0 0.0,
+            scale = 0.8,
+        }
+    }
+
+    model BYDT_MakeshiftToothpaste
+    {
+        mesh = WorldItems/BowlRamen,
+        texture = BYDT_MakeshiftToothpaste,
+        scale = 0.4,
+    }
+
+    model BYDT_HomemadeToothpaste
+    {
+        mesh = WorldItems/BowlRamen,
+        texture = BYDT_HomemadeToothpaste,
+        scale = 0.4,
+    }
+
+    /* Same item ids as the old Classic Variants mod, so its saves keep their items.
+       Wear and uses come from the sandbox (see BYDT_ExtendedConfig.lua). */
+    item MakeshiftToothbrush
+    {
+        DisplayCategory      = Household,
+        ItemType             = base:normal,
+        Weight               = 0.1,
+        Icon                 = BYDT_MakeshiftToothbrush,
+        WorldStaticModel     = BYDT_MakeshiftToothbrush,
+        ConditionMax         = 60,
+        ConditionLowerChance = 0,
+    }
+
+    item HomemadeToothbrush
+    {
+        DisplayCategory      = Household,
+        ItemType             = base:normal,
+        Weight               = 0.1,
+        Icon                 = BYDT_MakeshiftToothbrush,
+        WorldStaticModel     = BYDT_MakeshiftToothbrush,
+        ConditionMax         = 60,
+        ConditionLowerChance = 0,
+    }
+
+    item MakeshiftToothpaste
+    {
+        DisplayCategory      = Household,
+        ItemType             = base:drainable,
+        Weight               = 0.3,
+        UseDelta             = 0.001,
+        UseWhileEquipped     = false,
+        cantBeConsolided     = true,
+        Icon                 = BYDT_MakeshiftToothpaste,
+        StaticModel          = BYDT_MakeshiftToothpaste,
+        WorldStaticModel     = BYDT_MakeshiftToothpaste,
+    }
+
+    item HomemadeToothpaste
+    {
+        DisplayCategory      = Household,
+        ItemType             = base:drainable,
+        Weight               = 0.3,
+        UseDelta             = 0.001,
+        UseWhileEquipped     = false,
+        cantBeConsolided     = true,
+        Icon                 = BYDT_HomemadeToothpaste,
+        StaticModel          = BYDT_HomemadeToothpaste,
+        WorldStaticModel     = BYDT_HomemadeToothpaste,
+    }
+
+    /* Fur tufts: a homemade toothbrush ingredient, not junk. */
+    item FurTuft_Black      { DisplayCategory = Material, }
+    item FurTuft_Browndark  { DisplayCategory = Material, }
+    item FurTuft_Grey       { DisplayCategory = Material, }
+    item FurTuft_Brownlight { DisplayCategory = Material, }
+    item FurTuft_White      { DisplayCategory = Material, }
+}

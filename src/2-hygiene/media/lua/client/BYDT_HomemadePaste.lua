@@ -49,7 +49,7 @@ function Homemade.hasWater(player)
 end
 
 function Homemade.isHomemade(item)
-    return item ~= nil and C.homemade[item:getType()] ~= nil
+    return item ~= nil and C.substitute(item:getType()) ~= nil
 end
 
 -- Brushes this item still gives, counted as the server uses it up.

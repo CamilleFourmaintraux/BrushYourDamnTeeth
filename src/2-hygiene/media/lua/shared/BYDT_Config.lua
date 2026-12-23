@@ -35,6 +35,24 @@ C.allowTaintedWater = false
 C.toothpasteUses = 100        -- brushes per tube
 C.toothbrushUses = 60         -- brushes before a toothbrush wears out
 
+-- Other toothbrush and toothpaste types, added by upper layers:
+-- [itemType] = { efficiency = 0..1, uses = brushes per item }.
+C.extraToothbrushes = {}
+C.extraToothpastes = {}
+
+-- Efficiency and uses of a toothbrush or toothpaste type.
+function C.toothbrushDef(itemType)
+    return C.extraToothbrushes[itemType]
+        or { efficiency = C.efficiency.Toothbrush, uses = C.toothbrushUses }
+end
+function C.toothpasteDef(itemType)
+    return C.extraToothpastes[itemType]
+        or { efficiency = C.efficiency.Toothpaste, uses = C.toothpasteUses }
+end
+
+-- Functions run at the end of C.load(sv), for upper layers' own options.
+C.loaders = {}
+
 -- Homemade toothpaste from vanilla items, so brushing never depends on finding
 -- toothpaste. Water is required (not a bonus) and always used. Efficiency stands in
 -- for the toothpaste's; uses = brushes per item. Each brush visibly uses some of it:
@@ -54,6 +72,14 @@ function C.homemadeUses(def)
 end
 C.homemadeEffMult = 1.0
 C.homemadeUsesMult = 1.0
+-- Sandbox switch: brushing straight from these items (on by default).
+C.substitutesEnabled = true
+
+-- The substitute definition of an item type, nil if not one (or switched off).
+function C.substitute(itemType)
+    if not C.substitutesEnabled then return nil end
+    return C.homemade[itemType]
+end
 
 -- Daily rating: enough brushes make a good day; good days in a row raise hygiene.
 C.dayStartHour = 4           -- when a dental day ends (the game's own day turns at 7:00)
@@ -262,6 +288,7 @@ function C.load()
     C.toothbrushUses = math.max(1, num("ToothbrushCondition", C.toothbrushUses))
     C.homemadeEffMult = num("ToothpasteSubstituteEfficiency", C.homemadeEffMult)
     C.homemadeUsesMult = math.max(0.05, num("ToothpasteSubstituteUses", C.homemadeUsesMult))
+    C.substitutesEnabled = bool("ToothpasteSubstitutesEnabled", C.substitutesEnabled)
 
     C.brushesToAvoidDecline = num("MinBrushesForGoodDay", C.brushesToAvoidDecline)
     C.rewardedBrushesPerDay = num("DailyBrushBonusLimit", C.rewardedBrushesPerDay)
@@ -338,6 +365,8 @@ function C.load()
     ops.firstAidRec.extract = num("OpExtractFirstAidRec", ops.firstAidRec.extract)
     ops.time.scrape = num("OpScrapeActionTime", ops.time.scrape)
     ops.time.extract = num("OpExtractActionTime", ops.time.extract)
+
+    for _, loader in ipairs(C.loaders) do loader(sv, num, bool) end
 end
 
 C.load()

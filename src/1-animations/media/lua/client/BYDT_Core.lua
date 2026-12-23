@@ -40,6 +40,10 @@ BYDT.Core.TOOTHBRUSH_TYPES = { Toothbrush = true }
 BYDT.Core.TOOTHPASTE_TYPES = { Toothpaste = true }
 BYDT.Core.FLOSS_TYPES      = { DentalFloss = true }
 
+-- When several types are found, the highest priority is picked (default 0), so
+-- an upper layer can prefer store toothpaste over homemade, and so on.
+BYDT.Core.ITEM_PRIORITY = {}
+
 -- Set to true by an upper layer whose character says what they see while checking
 -- their teeth: see BYDT_CheckTeethAction:speak(). false here: a fixed duration.
 BYDT.Core.CHECK_TEETH_SPEAKS = false
@@ -63,17 +67,26 @@ function BYDT.Core.isFloss(item)
     return item ~= nil and BYDT.Core.FLOSS_TYPES[item:getType()] == true
 end
 
+-- The inventory first, then extraContainer; in each, the type with the highest
+-- BYDT.Core.ITEM_PRIORITY.
+local function bestIn(container, types)
+    local best, bestPrio = nil, nil
+    for itemType in pairs(types) do
+        local item = container:getFirstTypeRecurse(itemType)
+        if item then
+            local prio = BYDT.Core.ITEM_PRIORITY[itemType] or 0
+            if not best or prio > bestPrio then best, bestPrio = item, prio end
+        end
+    end
+    return best
+end
+
 local function findFirst(types, player, extraContainer)
     local inv = player:getInventory()
-    for itemType in pairs(types) do
-        local item = inv:getFirstTypeRecurse(itemType)
-        if item then return item end
-    end
+    local item = bestIn(inv, types)
+    if item then return item end
     if extraContainer and extraContainer ~= inv then
-        for itemType in pairs(types) do
-            local item = extraContainer:getFirstTypeRecurse(itemType)
-            if item then return item end
-        end
+        return bestIn(extraContainer, types)
     end
     return nil
 end

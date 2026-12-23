@@ -1,0 +1,102 @@
+module Base
+{
+    /* Toothbrushes (Carving) */
+    craftRecipe BYDT_MakeMakeshiftToothbrush
+    {
+        time = 150,
+        Tags = InHandCraft,
+        category = Carving,
+        xpAward = Carving:5,
+        SkillRequired = Carving:2,
+        inputs
+        {
+            item 1 tags[base:sharpknife] mode:keep flags[IsNotDull;MayDegradeLight],
+            item 1 [Base.Twigs],
+            item 1 tags[base:thread;base:twine],
+            item 1 [Base.RippedSheets],
+        }
+        outputs
+        {
+            item 1 Base.MakeshiftToothbrush,
+        }
+    }
+
+    craftRecipe BYDT_MakeHomemadeToothbrush
+    {
+        time = 200,
+        Tags = InHandCraft,
+        category = Carving,
+        xpAward = Carving:10,
+        SkillRequired = Carving:4,
+        inputs
+        {
+            item 1 tags[base:sharpknife] mode:keep flags[IsNotDull;MayDegradeLight],
+            item 1 [Base.Handle],
+            item 1 tags[base:thread;base:twine],
+            item 1 [Base.FurTuft_Black;Base.FurTuft_Browndark;Base.FurTuft_Grey;Base.FurTuft_Brownlight;Base.FurTuft_White],
+        }
+        outputs
+        {
+            item 1 Base.HomemadeToothbrush,
+        }
+    }
+
+    /* Toothpastes (Cooking) */
+    craftRecipe BYDT_MakeMakeshiftToothpaste
+    {
+        timedAction = MixingBowl,
+        time = 75,
+        Tags = AnySurfaceCraft;Cooking,
+        category = Cooking,
+        xpAward = Cooking:5,
+        SkillRequired = Cooking:3,
+        inputs
+        {
+            item 1 [Base.Bowl;Base.ClayBowl] mode:destroy flags[IsFull;ItemCount],
+            -fluid 0.3 categories[Water] mode:mixture,
+            item 1 [Base.BakingSoda],
+            item 1 tags[base:fork;base:mixingutensil;base:spoon] mode:keep flags[MayDegradeVeryLight],
+        }
+        outputs
+        {
+            item 1 Base.MakeshiftToothpaste,
+        }
+    }
+
+    craftRecipe BYDT_MakeHomemadeToothpaste
+    {
+        timedAction = MixingBowl,
+        time = 150,
+        Tags = AnySurfaceCraft;Cooking,
+        category = Cooking,
+        xpAward = Cooking:10,
+        SkillRequired = Cooking:5,
+        inputs
+        {
+            item 1 [Base.Bowl;Base.ClayBowl] mode:destroy flags[IsEmpty;ItemCount],
+            item 1 [Base.BakingSoda],
+            item 1 [Base.OilVegetable],
+            item 1 [Base.MintHerbDried;Base.SageDried;Base.BlackSageDried;Base.ThymeDried;Base.RosemaryDried;Base.Charcoal;Base.CharcoalCrafted],
+            item 1 tags[base:fork;base:mixingutensil;base:spoon] mode:keep flags[MayDegradeVeryLight],
+        }
+        outputs
+        {
+            item 1 Base.HomemadeToothpaste,
+        }
+    }
+
+    craftRecipe BYDT_ThrowAwayToothpaste
+    {
+        time = 30,
+        Tags = InHandCraft,
+        category = Cooking,
+        inputs
+        {
+            item 1 [Base.MakeshiftToothpaste;Base.HomemadeToothpaste] mode:destroy flags[ItemCount],
+        }
+        outputs
+        {
+            item 1 Base.Bowl,
+        }
+    }
+}
