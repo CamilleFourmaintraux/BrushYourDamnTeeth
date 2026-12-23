@@ -65,3 +65,15 @@ if AnimalContextMenu and AnimalContextMenu.doMenu and not AnimalContextMenu.BYDT
         if not test then pcall(addCollectFur, player, context, animal) end
     end
 end
+
+-- TEMPORARY diagnostic (remove before release): the weights the game loaded.
+Events.OnGameStart.Add(function()
+    for _, t in ipairs({ "MakeshiftToothbrush", "HomemadeToothbrush", "MakeshiftToothpaste", "HomemadeToothpaste", "Toothbrush" }) do
+        pcall(function()
+            local s = getScriptManager():getItem("Base." .. t)
+            local it = instanceItem("Base." .. t)
+            print("[BYDT] weight " .. t .. ": script=" .. tostring(s and s:getActualWeight())
+                .. " item=" .. tostring(it and it:getUnequippedWeight()))
+        end)
+    end
+end)

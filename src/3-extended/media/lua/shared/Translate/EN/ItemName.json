@@ -1,6 +1,6 @@
 {
-  "ItemName_Base.MakeshiftToothbrush": "Makeshift Toothbrush",
-  "ItemName_Base.MakeshiftToothpaste": "Makeshift Toothpaste",
-  "ItemName_Base.HomemadeToothbrush": "Homemade Toothbrush",
-  "ItemName_Base.HomemadeToothpaste": "Homemade Toothpaste"
+  "Base.MakeshiftToothbrush": "Makeshift Toothbrush",
+  "Base.MakeshiftToothpaste": "Makeshift Toothpaste",
+  "Base.HomemadeToothbrush": "Homemade Toothbrush",
+  "Base.HomemadeToothpaste": "Homemade Toothpaste"
 }

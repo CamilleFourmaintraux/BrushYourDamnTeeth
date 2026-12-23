@@ -4,14 +4,15 @@ module Base
     craftRecipe BYDT_MakeMakeshiftToothbrush
     {
         time = 150,
-        Tags = InHandCraft,
+        Tags = AnySurfaceCraft,
+        timedAction = SharpenStakeWood,
         category = Carving,
         xpAward = Carving:5,
         SkillRequired = Carving:2,
         inputs
         {
-            item 1 tags[base:sharpknife] mode:keep flags[IsNotDull;MayDegradeLight],
-            item 1 [Base.Twigs],
+            item 1 tags[base:sharpknife] mode:keep flags[Prop1;IsNotDull;MayDegradeLight],
+            item 1 [Base.Twigs] flags[Prop2],
             item 1 tags[base:thread;base:twine],
             item 1 [Base.RippedSheets],
         }
@@ -24,14 +25,15 @@ module Base
     craftRecipe BYDT_MakeHomemadeToothbrush
     {
         time = 200,
-        Tags = InHandCraft,
+        Tags = AnySurfaceCraft,
+        timedAction = SharpenStakeWood,
         category = Carving,
         xpAward = Carving:10,
         SkillRequired = Carving:4,
         inputs
         {
-            item 1 tags[base:sharpknife] mode:keep flags[IsNotDull;MayDegradeLight],
-            item 1 [Base.Handle],
+            item 1 tags[base:sharpknife] mode:keep flags[Prop1;IsNotDull;MayDegradeLight],
+            item 1 [Base.Handle] flags[Prop2],
             item 1 tags[base:thread;base:twine],
             item 1 [Base.FurTuft_Black;Base.FurTuft_Browndark;Base.FurTuft_Grey;Base.FurTuft_Brownlight;Base.FurTuft_White],
         }
@@ -89,6 +91,7 @@ module Base
     {
         time = 30,
         Tags = InHandCraft,
+        timedAction = Making,
         category = Cooking,
         inputs
         {
