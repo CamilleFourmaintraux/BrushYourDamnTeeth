@@ -1,0 +1,21 @@
+module Base
+{
+    /* Saves from Brush Your Damn Teeth 1.x store a condition or a dose count, read
+       against these maximums: keep 1.x's so its items keep what they had left. Wear
+       per use comes from the sandbox either way (a share of the maximum).
+       Scripts load in file-name order: this file must come after BYDT_LightItems.txt. */
+    item MakeshiftToothbrush
+    {
+        ConditionMax         = 30,
+    }
+
+    item HomemadeToothbrush
+    {
+        ConditionMax         = 40,
+    }
+
+    item DentalFloss
+    {
+        UseDelta             = 0.001,
+    }
+}

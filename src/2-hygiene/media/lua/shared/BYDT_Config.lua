@@ -102,6 +102,11 @@ C.hygieneTiers = { pristine = 1.00, healthy = 0.80, fair = 0.60, poor = 0.40, ba
 -- ------------------------------------------------------------------ floss
 C.flossUses = 15
 C.flossGain = 0.08
+-- Other floss types, added by upper layers: [itemType] = { gain = hygiene, uses = per item }.
+C.extraFloss = {}
+function C.flossDef(itemType)
+    return C.extraFloss[itemType] or { gain = C.flossGain, uses = C.flossUses }
+end
 -- Eating or drinking anything but water dirties the teeth a little (sugary food and
 -- drinks count double), at most dailyCap a day. Brushing or flossing soon after a
 -- meal works better: their worth is multiplied by bonusMult (never above a full one).

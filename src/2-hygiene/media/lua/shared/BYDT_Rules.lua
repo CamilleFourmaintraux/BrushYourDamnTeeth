@@ -13,8 +13,9 @@ local function clamp01(x)
     return x
 end
 
--- Time fields, shifted together when a character is away (see R.pause).
-local TIME_FIELDS = {
+-- Time fields, shifted together when a character is away (see R.pause). Upper
+-- layers add their own.
+R.TIME_FIELDS = R.TIME_FIELDS or {
     "lastBrushTime", "lastBrushDoneTime", "lastFlossTime", "lastMealTime", "cavityStageTime", "lastDentalCheck",
     "deadToothInfectTime", "cavityGraceUntil", "infectionStageTime", "lastInfectionCheck",
     "infectionLastAntibiotics", "phantomPhaseTime", "lastPhantomCheck",
@@ -51,7 +52,7 @@ end
 -- A character away from the world (disconnected) doesn't age: everything waits.
 function R.pause(d, hours)
     if hours <= 0 then return end
-    for _, key in ipairs(TIME_FIELDS) do
+    for _, key in ipairs(R.TIME_FIELDS) do
         if type(d[key]) == "number" then d[key] = d[key] + hours end
     end
     if type(d.lastRolloverDay) == "number" then
@@ -99,6 +100,29 @@ function R.effectiveness(brushEff, pasteEff, hasWater)
     return e
 end
 
+-- Saves from the old Brush Your Damn Teeth (1.x): its lethal drain kept the health
+-- each body part may not exceed in `floors` (and the health to give back in `base`);
+-- here it is `ceilings`, and nothing is given back.
+local function migrateDrain(d)
+    local drain = d.infectionDrain
+    if type(drain) ~= "table" then
+        d.infectionDrain = nil
+    elseif type(drain.ceilings) ~= "table" then
+        local ceilings = {}
+        for key, value in pairs(type(drain.floors) == "table" and drain.floors or {}) do
+            if type(value) == "number" then ceilings[tostring(key)] = value end
+        end
+        d.infectionDrain = { phase = tonumber(drain.phase) or 1, ceilings = ceilings }
+    end
+    -- 1.7.x kept only the head, in its own fields.
+    if type(d.infectionHeadFloor) == "number" and (d.infectionStage or 0) >= 4 and BodyPartType then
+        d.infectionDrain = d.infectionDrain or { phase = 1, ceilings = {} }
+        local head = tostring(BodyPartType.ToIndex(BodyPartType.Head))
+        d.infectionDrain.ceilings[head] = d.infectionDrain.ceilings[head] or d.infectionHeadFloor
+    end
+    d.infectionHeadFloor, d.infectionHeadBaseline = nil, nil
+end
+
 -- Saves from before brush points: one counted brush was worth a full brush.
 function R.migrate(d)
     if d.rewardedBrushesToday ~= nil then
@@ -110,6 +134,10 @@ function R.migrate(d)
         d.lastRewardedBrushTime = nil
     end
     d.flossDay, d.flossGainToday = nil, nil
+    -- Old fields nothing reads any more (hands are no longer kept in the save).
+    d.lastBrushDay, d._savedPrimary, d._savedSecondary, d._savedTwoHanded = nil, nil, nil, nil
+    d.infectionGoodDays = nil
+    migrateDrain(d)
     -- Old Light saves had no cavities, teeth or phantom pain.
     d.cavityStage = d.cavityStage or 0
     d.infectionStage = d.infectionStage or 0
@@ -183,13 +211,16 @@ function R.flossValue(d, now)
     return math.min(1, recovered(d.lastFlossTime, now, C.flossRecoveryHours) * R.mealBonus(d, now))
 end
 
--- Returns what it was worth (0 to 1); the hygiene gain scales with it.
-function R.floss(d, now)
+-- Returns what it was worth (0 to 1); the hygiene gain (C.flossGain unless the floss
+-- has its own) scales with it.
+function R.flossWith(d, now, gain)
     local value = R.flossValue(d, now)
     d.lastFlossTime = now
-    d.dentalHygiene = clamp01((d.dentalHygiene or 1) + C.flossGain * value)
+    d.dentalHygiene = clamp01((d.dentalHygiene or 1) + (gain or C.flossGain) * value)
     return value
 end
+
+function R.floss(d, now) return R.flossWith(d, now, nil) end
 
 -- =========================================================== daily rating
 -- A good day (see brushesForGoodDay) protects the streak for the next day: one day
@@ -345,7 +376,8 @@ local function healValues(d)
     return C.infection.heal[d.infectionStage or 0] or {}
 end
 
-local function healCap(d)
+-- How far healing can go at this stage (upper layers may replace it).
+function R.healCap(d)
     if (d.infectionStage or 0) >= 3 and not d.infectionUsedAntibiotics then
         return C.infection.capWithoutAntibiotics
     end
@@ -355,7 +387,7 @@ end
 local function addHealing(d, amount)
     if (d.infectionStage or 0) <= 0 then return end
     local h = math.max(0, (d.infectionHealing or 0) + amount)
-    d.infectionHealing = math.min(h, healCap(d))
+    d.infectionHealing = math.min(h, R.healCap(d))
 end
 
 function R.infectionDay(d, good, great)

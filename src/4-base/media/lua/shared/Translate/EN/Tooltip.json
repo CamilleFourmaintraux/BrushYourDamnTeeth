@@ -1,0 +1,17 @@
+{
+  "Tooltip_BYDT_Floss": "Slide between your teeth to improve long-term dental hygiene.",
+  "Tooltip_BYDT_Toothpick": "A crude, fragile alternative to floss. Much less effective.",
+  "Tooltip_BYDT_OilCoconut": "Good in meals, and makes homemade toothpaste.",
+  "Tooltip_BYDT_Mouthwash": "Rinse to freshen your mouth and improve long-term dental hygiene (once a day, adds to flossing). Helps heal a mouth infection, and disinfects for dental operations.",
+  "Tooltip_BYDT_HomemadeMouthwash": "A herbal alcohol rinse, as good as the store-bought kind. Improves long-term hygiene (adds to flossing), helps heal a mouth infection, and disinfects for dental operations.",
+  "Tooltip_BYDT_MakeshiftMouthwash": "A simple salt-water rinse. Less effective than proper mouthwash, but still helps hygiene, helps heal a mouth infection, and works as a mild antiseptic.",
+  "Tooltip_BYDT_ImprovisedToothpaste": "Charcoal ground into water. Tastes awful and brushing with it dampens your mood, but it beats a bare finger.",
+  "Tooltip_BYDT_DentalDrill": "A dental drill for removing decay. One of three things needed to fill a cavity. Wears down with use.",
+  "Tooltip_BYDT_ToothFiller": "An instrument for placing and shaping a filling. One of three things needed to fill a cavity. Wears down with use.",
+  "Tooltip_BYDT_ToothCement": "Dental cement, what a filling is made of. One of three things needed to fill a cavity. Used up a little each time.",
+  "Tooltip_BYDT_Op_NeedFillItems": "You need all three: a dental drill, a tooth filler, and tooth cement.",
+  "Tooltip_BYDT_MouthwashDayFull": "You've already rinsed enough today for your hygiene.",
+  "Tooltip_BYDT_MouthwashHelps": "Helps heal your mouth infection.",
+  "Tooltip_BYDT_MouthwashTooSoon": "Too soon after the last rinse to help your mouth infection.",
+  "Tooltip_BYDT_MouthwashIn": "It will help again in %1 h."
+}

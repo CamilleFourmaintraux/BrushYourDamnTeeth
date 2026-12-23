@@ -51,7 +51,8 @@ function S.note(player, key, arg)
     S.send(player, "note", { key = key, arg = arg })
 end
 
-local STATE_FIELDS = {
+-- Sent to the client with every change; upper layers add their own.
+S.STATE_FIELDS = S.STATE_FIELDS or {
     "dentalHygiene", "lastBrushTime", "cavityStage", "infectionStage", "phantomStage",
     "teethPulled", "hygieneTrend", "streakDisplay", "worstLevelToday", "lastFlossTime",
     "brushPointsToday", "lastBrushDoneTime", "lastMealTime", "infectionLastAntibiotics",
@@ -102,7 +103,7 @@ end
 
 function S.pushState(player)
     local d, state = S.data(player), {}
-    for _, key in ipairs(STATE_FIELDS) do state[key] = d[key] end
+    for _, key in ipairs(S.STATE_FIELDS) do state[key] = d[key] end
     S.send(player, "state", state)
     shareCavity(player, d.cavityStage or 0)
 end
@@ -394,8 +395,9 @@ function S.floss(player, args)
     local d = S.ensure(player)
     local floss = S.findItem(player, args.floss)
     if not floss then return end
-    local value = R.floss(d, now())
-    S.useDrainable(floss, C.flossUses)
+    local def = C.flossDef(floss:getType())
+    local value = R.flossWith(d, now(), def.gain)
+    S.useDrainable(floss, def.uses)
     S.addXp(player, "floss", value)
     if value < S.LOW_VALUE then
         S.note(player, "UI_BYDT_NoEffect_Recent")
@@ -405,7 +407,7 @@ function S.floss(player, args)
     S.pushState(player)
 end
 
-local ADVICE = {
+S.ADVICE = {
     cavityScrape = "UI_BYDT_Advice_cavityScrape", cavityExtract = "UI_BYDT_Advice_cavityExtract",
     routine = "UI_BYDT_Advice_routine", keepUp = "UI_BYDT_Advice_keepUp", onTrack = "UI_BYDT_Advice_onTrack",
 }
@@ -436,7 +438,7 @@ function S.check(player)
     end
     local advice = R.checkAdvice(d)
     if advice then
-        local key = ADVICE[advice]
+        local key = S.ADVICE[advice]
         if advice == "routine" and toothless then key = "UI_BYDT_Advice_routineMouth" end
         lines[#lines + 1] = { key = key }
     end
@@ -460,6 +462,11 @@ S.ANTISEPTIC_KEYWORDS = {
     "brandy", "moonshine", "mouthwash", "antiseptic", "spirit",
 }
 S.DISINFECT_LITRES = 0.05
+-- Antiseptic items that aren't fluid containers (drainables), counted as liquids.
+S.LIQUID_ITEMS = S.LIQUID_ITEMS or {}
+-- Operations needing more than one tool: [op] = { blocked = fn(player) -> tooltip key
+-- or nil, use = fn(player, tool) after the attempt }. Added by upper layers.
+S.OP_EXTRA = S.OP_EXTRA or {}
 
 local function primaryFluidName(fc)
     local name
@@ -488,7 +495,7 @@ function S.isDisinfection(item, mode)
         if S.DRESSINGS[item:getType()] then return true end
     end
     if mode == "liquid" or mode == "any" then
-        if S.antisepticFluid(item) then return true end
+        if S.antisepticFluid(item) or S.LIQUID_ITEMS[item:getType()] then return true end
     end
     return false
 end
@@ -525,6 +532,8 @@ function S.opBlocked(player, d, op, tool, disinfection)
     if C.ops.disinfection ~= "none" and not S.isDisinfection(disinfection, C.ops.disinfection) then
         return "Tooltip_BYDT_Op_NeedDisinfectant"
     end
+    local extra = S.OP_EXTRA[op]
+    if extra and extra.blocked then return extra.blocked(player) end
     return nil
 end
 
@@ -536,7 +545,8 @@ local function opMessage(op, tier, achieved, lost)
         if lost == 1 then return "UI_BYDT_Extract_success_one" end
         return "UI_BYDT_Extract_success_many", lost
     end
-    return "UI_BYDT_Scrape_" .. tier
+    -- "UI_BYDT_Scrape_success", "UI_BYDT_Fill_fail"...
+    return "UI_BYDT_" .. string.upper(string.sub(op, 1, 1)) .. string.sub(op, 2) .. "_" .. tier
 end
 
 -- ============================================================ operating on someone else
@@ -642,6 +652,7 @@ function S.op(player, args)
         return
     end
     if C.ops.disinfection ~= "none" then useDisinfection(player, disinfection) end
+    if S.OP_EXTRA[op] and S.OP_EXTRA[op].use then S.OP_EXTRA[op].use(player, tool) end
 
     local t = now()
     local result = R.opResult(op, firstAid(player), rand, bonus)
@@ -717,7 +728,7 @@ function DEBUG.print(d, _, _, player, sender)
 end
 
 -- Debug mode in single player, admins (who can spawn items) on a server.
-local function canDebug(player)
+function S.canDebug(player)
     if not isServer() then return getDebug() end
     local ok, allowed = pcall(function() return player:getRole():hasCapability(Capability.AddItem) end)
     return ok and allowed == true
@@ -730,7 +741,7 @@ local function debugTarget(player, args)
 end
 
 function S.debug(player, args)
-    if not canDebug(player) then return end
+    if not S.canDebug(player) then return end
     local fn = DEBUG[args.what]
     local target = debugTarget(player, args)
     if not fn or not target then return end

@@ -24,6 +24,12 @@ Ops.ANTISEPTIC_KEYWORDS = {
     "alcohol", "disinfect", "whiskey", "whisky", "vodka", "rum", "gin",
     "brandy", "moonshine", "mouthwash", "antiseptic", "spirit",
 }
+-- Antiseptic items that aren't fluid containers (drainables), counted as liquids.
+Ops.LIQUID_ITEMS = Ops.LIQUID_ITEMS or {}
+-- Operations needing more than one tool: [op] = fn(player) -> tooltip key or nil.
+Ops.EXTRA_BLOCK = Ops.EXTRA_BLOCK or {}
+Ops.LABELS = { scrape = "ContextMenu_BYDT_Scrape", extract = "ContextMenu_BYDT_Extract" }
+Ops.OTHER_LABELS = { scrape = "ContextMenu_BYDT_ScrapeOther", extract = "ContextMenu_BYDT_ExtractOther" }
 Ops.LIGHT = 0.30
 -- Operating on someone else: how far apart the two may stand during the operation.
 Ops.PATIENT_RANGE = 2.5
@@ -59,6 +65,7 @@ function Ops.findTool(player, op)
 end
 
 local function isAntiseptic(item)
+    if Ops.LIQUID_ITEMS[item:getType()] then return true end
     local fc = item.getFluidContainer and item:getFluidContainer()
     if not fc or fc:isEmpty() or fc:getAmount() < 0.05 then return false end
     local name
@@ -152,6 +159,10 @@ function Ops.blockReason(player, op, hasMirror)
     if C.ops.disinfection ~= "none" and not Ops.findDisinfection(player) then
         return DISINFECTION_TOOLTIPS[C.ops.disinfection] or DISINFECTION_TOOLTIPS.any
     end
+    if Ops.EXTRA_BLOCK[op] then
+        local reason = Ops.EXTRA_BLOCK[op](player)
+        if reason then return reason end
+    end
     local def = R.OPS[op]
     if def.needsMirror and C.ops.requireMirror and not hasMirror then return "Tooltip_BYDT_Op_NeedMirror" end
     if def.needsLight and not Ops.hasLight(player) then return "Tooltip_BYDT_Op_NeedLight" end
@@ -165,6 +176,10 @@ function Ops.blockReasonOther(player, op)
     if not Ops.findTool(player, op) then return "Tooltip_BYDT_Op_NeedTool" end
     if C.ops.disinfection ~= "none" and not Ops.findDisinfection(player) then
         return DISINFECTION_TOOLTIPS[C.ops.disinfection] or DISINFECTION_TOOLTIPS.any
+    end
+    if Ops.EXTRA_BLOCK[op] then
+        local reason = Ops.EXTRA_BLOCK[op](player)
+        if reason then return reason end
     end
     if R.OPS[op].needsLight and not Ops.hasLight(player) then return "Tooltip_BYDT_Op_NeedLight" end
     return nil
@@ -258,8 +273,6 @@ Client.HANDLERS.opConsent = function(player, args)
 end
 
 -- ============================================================ menus
-local LABELS = { scrape = "ContextMenu_BYDT_Scrape", extract = "ContextMenu_BYDT_Extract" }
-
 local function setTooltip(option, label, description)
     local tooltip = ISToolTip:new()
     tooltip:initialise()
@@ -298,7 +311,7 @@ function Ops.oddsText(player, op, bonus)
 end
 
 local function addOption(context, player, op, hasMirror, mirror)
-    local label = getText(LABELS[op])
+    local label = getText(Ops.LABELS[op])
     local reason = Ops.blockReason(player, op, hasMirror)
     if not reason then
         local option = context:addOption(label, player, Ops.queue, op, mirror)
@@ -337,8 +350,6 @@ local function onInventoryMenu(playerNum, context, items)
     if any then addOptions(context, player, ops, nil) end
 end
 
-local OTHER_LABELS = { scrape = "ContextMenu_BYDT_ScrapeOther", extract = "ContextMenu_BYDT_ExtractOther" }
-
 local function ask(player, patient, op)
     local args = Client.targetArgs(patient)
     args.op = op
@@ -357,7 +368,7 @@ local function addOtherOptions(context, player, patient)
     local menu = ISContextMenu:getNew(context)
     context:addSubMenu(context:addOption(getText("ContextMenu_BYDT_TreatOther", name)), menu)
     for _, op in ipairs(ops) do
-        local label = getText(OTHER_LABELS[op])
+        local label = getText(Ops.OTHER_LABELS[op])
         local reason = Ops.blockReasonOther(player, op)
         if reason then
             local option = menu:addOption(label, nil, nil)
@@ -381,7 +392,11 @@ local function onWorldMenu(playerNum, context, worldobjects, test)
     local player = getSpecificPlayer(playerNum)
     if not player or player:getVehicle() then return end
     local mirror = BYDT.Mirror.find(worldobjects, player)
-    if mirror then addOptions(context, player, { scrape = true, extract = true }, mirror) end
+    if mirror then
+        local all = {}
+        for _, op in ipairs(Ops.ORDER) do all[op] = true end
+        addOptions(context, player, all, mirror)
+    end
     local patient = Client.clickedPlayer(worldobjects)
     if patient and patient ~= player and not patient:isDead() then addOtherOptions(context, player, patient) end
 end

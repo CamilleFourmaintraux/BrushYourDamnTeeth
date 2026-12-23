@@ -1,0 +1,21 @@
+VERSION = 1,
+
+option BYDT.MissingTeethEatPenalty
+{
+    type = double,
+    min = 0.0,
+    max = 5.0,
+    default = 1.0,
+    page = BYDT_DentalProblems,
+    translation = BYDT_MissingTeethEatPenalty,
+}
+
+option BYDT.MissingTeethEatSlowMax
+{
+    type = double,
+    min = 0.0,
+    max = 20.0,
+    default = 5.0,
+    page = BYDT_DentalProblems,
+    translation = BYDT_MissingTeethEatSlowMax,
+}

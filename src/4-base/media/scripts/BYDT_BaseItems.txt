@@ -1,0 +1,225 @@
+module Base
+{
+    /* Same item ids, types and use counts as Brush Your Damn Teeth 1.x, so its saves
+       load their items as they were. Wear and uses come from the sandbox
+       (see BYDT_BaseConfig.lua). */
+
+    model BYDT_ImprovisedToothpaste
+    {
+        mesh = WorldItems/BowlRamen,
+        texture = BYDT_ImprovisedToothpaste,
+        scale = 0.4,
+        attachment Bip01_Prop1
+        {
+            offset = 0.0 0.0542 0.0,
+            rotate = 0.0 0.0 0.0,
+            scale = 0.8424,
+        }
+        attachment Bip01_Prop2
+        {
+            offset = -0.025 0.0 -0.035,
+            rotate = 0.0 0.0 0.0,
+            scale = 0.8424,
+        }
+    }
+
+    model BYDT_OilCoconut_Ground
+    {
+        mesh = WorldItems/OilOlive,
+        texture = BYDT_OilCoconut,
+        scale = 0.2,
+        attachment Bip01_Prop2
+        {
+            offset = 0.0093 -0.0388 0.004,
+            rotate = -177.7629 -2.7221 168.8407,
+            scale = 0.5316,
+        }
+    }
+
+    model BYDT_ToothCement
+    {
+        mesh = WorldItems/Parcel2_Text,
+        texture = WorldItems/MedicalParcel_Small,
+        scale = 0.04,
+    }
+
+    model BYDT_DentalDrill
+    {
+        mesh = WorldItems/SewingNeedle_Forged,
+        texture = BYDT_DentalDrill,
+        scale = 0.3,
+    }
+
+    model BYDT_ToothFiller
+    {
+        mesh = WorldItems/SutureNeedle,
+        texture = BYDT_ToothFiller,
+        scale = 1.0,
+    }
+
+    model BYDT_Mouthwash
+    {
+        mesh = WorldItems/Disinfectant,
+        texture = BYDT_Mouthwash,
+        scale = 0.4,
+    }
+
+    item ImprovisedToothpaste
+    {
+        DisplayCategory      = Household,
+        ItemType             = base:drainable,
+        Weight               = 0.3,
+        UseDelta             = 0.001,
+        UseWhileEquipped     = false,
+        cantBeConsolided     = true,
+        Icon                 = BYDT_ImprovisedToothpaste,
+        StaticModel          = BYDT_ImprovisedToothpaste,
+        WorldStaticModel     = BYDT_ImprovisedToothpaste,
+        Tooltip              = Tooltip_BYDT_ImprovisedToothpaste,
+    }
+
+    item MakeshiftDentalFloss
+    {
+        DisplayCategory      = Household,
+        ItemType             = base:drainable,
+        Weight               = 0.05,
+        UseDelta             = 0.001,
+        UseWhileEquipped     = false,
+        cantBeConsolided     = true,
+        Icon                 = SinewThread,
+        WorldStaticModel     = Thread_Sinew,
+        Tooltip              = Tooltip_BYDT_Floss,
+    }
+
+    item HomemadeDentalFloss
+    {
+        DisplayCategory      = Household,
+        ItemType             = base:drainable,
+        Weight               = 0.05,
+        UseDelta             = 0.001,
+        UseWhileEquipped     = false,
+        cantBeConsolided     = true,
+        Icon                 = AramidThread,
+        WorldStaticModel     = Thread_Aramid,
+        Tooltip              = Tooltip_BYDT_Floss,
+    }
+
+    item Toothpick
+    {
+        DisplayCategory      = Household,
+        ItemType             = base:normal,
+        Weight               = 0.01,
+        Icon                 = BYDT_Toothpick,
+        WorldStaticModel     = Needle_Bone,
+        Tooltip              = Tooltip_BYDT_Toothpick,
+        ConditionMax         = 100,
+        ConditionLowerChance = 0,
+    }
+
+    item Mouthwash
+    {
+        DisplayCategory      = Household,
+        ItemType             = base:drainable,
+        UseDelta             = 0.05,
+        UseWhileEquipped     = false,
+        cantBeConsolided     = true,
+        Weight               = 2.0,
+        Icon                 = BYDT_Mouthwash,
+        WorldStaticModel     = BYDT_Mouthwash,
+        Tooltip              = Tooltip_BYDT_Mouthwash,
+        Tags                 = base:Disinfectant,
+    }
+
+    item HomemadeMouthwash
+    {
+        DisplayCategory      = Household,
+        ItemType             = base:drainable,
+        UseDelta             = 0.05,
+        UseWhileEquipped     = false,
+        cantBeConsolided     = true,
+        Weight               = 2.0,
+        Icon                 = BYDT_HomemadeToothpaste,
+        StaticModel          = BYDT_HomemadeToothpaste,
+        WorldStaticModel     = BYDT_HomemadeToothpaste,
+        Tooltip              = Tooltip_BYDT_HomemadeMouthwash,
+        Tags                 = base:Disinfectant,
+    }
+
+    item MakeshiftMouthwash
+    {
+        DisplayCategory      = Household,
+        ItemType             = base:drainable,
+        UseDelta             = 0.05,
+        UseWhileEquipped     = false,
+        cantBeConsolided     = true,
+        Weight               = 2.0,
+        Icon                 = BYDT_MakeshiftToothpaste,
+        StaticModel          = BYDT_MakeshiftToothpaste,
+        WorldStaticModel     = BYDT_MakeshiftToothpaste,
+        Tooltip              = Tooltip_BYDT_MakeshiftMouthwash,
+        Tags                 = base:Disinfectant,
+    }
+
+    item DentalDrill
+    {
+        DisplayCategory      = FirstAid,
+        ItemType             = base:normal,
+        Weight               = 0.3,
+        Icon                 = BYDT_DentalDrill,
+        WorldStaticModel     = BYDT_DentalDrill,
+        Tooltip              = Tooltip_BYDT_DentalDrill,
+        ConditionMax         = 40,
+        ConditionLowerChance = 0,
+    }
+
+    item ToothFiller
+    {
+        DisplayCategory      = FirstAid,
+        ItemType             = base:normal,
+        Weight               = 0.3,
+        Icon                 = BYDT_ToothFiller,
+        WorldStaticModel     = BYDT_ToothFiller,
+        Tooltip              = Tooltip_BYDT_ToothFiller,
+        ConditionMax         = 40,
+        ConditionLowerChance = 0,
+    }
+
+    item ToothCement
+    {
+        DisplayCategory      = FirstAid,
+        ItemType             = base:drainable,
+        UseDelta             = 0.05,
+        UseWhileEquipped     = false,
+        cantBeConsolided     = true,
+        Weight               = 0.3,
+        Icon                 = BYDT_ToothCement,
+        WorldStaticModel     = BYDT_ToothCement,
+        Tooltip              = Tooltip_BYDT_ToothCement,
+    }
+
+    item OilCoconut
+    {
+        DisplayCategory      = Food,
+        ItemType             = base:food,
+        Weight               = 0.1,
+        Icon                 = BYDT_OilCoconut,
+        Tooltip              = Tooltip_BYDT_OilCoconut,
+        CantBeFrozen         = true,
+        EatType              = GlugFood,
+        EvolvedRecipe        = Rice:2;Pasta:2;Stir fry:2,
+        Packaged             = true,
+        Spice                = true,
+        HungerChange         = -15.0,
+        UnhappyChange        = 25,
+        Calories             = 1240.0,
+        Carbohydrates        = 0.0,
+        Lipids               = 75.0,
+        Proteins             = 0.0,
+        CustomContextMenu    = Drink,
+        CustomEatSound       = DrinkingFromCan,
+        StaticModel          = BYDT_OilCoconut_Ground,
+        WorldStaticModel     = BYDT_OilCoconut_Ground,
+        Tags                 = base:bakingfat;base:oil;base:minoringredient,
+        FoodType             = Oil,
+    }
+}

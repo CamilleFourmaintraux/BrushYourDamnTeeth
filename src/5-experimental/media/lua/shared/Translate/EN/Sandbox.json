@@ -1,0 +1,6 @@
+{
+  "Sandbox_BYDT_MissingTeethEatPenalty": "Missing teeth: eating slowdown",
+  "Sandbox_BYDT_MissingTeethEatPenalty_tooltip": "How much slower you eat for each tooth you've lost (2%% per tooth at 1.0). Higher exaggerates the effect, 0 disables it.",
+  "Sandbox_BYDT_MissingTeethEatSlowMax": "Missing teeth: max eating slowdown",
+  "Sandbox_BYDT_MissingTeethEatSlowMax_tooltip": "The cap on the extra eating time from missing teeth, as a fraction added on top. 0.64 is a full set of 32 missing teeth (+64%%); 1.0 would cap it at double."
+}

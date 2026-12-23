@@ -57,6 +57,51 @@
         "BYDT_AnimationsOnly",
         "BYDT_NoNewItems"
       ]
+    },
+    "BrushYourDamnTeeth": {
+      "name": "Brush Your Damn Teeth",
+      "description": "Dental hygiene with everything: brush, floss, pick and rinse to keep your teeth healthy, make your own dental items, and deal with cavities (scrape, fill or pull), mouth infections and lost teeth. Single player and multiplayer. Requires MoodleFramework.",
+      "version": "2.0.0",
+      "layers": [
+        "1-animations",
+        "2-hygiene",
+        "3-light",
+        "4-base"
+      ],
+      "require": [
+        "MoodleFramework"
+      ],
+      "incompatible": [
+        "BrushYourDamnTeethExperimental",
+        "BYDTLight_AnimationsOnly",
+        "BYDTLight_Variants",
+        "BYDT_AnimationsOnly",
+        "BYDT_NoNewItems",
+        "BYDT_Light"
+      ]
+    },
+    "BrushYourDamnTeethExperimental": {
+      "name": "Brush Your Damn Teeth - Experimental",
+      "description": "Brush Your Damn Teeth plus features still being tested (eating gets slower the more teeth you have lost). Use it instead of the main mod, not alongside it. Requires MoodleFramework.",
+      "version": "2.0.0",
+      "layers": [
+        "1-animations",
+        "2-hygiene",
+        "3-light",
+        "4-base",
+        "5-experimental"
+      ],
+      "require": [
+        "MoodleFramework"
+      ],
+      "incompatible": [
+        "BrushYourDamnTeeth",
+        "BYDTLight_AnimationsOnly",
+        "BYDTLight_Variants",
+        "BYDT_AnimationsOnly",
+        "BYDT_NoNewItems",
+        "BYDT_Light"
+      ]
     }
   },
   "pages": {
@@ -68,6 +113,10 @@
     ],
     "BrushYourDamnTeeth_Light": [
       "BYDT_Light"
+    ],
+    "BrushYourDamnTeeth": [
+      "BrushYourDamnTeeth",
+      "BrushYourDamnTeethExperimental"
     ]
   }
 }

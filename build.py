@@ -6,7 +6,8 @@
 
 A layer may only ADD to the ones below it. Two layers providing the same file,
 sandbox option or translation key is an error. Only sandbox-options.txt and the
-Translate/*.json files are merged.
+Translate/*.json files are merged; a Translate/<File>.override.json replaces texts
+a lower layer wrote (in the same language) that no longer fit the edition.
 """
 import argparse
 import json
@@ -41,6 +42,14 @@ def merge_layers(mod_id, layers, media):
                         raise BuildError(f"{mod_id}: option {name} in both {option_owner[name]} and {layer}")
                     option_owner[name] = layer
                 options.append(text.strip())
+            elif "Translate" in rel.parts and file.name.endswith(".override.json"):
+                # Texts a lower layer wrote that no longer fit this edition (UI.override.json).
+                target = rel.with_name(file.name.replace(".override.json", ".json"))
+                merged = translations.setdefault(target, {})
+                for key, value in json.loads(file.read_text("utf-8")).items():
+                    if key not in merged:
+                        raise BuildError(f"{mod_id}: {layer}/{rel} overrides {key}, which no lower layer has")
+                    merged[key] = value
             elif "Translate" in rel.parts and rel.suffix == ".json":
                 merged = translations.setdefault(rel, {})
                 for key, value in json.loads(file.read_text("utf-8")).items():

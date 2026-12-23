@@ -1,0 +1,361 @@
+[ ALERT_CONFIG ]
+link1 = Workshop = https://steamcommunity.com/profiles/76561198166686168/myworkshopfiles/?appid=108600,
+[ ------ ]
+
+[ 09/01/26 v1.0.0 ]
+Initial release.
+- Tooth-brushing action (toothbrush and toothpaste, or a finger in a pinch), with a mouth state moodle that worsens the longer you go without brushing.
+- Long-term dental hygiene tracked separately; improved by brushing and flossing; readable in-character via "Check Teeth" on a mirror.
+- Brushing effectiveness based on tool, toothpaste tier and water rinse.
+- Toothbrush condition and toothpaste "uses" durability.
+- Dental floss for a small daily hygiene bonus.
+- Craftable makeshift and homemade toothbrushes and toothpaste.
+- Collect fur from animals to craft homemade toothbrushes.
+- Around 17 sandbox settings.
+- No consequences yet for letting dental hygiene decay.
+[ ------ ]
+
+[ 09/04/26 v1.1.0 ]
+Dental neglect finally bites back: gradual consequences for a dirty mouth and rotting teeth, all fully configurable in Sandbox.
+
+Added
+- Dental consequences:
+  - A worsening mouth state now slowly makes your survivor unhappy.
+  - Low long-term dental hygiene adds unhappiness, and once teeth reach the rotting stage, tooth pain.
+- Vanilla integration: painkillers ease the tooth pain, and antidepressants reduce the unhappiness (after their usual in-game delay). God Mode suppresses the effects as expected.
+- Three new Sandbox settings (intensity multipliers; 0 disables the effect, default keeps the standard values):
+  - Mouth state: unhappiness intensity
+  - Dental hygiene: unhappiness intensity
+  - Dental hygiene: pain intensity
+  (Total sandbox settings: ~17 -> ~20.)
+
+Changed
+- Consequences are applied as gradual, additive contributions that stack with vanilla mood and pain systems instead of overriding them.
+- Console logging now only appears when the game is launched with -debug, so the mod stays quiet in normal play (especially the repetitive 10-minute effects
+  log). Brushing, flossing and checking teeth still print a short one-line confirmation outside debug.
+- Updated the Workshop description.
+
+Under the hood
+- Reworked the effects layer around a contribution model (no per-frame stat overwrites), so effects coexist cleanly with medications, God Mode and other mood sources.
+- Replaced an earlier discomfort-based approach with unhappiness.
+- Comment and code cleanup for release.
+[ ------ ]
+
+[ 09/04/26 v1.2.0 ]
+Loot overhaul: toothbrushes and toothpaste now spawn with realistic, fully configurable condition and rarity depending on where you find them.
+
+Added
+- Item spawning: toothbrushes and toothpaste spawn with a condition/usage that fits where you find them - near-pristine in shops, part-used in bathrooms and
+  homes, and nearly spent in the trash (they can now turn up in trash too).
+- Homemade toothpaste can appear in bathrooms. The makeshift and homemade variants can optionally be enabled as loot; they stay craft-only by default.
+- Deep Sandbox control: every item (toothbrush, toothpaste, and their homemade and makeshift variants) has its own spawn chances and condition/usage ranges for shops, homes and trash. Around 70 settings in total; set any to 0 to turn it off.
+
+Changed
+- Sandbox settings are reorganised into pages - General, one page per item, and Effects - so the much larger option list stays navigable.
+- Starting dental hygiene moved to the General page.
+- Percentage settings are now labelled consistently.
+
+Under the hood
+- New server-side distribution module drives every spawn from a single loot hook.
+[ ------ ]
+
+[ 09/05/26 v1.3.0 ]
+Flossing and durability update: a full flossing system with craftable tiers,
+and a durability model where the Sandbox "uses" value is exactly how many uses
+you get in game.
+
+Added
+- Flossing system: three dental floss tiers (store-bought, homemade and makeshift) plus toothpicks, each craftable and each with its own durability and per-use hygiene bonus. A configurable daily cap limits how much flossing can help per day.
+- New crafting recipes:
+  - Makeshift dental floss from dried plant fibres (flax or hemp); one batch yields three.
+  - Homemade dental floss from a curated fibre list (fishing line, aramid or sinew thread, animal fur), disinfected with alcohol or boiling water.
+  - Toothpicks carved from broken sticks or wood splinters.
+  - The makeshift toothbrush now also uses a ripped sheet (rag).
+- Toothpicks can spawn in kitchens and, occasionally, in the trash.
+- "Already used recently" feedback: brushing or flossing when it would give no benefit now warns you first; going through with it still uses up the item.
+- Sandbox: per-item "uses (max)" settings for every floss tier and the toothpick, and a daily flossing-bonus cap. Total settings now ~110.
+
+Changed
+- Durability: every hygiene item (toothbrush, toothpaste, floss, toothpick) spends a set amount of durability per use, and the Sandbox "uses" value is exactly how many uses you get in game.
+[ ------ ]
+
+[ 09/05/26 v1.3.1 ]
+Changed
+- Lowered the default durability of toothbrushes so they wear out sooner: by default a store toothbrush now lasts 30 brushes, a homemade one 20, and a makeshift one 10. All three are still adjustable in Sandbox.
+[ ------ ]
+
+[ 09/05/26 v1.3.2 ]
+Added
+- Two Sandbox settings for the brushing bonus: a daily bonus limit (default 3) and a bonus cooldown in hours (default 4).
+
+Changed
+- Reworked how the brushing bonus is earned. It now depends only on the daily limit and the cooldown above, independently of the mouth-state moodle. Brushing again too soon, or past the daily limit, still works and still freshens your mouth - it simply grants no extra bonus and shows a short note. You can never be blocked from brushing.
+- Polished various in-game text: recipe names, a couple of tooltips, and a few status messages.
+[ ------ ]
+
+[ 09/08/26 v1.3.3 ]
+Added
+- Brushing and flossing animations.
+- Sound effects for brushing and flossing.
+
+Changed
+- New icon for the makeshift and homemade toothpaste.
+- The toothpick "pick teeth" action now reuses the brushing animation instead of the vanilla wash-face placeholder.
+[ ------ ]
+
+[ 09/08/26 v1.4.0 ]
+Added
+- New item: coconut oil, with its own Sandbox spawn settings.
+- The makeshift and homemade toothbrushes now have their own look (a custom texture on the toothbrush model), so they no longer look store-bought.
+- The makeshift and homemade toothpaste now have their own icons and 3D models
+  (a bowl of paste) instead of reusing the store-bought tube.
+- Throw Away Toothpaste: a recipe to discard a makeshift/homemade toothpaste and get the bowl back.
+
+Changed
+- The homemade toothpaste recipe now uses coconut oil instead of vegetable oil,
+  and a wider range of herbs (or charcoal) for the mint.
+- The makeshift and homemade toothpaste are now mixed in a bowl: the makeshift needs a bowl of water, the homemade an empty bowl. You get the bowl back when the toothpaste runs out or when you throw it away.
+- Both toothpaste recipes now also need something to stir with - a whisk, any fork, or any spoon - which is kept after crafting.
+- The homemade toothbrush recipe now uses a handle instead of twigs.
+- Toothpicks are a little more common in kitchens.
+[ ------ ]
+
+[ 09/09/26 v1.4.1 ]
+Added
+- New brushing teeth animation ! The brushing now seems less frantic and the toothbrush is visible in the animation.
+[ ------ ]
+
+[ 09/12/26 v1.4.2 ]
+Changed
+- Resized mouth state moodle to better fit like vanilla moodles
+[ ------ ]
+
+[ 09/12/26 v1.5.0 ]
+Added
+- More mirror items can now be used for the Check Teeth action.
+- Sandbox settings to tune the brushing efficiency of every toothbrush and toothpaste variant, plus finger-brushing (range 0.0-2.0, defaults unchanged).
+  Finger efficiency sits on the General page; each brush/paste efficiency sits just below its condition/uses setting on that item's page.
+- Sandbox settings for the effectiveness formula itself: brush and paste weight split and water rinse bonus (General page), and the min/max effectiveness clamp (Advanced page). Invalid input (a split that doesn't total 100%, or a max clamp not above the min) safely reverts all formula values to their defaults and logs a console warning.
+- Toothpick now honours per-location condition ranges (shop / kitchen / bathroom / trash min and max condition %), matching the other consumables.
+- Every item's condition/usage can now be tuned per spawn location: a house kitchen min/max was added everywhere a kitchen spawn chance already existed (toothbrushes, toothpastes, floss and all their variants, plus toothpick).
+- Workshop description: an item reference table (condition/uses, efficiency and hygiene gain per item), a brushing-effectiveness table with a short explanation of how the effectiveness value is calculated, and a design philosophy section.
+
+Changed
+- Harmonized spawn chances: every item can now be set to spawn in kitchens; coconut oil and toothpicks are no longer exceptions.
+- Updated the tooth-brushing animation.
+- Homemade toothbrush default condition corrected to 30 in the config defaults so it matches the sandbox default (both are now 30).
+- Reorganized the Sandbox pages: General now holds only the everyday settings (starting hygiene, efficiencies, formula weight split, water bonus, water use, tainted water, fur), Effects is the second page, and a new Advanced page (third) holds the long-term tuning (degrade timings, good-day/streak/bonus limits, effectiveness clamp, floss daily gain cap).
+- Default brush/paste weight split changed from 60/40 to 70/30, so using an actual toothbrush is rewarded more than the paste.
+- Efficiency sliders for every toothbrush and toothpaste variant (and finger) now allow up to 2.0 (was 1.0), for above-vanilla cleaning if desired.
+- Effectiveness max-clamp slider upper bound reduced from 5.0 to 2.0.
+- Renamed the "Restrict fur to pigs" setting to "Restrict fur collecting to pigs" with a corrected tooltip: it limits the Collect Fur action to pigs; it does not stop fur from being obtained from other animals by other means.
+- Sandbox item pages are now grouped by location instead of by field: each location shows its spawn chance immediately followed by its condition/usage min and max (Shop, then Kitchen, then Bathroom, then Trash).
+- Toothpick default house-kitchen spawn chance lowered from 12 to 8, and its house-bathroom condition range changed from 30-90 to 100-100.
+
+Fixed
+- Daily brush counting: the "brushes today" total used by the day rollover was the same field as the bonus quota, so once the daily bonus limit was reached no further brush counted toward a "good day". The total and the bonus quota are now separate counters, so lowering the bonus limit in sandbox can no longer make a good day impossible.
+- Trailing comma in the English Tooltip translation file that could break the tooltip file's JSON parsing.
+- Debug logging on brushing: the full brush diagnostic dump now prints on every brush in debug mode, including brushes that earn no bonus (previously only a single "no bonus" line was logged).
+- Toothpick spawn durability: the toothpick is condition-based (like a brush), but the distribution code was driving it through the drainable "usage" path, so its condition min/max ranges were ignored (e.g. trash toothpicks did not spawn at 1-10% condition). It now uses the condition path and respects its
+  per-location ranges.
+
+Removed
+- Removed the world-mirror / nearby-mirror path for Check Teeth (it never worked as intended). Check Teeth is now available only from a mirror inventory item.
+
+Internal
+- Initialized lastRewardedBrushTime in character data for cleaner persistence.
+- Optimized the negative-effects ticks (targets are computed once per minute and
+  reused by the ten-minute tick instead of being recomputed).
+- Optimized the water-source scan used when rinsing (cheaper per-object checks,
+  sandbox option read once per scan).
+- Removed obsolete comments and a dead commented-out code block.
+[ ------ ]
+
+[ 09/14/26 v1.6.0 ]
+Added
+- Distribution: modded items are now registered in the game's own procedural
+  loot tables, so they spawn like real vanilla loot and show up correctly in loot tooling (Loot=true, non-zero #spawn). Placement and rarity:
+  toothpick in kitchens (common); coconut oil in kitchens and grocery baking/dry goods (rare, about baking-soda rarity) and, separately and far rarer, in bathrooms; homemade toothpaste in bathrooms (very rare); homemade toothbrush and homemade dental floss in bathrooms (extremely rare). The existing OnFillContainer spawns remain as a separate "bonus" layer.
+- Distribution sandbox controls: a "Distribution" sandbox page controls the vanilla procedural loot tables for every item the mod touches (separate from the bonus OnFillContainer spawns). Vanilla items (mirror, toothbrush, toothpaste, dental floss) use a multiplier on their existing chances
+ (1.0 = vanilla default, 0 = removed from world loot); modded items use an absolute loot chance. Coconut oil has a separate, rarer bathroom chance.
+
+Changed
+- Reorganized the Sandbox pages. Per-item pages are gone; their settings now live on dedicated topic pages: a Durability page (condition/usage and per-location ranges), an Efficiency page (finger, brush/paste efficiency, floss/toothpick hygiene gain), and Distribution. Page order is General, Effects, Durability, Efficiency, Advanced, Distribution.
+- Distribution defaults: the vanilla toothbrush and toothpaste loot multipliers now default to 2.0 (they were under-represented for items every household should have); mirror and dental floss stay at 1.0.
+- Coconut oil loot chance is now split by location (kitchens, grocery, bathrooms) so each can be tuned separately; kitchens are slightly more common than shops.
+- Toothbrush, toothpaste, dental floss and toothpick can now turn up rarely in trash, each with its own loot-chance setting (default 0.3).
+- Durability page slimmed down: the per-shop condition/usage ranges were removed (kitchen, bathroom and trash remain), and the three variants of each item now share one range (one toothbrush range covers classic/homemade/makeshift, etc.).
+
+Removed
+- The old parallel OnFillContainer spawn system and its whole "Bonus Distribution"
+  sandbox page. World spawns are now handled entirely by the procedural loot tables. The OnFillContainer pass is kept only to randomise the starting condition/usage of hygiene items based on where they spawned.
+
+Fixed
+- Trash loot never worked: world bins/dumpsters define their loot inline per room (not via named procedural lists), so inserting into the named bin lists reached nothing. Trash items are now injected into every room's inline bin/dumpster loot on OnPostDistributionMerge, so they can actually spawn in trash.
+- Debug brushing log: when a brush earns no bonus, the effectiveness is now shown (computed with no water assumed) instead of "n/a".
+- Restored the Starting dental hygiene dropdown labels (Pristine, Healthy, ... ) that had gone missing.
+
+Changed (distribution follow-up)
+- Toothpick now also spawns in bars (in addition to kitchens), and its rare trash presence is limited to non-bathroom bins plus dumpsters (a toothpick in a bathroom bin makes no sense). Toothbrush, toothpaste and dental floss only appear in bathroom bins and dumpsters, for the same reason.
+- Coconut oil made a bit more common in bathrooms (default 0.7, about as common as homemade toothpaste).
+- Distribution page labels now lead with the location, unparenthesised (e.g. "Toothpick kitchen & bar loot chance", "Toothbrush trash loot chance").
+- Loot-chance sliders now go up to 100 (was 20) so items can be made very common.
+- Durability page: kitchen and bathroom now share one "house" condition/usage range per item (trash stays separate), trimming the page further.
+[ ------ ]
+
+[ 09/14/26 v1.6.1 ]
+Added
+- QoL: you can now brush straight from a container. Clicking a toothbrush or toothpaste inside a crate/shelf now also looks in that same container for its counterpart, so "Brush Teeth" works without moving items to your inventory first. Items pulled from a container for the action are returned to it afterwards instead of being left in your inventory.
+[ ------ ]
+
+[ 09/19/26 v1.6.2 ]
+Added
+- Coconut oil can now be found while foraging, alongside the vanilla food/junk items (same zones and rarity as items like baking soda and cooking oil - towns, trailer parks and roadsides). Implemented by extending the vanilla foraging food list.
+[ ------ ]
+
+[ 09/19/26 v1.6.3 ]
+Added
+- Check Teeth is now available from inside a vehicle - right-click while seated in a car and use "Check teeth in the car's mirror" (no mirror item needed; every car has a rear-view mirror or side-view mirrors).
+- New Changelog for native compatibility with vanilla behavior and Chuckleberry mod update
+[ ------ ]
+
+[ 09/19/26 v1.6.4 ]
+Added
+- Mod Options: a new "Message display duration" setting (in the game's native Mod Options menu) controls how long the mod's on-screen messages stay up - the Check Teeth reading, the "no bonus" note when brushing, floss tips, and so on. Uses Build 42's native ModOptions API, no external framework required.
+[ ------ ]
+
+[ 09/19/26 v1.6.5 ]
+Added
+- Check Teeth from a mirror in the world: right-click a mirror, wall mirrors, standing/furniture mirrors, any vanilla mirror and modded ones using the standard mirror property, and use "Check teeth in the mirror". Your survivor turns and walks up to the mirror first. Complements the inventory-mirror item and the in-car mirror.
+[ ------ ]
+
+[ 09/19/26 v1.6.6 ]
+Changed
+- Check Teeth is now a short timed action: your survivor performs a brief animation (temporarily the flossing animation, no sound) and the reading only appears at the end. At a world mirror, the action now starts once you have finished walking up to and facing the mirror.
+
+Added
+- Sandbox setting "Check teeth in window reflections" (General page, off by default): when on, you can also Check Teeth by right-clicking a window and using its reflection.
+[ ------ ]
+
+[ 09/19/26 v1.6.7 ]
+Added
+- Check Teeth is now a proper timed action with its own animation: a plain one, and a "with mirror" one (the mirror is held up in your hand) when you check using a mirror item. The reading only appears at the end of the action.
+- Right-clicking a car from outside now offers "Check teeth in the car window's reflection" (the in-car rear-view mirror option is unchanged). Like other window reflections, it is gated by the "check teeth in window reflections" Sandbox setting.
+
+Changed
+- Checking teeth from any mirror inventory item (not just the plain Mirror) now holds that mirror in your main hand and plays the with-mirror animation.
+
+Fixed
+- At a world mirror, your survivor now turns, walks up, and turns to face the mirror again before checking, so moving no longer leaves you facing away.
+- Held items (weapons, tools) are no longer shown during the check-teeth animation.
+- Window reflections are now only offered when you are standing right at the window (same tile, or the tile on its other side) and could actually see yourself: not when the window is broken, has no glass, has its curtains closed, or is barricaded on your side.
+[ ------ ]
+
+[ 09/27/26 v1.7.0 ]
+Added
+- New "Dental Problems" mechanic. Neglecting long-term dental hygiene can cause cavities. A cavity is a 4-stage moodle that worsens over time if left untreated: Early Cavity -> Cavity -> Severe Cavity -> Dead Tooth. Every stage hurts, and the pain grows with each stage; a Dead Tooth is a constant, extreme toothache until you deal with it.
+- Three dental operations to treat a cavity, each accepting several interchangeable items so you can improvise:
+  - Scrape Tooth (Stage 1): a scalpel + something to disinfect with + a mirror + enough light. Saves the tooth.
+  - Fill Tooth (Stages 2-3): a Dental Drill + Tooth Filler + Tooth Cement + something to disinfect with + a mirror + light. Saves the tooth.
+  - Extract Tooth (any stage): Pliers, Metalworking Pliers or Vise Grips + something to disinfect with. No mirror or light needed. Permanently removes the tooth - the last resort.
+- Operations are offered from any mirror (inventory item, wall/furniture mirror, or car mirror) and from your dental tools, each tool only offering the operations it can perform (a scalpel offers Scrape/Extract, pliers only Extract, and so on).
+- Scrape and Fill use the same mirror logic as Check Teeth: at a wall or furniture mirror (clicked, or found nearby in the same room when you start from a tool), your survivor walks up to it and faces it before operating, keeping the tools in hand (the mirror is never equipped); otherwise the car mirror (while seated) or a mirror in your inventory works.
+- Disinfecting for an operation: by default a dressing (disinfected rag, handed back dirty afterwards; alcohol-soaked cotton balls; alcohol wipes) or a liquid antiseptic (a container whose main liquid is disinfectant, strong alcohol or mouthwash - only a small dose is poured, and a drop of alcohol in a bowl of water doesn't count - or a mouthwash item). The disinfection item is held in your off hand during the operation.
+- Operations can succeed or fail. Each attempt rolls an outcome (mostly your First Aid skill, plus some luck): critical failure, failure, success, or critical success. On a failure the procedure doesn't work (the cavity stays, or the tooth stays in) and you get pain and stress - a critical failure is much worse on both. A critical success does the job with less pain than usual (a perfect scrape doesn't hurt at all).
+- Each operation has a minimum First Aid level to attempt and a recommended level at which success is guaranteed: Extract (min 0, recommended 2), Scrape (min 1, recommended 3), Fill (min 2, recommended 5).
+- Every operation hurts afterwards: Scrape gives a brief mild ache, Fill a moderate one that lingers as a dull ache for a few days, and Extract an intense burst that fades to strong pain over a few days (painkillers help throughout).
+- Scrape Tooth has its own animation. Scrape Tooth and Fill Tooth each have their own sound effect, and rinsing with mouthwash has a rinse sound.
+- Three new dentist tools for the Fill operation, all needed together: a Dental Drill, a Tooth Filler (both reusable, with durability) and Tooth Cement (a consumable). All three are rare, found only in hospital/dentist storage; not craftable or forageable.
+- Missing teeth are tracked (up to 32) and reported by Check Teeth ("...I've lost X teeth.", or "...I've lost all of my teeth." at the maximum).
+- Losing all 32 teeth is a distinct "toothless" state: Check Teeth becomes Check Mouth (its reading talks about your mouth and gums), brushing becomes "Clean mouth with toothbrush" with mouth-appropriate messages, and flossing/tooth-picking are greyed out ("No teeth left to floss/pick").
+- Losing teeth has permanent consequences. Phantom Dental Pain is a full dental problem: recurring, uncurable episodes with their own 4-stage moodle (Slight -> Moderate -> Severe -> Agonizing) that build up, hold at a peak, then fade on their own over hours. How many teeth you've lost sets how bad an episode can get; you can't treat it, only wait it out, though painkillers still dull the ache. Eating also gets slower the more teeth you're missing (up to 5x by default). Both can be tuned or turned off in Sandbox.
+- Second dental problem: Mouth Infection - separate from cavities and independent of how many teeth you have. Four stages (Mild -> Moderate -> Severe -> Lethal), each hurting and depressing you more than the last; clinical names (Gingivitis, Periodontitis, Dental Abscess, Odontogenic Sepsis) show at a configurable First Aid level.
+- Curing it works on a continuous "healing" score that builds up over each cycle (default 4 days): good brushing days, mouthwash rinses and antibiotics all add healing; bad days subtract it. At the end of a cycle, how far you got decides whether it worsens, holds, or steps back a stage. Beating a stage always steps it down by ONE (Severe becomes Moderate, Lethal becomes Severe, and so on); only Mild, having no lower stage, disappears. Each step down restarts the healing and the cycle. Moderate needs at least one effective mouthwash, Severe and Lethal need mouthwash and antibiotics, before they can be beaten.
+- Antibiotics are recognised from the normal vanilla "Take" - no special action needed. Mouthwash and antibiotics each have their own treatment cooldown (default 4h each): doing them again too soon still works normally but gives no extra healing, with a heads-up before and after, exactly like brushing and flossing. Taking antibiotics while still on cooldown warns you up front ("It won't help my mouth infection since I already took some recently") so you can cancel - only when you actually have an infection.
+- Lethal is the end stage: it drains your head's health (the drain naturally stalls partway - that's expected). Whether it ultimately kills is controlled by a "cycles before death" Sandbox setting: -1 (default) means it's never fatal; 0 means you die the moment you reach Lethal; 1 or more means you die after that many full cycles spent at the Lethal stage. Antibiotics slow the drain.
+- A mouth infection can start from poor long-term hygiene, a critical failure during a cavity operation, or leaving a dead tooth untreated (which also worsens an existing infection by a stage each cycle).
+- New item: Mouthwash - a household hygiene item. "Use Mouthwash" works just like flossing (a once-a-day long-term hygiene boost, tracked separately so it stacks with flossing), and it also works as an antiseptic for operations. Found in bathrooms alongside toothbrushes, toothpaste and floss.
+- New craftable items, each mixed in a bowl with a whisk, fork or spoon and rinsed like mouthwash (stacks with flossing, also works as an antiseptic): Makeshift Mouthwash (a simple salt-water rinse, a bit weaker and only a few rinses) = clean water + salt; Homemade Mouthwash (as effective as store-bought) = strong alcohol or rubbing alcohol + salt + a dried herb. You can throw either one away to get the bowl back.
+- New Sandbox page "Dental Problems": toggles to enable cavities and mouth infection independently, max teeth lost (0 disables the whole feature), cavity risk threshold and progression speed, mouth infection (hygiene threshold, cycle length, cycles before death, First Aid level for clinical names, pain intensity, mouthwash/antibiotics/brushing healing effectiveness), and phantom dental pain (enable, progression/peak/regression speeds) plus the eating slowdown.
+- New Sandbox page "Dental Problems (Advanced)": cavity, infection and phantom-pain risk cadence (chance per check and hours between checks), the two treatment cooldowns, the crit-fail-to-infection risk multiplier, lethal drain speed, infection unhappiness intensity, and an expert "total teeth" knob (32 - a human mouth - not recommended to change).
+- New Sandbox page "Operations": whether operations can fail at all (turn it off and a would-be failure becomes a plain success), what operations disinfect with (None, Dressing, Liquid, Mouthwash only, or Any), whether Scrape and Fill require a mirror, how far to look for a nearby mirror, First Aid weight vs luck in the success roll, a global success multiplier, per-operation minimum/recommended First Aid levels, post-operation pain intensity, and failed-operation stress intensity - so you can make dental surgery as forgiving or as brutal as you like.
+- New General Sandbox settings: enable the mouth state moodle, and how many teeth your character has already lost at the start of a game (feeds straight into phantom pain, eating speed and the toothless state).
+- New Durability, Efficiency and Distribution settings for mouthwash (all three variants) and the three fill tools.
+- Mod Options: each sound effect of the mod (brushing, flossing, mouthwash, Scrape Tooth, Fill Tooth) can be turned off separately, next to "Message display duration".
+- New Advanced Sandbox settings for the duration of every action of the mod: brushing, flossing, picking your teeth, mouthwash rinse, Check Teeth, collecting fur, and each operation (Scrape, Fill, Extract).
+- Debug menu: "Remove Pain" clears lingering post-operation pain, and "Reset Cooldowns" clears both infection-treatment cooldowns.
+
+Changed
+- The two brush/paste formula-weight settings are replaced by a single "toothbrush to toothpaste weight ratio" (the paste takes whatever is left to reach 100), so they can't contradict each other.
+- The default "Brushes for a good day" is now 2 (was 1).
+- Higher maximums on several Sandbox sliders (toothbrush condition, toothpick uses, days to first bad level, days per level, brushes for a good day).
+- Toothbrushes are now a little rarer in world loot than toothpaste by default.
+- Picking your teeth with a toothpick is four times faster by default.
+- The "Effects" Sandbox page is merged into "General" (it only held three settings).
+- Removed the "WIP" tag from the mod: with this update the mod reaches its intended feature set and is considered complete.
+
+Fixed
+- Fixed toothbrushes, toothpaste and floss appearing in almost every bin. Two causes: the "more common in bathrooms" multiplier was also inflating their weight inside bins, and the mod was adding a duplicate rare entry alongside the common vanilla one. Trash loot now goes through the game's named bin lists with its own low chances (roughly one bin in ten holds one by default, tunable in Sandbox).
+
+Notes
+- The other operations and the mouthwash rinse reuse the flossing animation for now. Mouthwash uses a simple charge count; a dedicated Mouthwash fluid is planned for a later version.
+[ ------ ]
+
+[ 10/03/26 v1.7.1 ]
+Changed
+- New Sandbox page "Action Time": all the action duration settings (brushing, flossing, picking teeth, mouthwash rinse, Check Teeth, the three operations, collecting fur) moved there from the Advanced page.
+- Longer default action durations: brushing 320 (was 220), flossing 200 (was 160), picking teeth 120 (was 40), mouthwash rinse 200 (was 140), Check Teeth 160 (was 120), Scrape Tooth 400 (was 300), Fill Tooth 450 (was 360). Extract Tooth and collecting fur are unchanged. Existing saves keep their current values.
+[ ------ ]
+
+[ 10/04/26 v1.7.2 ]
+Changed
+- The Lethal stage of the mouth infection can now actually kill you. It first drains your head's health, which on its own leaves you at about a third of your health. After a set number of cycles at the Lethal stage (new Sandbox setting "cycles before it spreads", 1 by default) the infection spreads to your chest, then to the whole body if needed, until you die. Antibiotics slow the drain, and beating the stage back restores the health it took.
+- The "cycles before death" Sandbox setting is now "forced death after cycles": a safety net that kills you outright after that many cycles at the Lethal stage if the natural drain takes too long. Still off (-1) by default.
+- Marked as incompatible with Brush Your Damn Teeth Light.
+
+Fixed
+- Fixed the lethal mouth infection getting stuck at about a third of your health instead of draining it all the way.
+
+Removed
+- Removed the missing-teeth eating slowdown (and its two Sandbox settings). It worked in testing, but it changes the vanilla eating action, and a player reported being unable to eat at all with their mod list. Until the cause is found, eating is left completely untouched by this mod. The feature lives on in the new optional "Brush Your Damn Teeth - Experimental" sub-mod for those who want it.
+
+Added
+- New optional sub-mod "Brush Your Damn Teeth - Experimental": the same mod plus features still being tested (currently the missing-teeth eating slowdown). Enable either the main mod or the Experimental one, not both.
+[ ------ ]
+
+[ 10/31/26 v1.8.0 ]
+Added
+- Translations: Spanish, Italian, Portuguese (Brazilian, also used for Portuguese), German and Russian.
+- New item: Improvised Toothpaste, a very basic charcoal paste for low Cooking skill. Mix water in a bowl with charcoal using a whisk, fork or spoon (no Cooking level needed, a little Cooking XP). It cleans a bit worse and runs out a bit faster than makeshift toothpaste, and it tastes awful: brushing with it makes your character a little unhappy. You can throw it away to get the bowl back. Sandbox settings for its uses, efficiency, unhappiness and bathroom loot chance.
+- First Aid XP from dental care, each amount a Sandbox setting on the Advanced page: brushing your teeth (off by default), flossing (a tiny amount), picking your teeth (off by default), pulling out a tooth (small), scraping a tooth (moderate) and filling a tooth (large). Brushing, flossing and picking only grant XP while they still give their daily hygiene bonus, so they can't be farmed. A failed operation gives 40% of its XP.
+
+Changed
+- Dental operations now give more First Aid XP by default (they used to give a fixed 5 to 10 XP).
+- Carving toothpicks now gives many more of them: 12 from splinters, a broken stick or twigs (twigs are now accepted), and 42 from a whole long stick.
+- Making Makeshift Mouthwash now gives a little Cooking XP, like the toothpastes.
+
+Fixed
+- Items could sometimes vanish from the inventory screen after brushing, flossing, rinsing, checking teeth or an operation, until something else refreshed the inventory (most visible with inventory UI mods). The inventory now refreshes after every action from this mod.
+[ ------ ]
+
+[ 12/23/26 v2.0.0 ]
+Rebuilt from the ground up, now for multiplayer too. Your saves carry over.
+Added
+- Multiplayer: the server keeps everyone's dental state, and time offline doesn't count. Other players see the animations and hear brushing up close.
+- Treat another player: right-click them to scrape, fill or pull a tooth. They get a yes/no window, like a trade, and it goes better than on yourself.
+- Brushing and flossing are never blocked or wasted: right after, doing it again is worth little, then more and more until it is fully worth it again. The menu shows how much it is worth right now.
+- Eating and drinking dirty your teeth a little (sweets and sodas twice as much); brushing within an hour of a meal works better.
+- A good brushing day protects your progress if you miss the next one, and no cavity or infection starts the day after a good day.
+- Check Teeth tells you whether your teeth are getting better or worse, and what to do first.
+- Out of toothpaste? Brush straight from baking soda, salt, charcoal or a mint leaf with water nearby (servers can turn this off).
+- Operations show your chance of success and the First Aid level for 90%.
+- Mod Options: reading speed, and each sound on or off.
+- Admins can right-click a player to change their dental state for testing.
+Changed
+- Cleaner, quieter sounds heard only close by; reworked sitting animations.
+- Fewer, clearer Sandbox settings for the new rules. Your old settings are kept where the setting still exists.
+- Toothbrushes and toothpastes from 1.x keep their wear, floss and mouthwash keep what is left.
+Removed
+- The once-a-day floss and brush bonus limits (replaced by the gradual recovery above).
+- "Mouthwash only" as a disinfection mode for operations: mouthwash counts as a liquid antiseptic.
+[ ------ ]

@@ -1,0 +1,27 @@
+module BrushYourDamnTeeth
+{
+    /* Played on each client by BYDT_Sound.lua, like brushing: heard only close by. */
+    sound BYDT_FillTooth
+    {
+        category = Item,
+        maxInstancesPerEmitter = 2,
+        clip
+        {
+            file = media/sound/BYDT_FillTooth.ogg,
+            volume = 0.25,
+            distanceMax = 5,
+        }
+    }
+
+    sound BYDT_RinseMouth
+    {
+        category = Item,
+        maxInstancesPerEmitter = 2,
+        clip
+        {
+            file = media/sound/BYDT_RinseMouth.ogg,
+            volume = 0.25,
+            distanceMax = 5,
+        }
+    }
+}
