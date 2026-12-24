@@ -16,7 +16,7 @@ end
 -- Time fields, shifted together when a character is away (see R.pause). Upper
 -- layers add their own.
 R.TIME_FIELDS = R.TIME_FIELDS or {
-    "lastBrushTime", "lastBrushDoneTime", "lastFlossTime", "lastMealTime", "cavityStageTime", "lastDentalCheck",
+    "lastBrushTime", "lastBrushDoneTime", "lastFlossTime", "lastMealTime", "lastChewTime", "cavityStageTime", "lastDentalCheck",
     "deadToothInfectTime", "cavityGraceUntil", "infectionStageTime", "lastInfectionCheck",
     "infectionLastAntibiotics", "phantomPhaseTime", "lastPhantomCheck",
     "opPainBurstUntil", "opPainSustainedUntil", "lastSeen", "lastExtractionTime",
@@ -162,8 +162,10 @@ function R.mealBonus(d, now)
 end
 
 -- Eating or drinking (not water): `portion` 0 to 1 of the item. Returns the hygiene lost.
-function R.ate(d, now, portion, sugary)
+-- `chewed`: food that needs chewing (BYDT_Food.lua), remembered for toothpicks.
+function R.ate(d, now, portion, sugary, chewed)
     d.lastMealTime = now
+    if chewed then d.lastChewTime = now end
     if C.food.sugaryOnly and not sugary then return 0 end
     local loss = C.food.loss * clamp01(portion or 1) * (sugary and C.food.sugaryMult or 1)
     if C.food.dailyCap > 0 then

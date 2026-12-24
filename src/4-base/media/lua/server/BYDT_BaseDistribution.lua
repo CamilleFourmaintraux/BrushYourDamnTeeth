@@ -1,6 +1,10 @@
 -- Full edition loot: where its items spawn (sandbox chances, 0 = never) and how
 -- worn they are when found. Same lists and defaults as 1.x.
 if isClient() then return end
+require "BYDT_Distribution"
+
+-- Baking soda goes into toothpaste and mouthwash here: found more often.
+table.insert(BYDT.LOOT_MULTIPLIERS, { item = "BakingSoda", key = "BakingSodaProcMultiplier", default = 1.5 })
 
 local function sv(key, default)
     local v = SandboxVars and SandboxVars.BYDT and SandboxVars.BYDT[key]

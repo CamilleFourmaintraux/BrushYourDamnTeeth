@@ -55,7 +55,7 @@ end
 S.STATE_FIELDS = S.STATE_FIELDS or {
     "dentalHygiene", "lastBrushTime", "cavityStage", "infectionStage", "phantomStage",
     "teethPulled", "hygieneTrend", "streakDisplay", "worstLevelToday", "lastFlossTime",
-    "brushPointsToday", "lastBrushDoneTime", "lastMealTime", "infectionLastAntibiotics",
+    "brushPointsToday", "lastBrushDoneTime", "lastMealTime", "lastChewTime", "infectionLastAntibiotics",
 }
 
 -- Every client knows every online player's cavity stage, so the menu for treating
@@ -380,6 +380,7 @@ function S.brush(player, args)
     S.addXp(player, "brush", value)
     if homemade then
         S.useHomemade(paste, C.homemadeUses(homemade))
+        if C.substituteUnhappiness > 0 then S.addUnhappiness(player, C.substituteUnhappiness) end
     elseif paste then
         S.useDrainable(paste, C.toothpasteDef(paste:getType()).uses)
     end

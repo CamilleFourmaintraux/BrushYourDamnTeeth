@@ -160,19 +160,40 @@ module Base
         }
     }
 
-    /* Mouthwash (Cooking) */
-    craftRecipe BYDT_MakeMakeshiftMouthwash
+    /* Mouthwash (Cooking): improvised (salt water), makeshift (alcohol with baking
+       soda or salt), homemade (alcohol, baking soda and a dried herb). */
+    craftRecipe BYDT_MakeImprovisedMouthwash
     {
         timedAction = MixingBowl,
         time = 20,
+        Tags = AnySurfaceCraft;Cooking,
+        category = Cooking,
+        xpAward = Cooking:3,
+        inputs
+        {
+            item 1 [Base.Bowl;Base.ClayBowl] mode:destroy flags[IsFull;ItemCount],
+            -fluid 0.3 categories[Water] mode:mixture,
+            item 1 [Base.Salt],
+            item 1 tags[base:fork;base:mixingutensil;base:spoon] mode:keep flags[MayDegradeVeryLight],
+        }
+        outputs
+        {
+            item 1 Base.ImprovisedMouthwash,
+        }
+    }
+
+    craftRecipe BYDT_MakeMakeshiftMouthwash
+    {
+        timedAction = MixingBowl,
+        time = 60,
         Tags = AnySurfaceCraft;Cooking,
         category = Cooking,
         xpAward = Cooking:5,
         inputs
         {
             item 1 [Base.Bowl;Base.ClayBowl] mode:destroy flags[IsFull;ItemCount],
-            -fluid 0.3 categories[Water] mode:mixture,
-            item 1 [Base.Salt],
+            -fluid 0.3 [RubbingAlcohol;Whiskey;Vodka;Rum;Gin;Brandy;Scotch;Tequila] mode:mixture,
+            item 1 [Base.BakingSoda;Base.Salt],
             item 1 tags[base:fork;base:mixingutensil;base:spoon] mode:keep flags[MayDegradeVeryLight],
         }
         outputs
@@ -192,8 +213,8 @@ module Base
         inputs
         {
             item 1 [Base.Bowl;Base.ClayBowl] mode:destroy flags[IsFull;ItemCount],
-            -fluid 0.3 [RubbingAlcohol;Whiskey;Vodka;Rum;Gin;Brandy] mode:mixture,
-            item 1 [Base.Salt],
+            -fluid 0.3 [RubbingAlcohol;Whiskey;Vodka;Rum;Gin;Brandy;Scotch;Tequila] mode:mixture,
+            item 1 [Base.BakingSoda],
             item 1 [Base.MintHerbDried;Base.SageDried;Base.BlackSageDried;Base.ThymeDried;Base.RosemaryDried],
             item 1 tags[base:fork;base:mixingutensil;base:spoon] mode:keep flags[MayDegradeVeryLight],
         }
@@ -211,7 +232,7 @@ module Base
         category = Cooking,
         inputs
         {
-            item 1 [Base.MakeshiftMouthwash;Base.HomemadeMouthwash] mode:destroy flags[ItemCount;Prop2],
+            item 1 [Base.ImprovisedMouthwash;Base.MakeshiftMouthwash;Base.HomemadeMouthwash] mode:destroy flags[ItemCount;Prop2],
         }
         outputs
         {

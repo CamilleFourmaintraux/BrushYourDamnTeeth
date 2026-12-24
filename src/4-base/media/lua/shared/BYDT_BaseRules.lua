@@ -28,8 +28,17 @@ function R.checkAdvice(d)
 end
 
 -- ============================================================== toothpick
+-- Full value once per chewed meal, within C.pick.mealHours of it; otherwise
+-- C.pick.withoutMeal (nothing is stuck between the teeth after soup).
+function R.pickAfterMeal(d, now)
+    local chewed = d.lastChewTime
+    if not chewed or now < chewed or now - chewed > C.pick.mealHours then return false end
+    return not d.lastPickTime or d.lastPickTime < chewed
+end
+
 function R.pickValue(d, now)
-    return math.min(1, R.recovered(d.lastPickTime, now, C.flossRecoveryHours) * R.mealBonus(d, now))
+    if R.pickAfterMeal(d, now) then return 1 end
+    return math.max(0, math.min(1, C.pick.withoutMeal))
 end
 
 function R.pick(d, now)
@@ -78,14 +87,15 @@ function R.healCap(d)
 end
 
 -- Returns "effective", "ineffective" (rinsed too soon) or nil (no infection).
-function R.mouthwashInfection(d, now)
+-- `heal` scales the healing (a swig of spirits helps half as much).
+function R.mouthwashInfection(d, now, heal)
     local stage = d.infectionStage or 0
     if stage <= 0 then return nil end
     local last = d.infectionLastMouthwash
     if last and now - last < C.infection.mouthwashCooldownHours then return "ineffective" end
     d.infectionLastMouthwash = now
     d.infectionMouthwashStage = stage
-    local heal = (C.infection.healMouthwash[stage] or 0) * C.infection.healMouthwashMult
+    heal = (C.infection.healMouthwash[stage] or 0) * C.infection.healMouthwashMult * (heal or 1)
     d.infectionHealing = math.min(math.max(0, (d.infectionHealing or 0) + heal), R.healCap(d))
     return "effective"
 end

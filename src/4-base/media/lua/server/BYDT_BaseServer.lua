@@ -68,14 +68,38 @@ function S.pick(player, args)
 end
 
 -- ================================================================ mouthwash
+-- The main fluid of a bottle, if it is a spirit a character would rinse with.
+function S.spiritsFluid(item)
+    local fc = item and item.getFluidContainer and item:getFluidContainer()
+    if not fc or fc:isEmpty() or fc:getAmount() < C.mouthwash.swig.litres - 1e-6 then return nil end
+    local name
+    pcall(function() name = string.lower(tostring(fc:getPrimaryFluid():getFluidTypeString())) end)
+    if name and C.mouthwashSpirits[name] then return fc end
+    return nil
+end
+
+-- args.item: a mouthwash, or (args.swig) a bottle of spirits.
 function S.mouthwash(player, args)
     local d = S.ensure(player)
     local item = S.findItem(player, args.item)
-    local def = item and C.mouthwashDef(item:getType())
+    if not item then return end
+    local def, fc = nil, nil
+    if args.swig then
+        fc = S.spiritsFluid(item)
+        def = fc and C.mouthwash.swig
+    else
+        def = C.mouthwashDef(item:getType())
+    end
     if not def then return end
     local gained = R.mouthwash(d, today(), def.gain)
-    S.useDrainable(item, def.uses)
-    local infection = R.mouthwashInfection(d, now())
+    if fc then
+        fc:adjustAmount(math.max(0, fc:getAmount() - C.mouthwash.swig.litres))
+        if isServer() then item:syncItemFields() end
+    else
+        S.useDrainable(item, def.uses)
+    end
+    if (def.unhappiness or 0) > 0 then S.addUnhappiness(player, def.unhappiness) end
+    local infection = R.mouthwashInfection(d, now(), def.heal)
     if infection == "effective" then
         S.note(player, "UI_BYDT_Infection_mouthwash_effective")
     elseif infection == "ineffective" then

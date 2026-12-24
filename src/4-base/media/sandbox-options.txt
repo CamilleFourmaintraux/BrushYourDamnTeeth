@@ -149,9 +149,49 @@ option BYDT.MakeshiftMouthwashGain
     type = double,
     min = 0.0,
     max = 1.0,
-    default = 0.02,
+    default = 0.04,
     page = BYDT_Efficiency,
     translation = BYDT_MakeshiftMouthwashGain,
+}
+
+option BYDT.ImprovisedMouthwashGain
+{
+    type = double,
+    min = 0.0,
+    max = 1.0,
+    default = 0.03,
+    page = BYDT_Efficiency,
+    translation = BYDT_ImprovisedMouthwashGain,
+}
+
+option BYDT.ImprovisedMouthwashUnhappiness
+{
+    type = double,
+    min = 0.0,
+    max = 50.0,
+    default = 3.0,
+    page = BYDT_Efficiency,
+    translation = BYDT_ImprovisedMouthwashUnhappiness,
+}
+
+option BYDT.SpiritsRinseGain
+{
+    type = double,
+    min = 0.0,
+    max = 1.0,
+    default = 0.02,
+    page = BYDT_Efficiency,
+    translation = BYDT_SpiritsRinseGain,
+}
+
+option BYDT.SpiritsRinseUnhappiness
+{
+    type = double,
+    min = 0.0,
+    max = 50.0,
+    default = 15.0,
+    page = BYDT_Efficiency,
+    translation = BYDT_SpiritsRinseUnhappiness,
 }
 
 option BYDT.MouthwashGainLimitPerDay
@@ -189,9 +229,19 @@ option BYDT.MakeshiftMouthwashUses
     type = integer,
     min = 1,
     max = 1000,
-    default = 5,
+    default = 10,
     page = BYDT_Durability,
     translation = BYDT_MakeshiftMouthwashUses,
+}
+
+option BYDT.ImprovisedMouthwashUses
+{
+    type = integer,
+    min = 1,
+    max = 1000,
+    default = 5,
+    page = BYDT_Durability,
+    translation = BYDT_ImprovisedMouthwashUses,
 }
 
 option BYDT.DentalDrillDurability
@@ -252,6 +302,26 @@ option BYDT.ToothpickGain
     default = 0.02,
     page = BYDT_Efficiency,
     translation = BYDT_ToothpickGain,
+}
+
+option BYDT.ToothpickMealHours
+{
+    type = double,
+    min = 0.0,
+    max = 24.0,
+    default = 3.0,
+    page = BYDT_Efficiency,
+    translation = BYDT_ToothpickMealHours,
+}
+
+option BYDT.ToothpickWithoutMeal
+{
+    type = double,
+    min = 0.0,
+    max = 1.0,
+    default = 0.10,
+    page = BYDT_Efficiency,
+    translation = BYDT_ToothpickWithoutMeal,
 }
 
 option BYDT.FirstAidXpToothpick
@@ -432,4 +502,24 @@ option BYDT.ToothpickTrashProcChance
     default = 0.6,
     page = BYDT_Distribution,
     translation = BYDT_ToothpickTrashProcChance,
+}
+
+option BYDT.ToothpasteSubstituteUnhappiness
+{
+    type = double,
+    min = 0.0,
+    max = 50.0,
+    default = 15.0,
+    page = BYDT_Efficiency,
+    translation = BYDT_ToothpasteSubstituteUnhappiness,
+}
+
+option BYDT.BakingSodaProcMultiplier
+{
+    type = double,
+    min = 0.0,
+    max = 5.0,
+    default = 1.5,
+    page = BYDT_Distribution,
+    translation = BYDT_BakingSodaProcMultiplier,
 }

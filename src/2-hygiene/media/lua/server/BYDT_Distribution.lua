@@ -8,12 +8,16 @@ local function sv(key, default)
 end
 
 -- ======================================================== spawn chances
-local MULTIPLIERS = {
+-- Public: an edition with more uses for an item can add its own line.
+BYDT = BYDT or {}
+BYDT.LOOT_MULTIPLIERS = BYDT.LOOT_MULTIPLIERS or {}
+local MULTIPLIERS = BYDT.LOOT_MULTIPLIERS
+for _, m in ipairs({
     { item = "Mirror",      key = "MirrorProcMultiplier",      default = 1.0 },
     { item = "Toothbrush",  key = "ToothbrushProcMultiplier",  default = 1.5 },
     { item = "Toothpaste",  key = "ToothpasteProcMultiplier",  default = 2.0 },
     { item = "DentalFloss", key = "DentalFlossProcMultiplier", default = 1.0 },
-}
+}) do table.insert(MULTIPLIERS, m) end
 
 -- Found in bathroom bins only; other bins keep whatever vanilla gives them.
 local TRASH = {

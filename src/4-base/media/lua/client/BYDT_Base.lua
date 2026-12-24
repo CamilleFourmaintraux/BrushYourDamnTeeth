@@ -102,6 +102,15 @@ function BYDT_RinseMouthAction:isValid()
     return self.character:getInventory():contains(self.item)
 end
 
+-- A swig of spirits is held in the main hand, like a drink.
+local function spiritsFluid(item)
+    local fc = item and item.getFluidContainer and item:getFluidContainer()
+    if not fc or fc:isEmpty() or fc:getAmount() < C.mouthwash.swig.litres - 1e-6 then return nil end
+    local name
+    pcall(function() name = string.lower(tostring(fc:getPrimaryFluid():getFluidTypeString())) end)
+    return name and C.mouthwashSpirits[name] and name or nil
+end
+
 function BYDT_RinseMouthAction:start()
     Core.saveAndClearHands(self.character, nil, self.item)
     self:setActionAnim("RinseMouth")
@@ -110,24 +119,25 @@ end
 
 function BYDT_RinseMouthAction:perform()
     self:finish(true)
-    Client.send(self.character, "mouthwash", { item = self.item:getID() })
+    Client.send(self.character, "mouthwash", { item = self.item:getID(), swig = self.swig })
     ISBaseTimedAction.perform(self)
 end
 
-function BYDT_RinseMouthAction:new(character, item)
+function BYDT_RinseMouthAction:new(character, item, swig)
     local o = BYDT_TeethAction.new(self, character, C.mouthwash.actionTime, true)
     o.item = item
+    o.swig = swig == true
     return o
 end
 
-local function onRinse(player, item)
-    local action = BYDT_RinseMouthAction:new(player, item)
+local function onRinse(player, item, swig)
+    local action = BYDT_RinseMouthAction:new(player, item, swig)
     Core.queueTake(player, item, action)
     ISTimedActionQueue.add(action)
 end
 
 -- What a rinse does right now: hygiene (until the day's limit) and the infection.
-local function mouthwashText(player)
+local function mouthwashText(player, def)
     local state = Client.state(player)
     local today = R.today(getGameTime())
     local copy = { mouthwashDay = state.mouthwashDay, mouthwashGainToday = state.mouthwashGainToday }
@@ -135,11 +145,17 @@ local function mouthwashText(player)
     -- Two separate effects, each on its own line: hygiene (once a day), infection (cooldown).
     local lines = { " " .. Client.valueColor(value) .. " " .. getText("Tooltip_BYDT_MouthwashHygiene", math.floor(value * 100 + 0.5)) }
     if value <= 0 then lines[#lines + 1] = " <RGB:1,1,1> " .. getText("Tooltip_BYDT_MouthwashDayFull") end
+    if (def.unhappiness or 0) >= 10 then
+        lines[#lines + 1] = " " .. Client.valueColor(0) .. " " .. getText("Tooltip_BYDT_TastesAwful")
+    elseif (def.unhappiness or 0) > 0 then
+        lines[#lines + 1] = " " .. Client.valueColor(0.5) .. " " .. getText("Tooltip_BYDT_TastesBad")
+    end
     if (state.infectionStage or 0) > 0 then
         local last = state.infectionLastMouthwash
         local hours = C.infection.mouthwashCooldownHours
         if not last or now() - last >= hours then
-            lines[#lines + 1] = " " .. Client.valueColor(1) .. " " .. getText("Tooltip_BYDT_MouthwashHelps")
+            local key = (def.heal or 1) < 1 and "Tooltip_BYDT_MouthwashHelpsLittle" or "Tooltip_BYDT_MouthwashHelps"
+            lines[#lines + 1] = " " .. Client.valueColor(def.heal or 1) .. " " .. getText(key)
         else
             lines[#lines + 1] = " " .. Client.valueColor(0) .. " " .. getText("Tooltip_BYDT_MouthwashTooSoon",
                                                                            math.max(1, math.ceil(last + hours - now())))
@@ -165,9 +181,11 @@ local function onFillInventoryMenu(playerNum, context, items)
             option.notAvailable = true
             setTooltip(option, label, getText("Tooltip_BYDT_NoTeethToPick"))
         else
+            -- Worth it once after each meal that was chewed, within a few hours.
             local value = R.pickValue(state, now())
-            local text = Client.valueText(value, state.lastPickTime, C.flossRecoveryHours)
-            if value > 0 then text = text .. Client.mealText(state) end
+            local text = " " .. Client.valueColor(value) .. " " .. getText("Tooltip_BYDT_Efficiency", math.floor(value * 100 + 0.5))
+            local key = R.pickAfterMeal(state, now()) and "Tooltip_BYDT_PickAfterMeal" or "Tooltip_BYDT_PickNoMeal"
+            text = text .. " <LINE> <RGB:1,1,1> " .. getText(key, math.floor(C.pick.mealHours + 0.5))
             setTooltip(option, label, text)
         end
     end
@@ -175,8 +193,16 @@ local function onFillInventoryMenu(playerNum, context, items)
     local wash = Core.pickItem(items, isMouthwash)
     if wash then
         local label = getText("ContextMenu_BYDT_UseMouthwash")
-        local option = context:addOption(label, player, onRinse, wash)
-        setTooltip(option, label, mouthwashText(player))
+        local option = context:addOption(label, player, onRinse, wash, false)
+        setTooltip(option, label, mouthwashText(player, C.mouthwashDef(wash:getType())))
+    end
+
+    -- No mouthwash at all: a swig of spirits, spat out.
+    local bottle = Core.pickItem(items, function(item) return spiritsFluid(item) ~= nil end)
+    if bottle then
+        local label = getText("ContextMenu_BYDT_RinseWithSpirits")
+        local option = context:addOption(label, player, onRinse, bottle, true)
+        setTooltip(option, label, mouthwashText(player, C.mouthwash.swig))
     end
 end
 

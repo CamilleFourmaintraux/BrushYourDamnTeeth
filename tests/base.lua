@@ -77,10 +77,13 @@ local function item(kind, fields)
     function it:getContainer() return self.container end
     it.md = {}
     function it:getModData() return self.md end
-    if fields and fields.water then
-        local fc = { amount = fields.water }
+    if fields and (fields.water or fields.spirit) then
+        local fc = { amount = fields.water or fields.amount }
         function fc:isEmpty() return self.amount <= 0 end
-        function fc:contains(f) return f == Fluid.Water end
+        function fc:contains(f) return fields.water ~= nil and f == Fluid.Water end
+        function fc:getPrimaryFluid()
+            return { getFluidTypeString = function() return fields.spirit or "Water" end }
+        end
         function fc:getAmount() return self.amount end
         function fc:adjustAmount(v) self.amount = v end
         it.fc = fc
@@ -213,12 +216,27 @@ do
     local d = S.ensure(p)
     d.dentalHygiene = 0.5
     S.pick(p, { item = pick.id })
-    check(near(d.dentalHygiene, 0.52) and d.lastPickTime == hours, "a toothpick adds its gain")
+    check(near(d.dentalHygiene, 0.502) and lastNote() == "UI_BYDT_Pick_NoEffect",
+          "no chewed meal: a toothpick is almost useless")
     check(#p.items == 0, "a toothpick is used up (1 use by default)")
-    check(lastNote() == "UI_BYDT_Pick_Done", "picking is reported")
+    S.ate(p, 1, false, false)
+    check(not R.pickAfterMeal(S.ensure(p), hours), "soup leaves nothing to pick")
+    hours = hours + 1
+    S.ate(p, 1, false, true)
+    hours = hours + 2
+    d = S.ensure(p)
+    d.dentalHygiene = 0.5
+    local p2 = newPlayer_give(p, "Toothpick", { cond = 100, condMax = 100 })
+    S.pick(p, { item = p2.id })
+    check(near(d.dentalHygiene, 0.52) and d.lastPickTime == hours and lastNote() == "UI_BYDT_Pick_Done",
+          "within 3 h of a chewed meal: full gain")
     local again = newPlayer_give(p, "Toothpick", { cond = 100, condMax = 100 })
     S.pick(p, { item = again.id })
-    check(near(d.dentalHygiene, 0.52) and lastNote() == "UI_BYDT_Pick_NoEffect", "worth nothing right after")
+    check(near(d.dentalHygiene, 0.522) and lastNote() == "UI_BYDT_Pick_NoEffect", "once per meal")
+    S.ate(p, 1, false, true)
+    hours = hours + 3.5
+    check(not R.pickAfterMeal(d, hours), "too long after the meal")
+    hours = hours - 6
     check(d.lastFlossTime == nil, "picking doesn't count as flossing")
 end
 
@@ -282,8 +300,48 @@ do
     local paste = newPlayer_give(p, "ImprovisedToothpaste")
     S.ensure(p)
     S.brush(p, { brush = brush.id, paste = paste.id })
-    check(p.unhappy >= 5, "charcoal paste spoils the mood")
+    check(p.unhappy >= 5 and p.unhappy < 15, "charcoal paste spoils the mood a little")
     check(paste:getCurrentUses() == 975, "charcoal paste: 40 uses")
+
+    -- Raw charcoal (a substitute) is much worse; real toothpaste costs nothing.
+    local p2 = newPlayer()
+    newPlayer_give(p2, "WaterBottle", { water = 1 })
+    local coal = newPlayer_give(p2, "Charcoal")
+    S.ensure(p2)
+    S.brush(p2, { paste = coal.id })
+    check(p2.unhappy >= 15, "brushing with raw charcoal tastes awful")
+    local p3 = newPlayer()
+    local real = newPlayer_give(p3, "Toothpaste")
+    S.ensure(p3)
+    S.brush(p3, { paste = real.id })
+    check(p3.unhappy == 0, "toothpaste: no unhappiness")
+end
+
+-- ------------------------------------------------------------ mouthwash tiers
+do
+    local p = newPlayer()
+    local salt = newPlayer_give(p, "ImprovisedMouthwash", { doses = 20 })
+    local d = S.ensure(p)
+    d.dentalHygiene = 0.5
+    S.mouthwash(p, { item = salt.id })
+    check(near(d.dentalHygiene, 0.53) and p.unhappy == 3, "salt water: small gain, tastes bad")
+
+    local p2 = newPlayer()
+    local vodka = newPlayer_give(p2, "Vodka", { spirit = "Vodka", amount = 0.5 })
+    local water = newPlayer_give(p2, "WaterBottle", { water = 1 })
+    d = S.ensure(p2)
+    d.dentalHygiene = 0.5
+    S.mouthwash(p2, { item = water.id, swig = true })
+    check(near(d.dentalHygiene, 0.5) and water.fc.amount == 1, "water isn't a spirit")
+    S.mouthwash(p2, { item = vodka.id, swig = true })
+    check(near(d.dentalHygiene, 0.52) and near(vodka.fc.amount, 0.45) and p2.unhappy == 15,
+          "a swig of vodka: a little hygiene, 50 ml, awful taste")
+    d.infectionStage, d.infectionHealing = 2, 0
+    hours = hours + 5
+    S.mouthwash(p2, { item = vodka.id, swig = true })
+    check(near(d.infectionHealing, 0.25) and lastNote() == "UI_BYDT_Infection_mouthwash_effective",
+          "spirits help an infection half as much")
+    hours = hours - 5
 end
 
 -- ------------------------------------------------------------ filling

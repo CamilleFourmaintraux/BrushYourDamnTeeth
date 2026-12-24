@@ -145,6 +145,21 @@ module Base
         Tags                 = base:Disinfectant,
     }
 
+    item ImprovisedMouthwash
+    {
+        DisplayCategory      = Household,
+        ItemType             = base:drainable,
+        UseDelta             = 0.05,
+        UseWhileEquipped     = false,
+        cantBeConsolided     = true,
+        Weight               = 2.0,
+        Icon                 = BowlFull,
+        StaticModel          = BYDT_MakeshiftToothpaste,
+        WorldStaticModel     = BYDT_MakeshiftToothpaste,
+        Tooltip              = Tooltip_BYDT_ImprovisedMouthwash,
+        Tags                 = base:Disinfectant,
+    }
+
     item MakeshiftMouthwash
     {
         DisplayCategory      = Household,

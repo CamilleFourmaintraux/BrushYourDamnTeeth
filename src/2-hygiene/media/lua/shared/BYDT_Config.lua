@@ -71,6 +71,8 @@ function C.homemadeUses(def)
     return math.max(1, math.floor(def.uses * C.homemadeUsesMult + 0.5))
 end
 C.homemadeEffMult = 1.0
+-- Unhappiness from brushing straight from a substitute (the full edition sets it).
+C.substituteUnhappiness = 0
 C.homemadeUsesMult = 1.0
 -- Sandbox switch: brushing straight from these items (on by default).
 C.substitutesEnabled = true

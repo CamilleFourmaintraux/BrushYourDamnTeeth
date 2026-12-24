@@ -1,4 +1,5 @@
 -- Time passing for every character: pain, mood, cavities, infection, the daily rating.
+require "BYDT_Food"
 require "BYDT_Server"
 
 if isClient() then return end
@@ -225,9 +226,9 @@ function S.isSugaryFood(item)
     return S.isSugaryName(item:getType())
 end
 
-function S.ate(player, portion, sugary)
+function S.ate(player, portion, sugary, chewed)
     local d = S.ensure(player)
-    R.ate(d, now(), portion, sugary)
+    R.ate(d, now(), portion, sugary, chewed)
     S.pushState(player)
 end
 
@@ -239,7 +240,7 @@ local function mealOf(action)
     if not item or ANTIBIOTICS[item:getType()] or not instanceof(item, "Food") then return nil end
     local ok, feeds = pcall(function() return item:getHungChange() < 0 or item:getThirstChange() < 0 end)
     if not (ok and feeds) then return nil end
-    return { portion = action.percentage or 1, sugary = S.isSugaryFood(item) }
+    return { portion = action.percentage or 1, sugary = S.isSugaryFood(item), chewed = BYDT.needsChewing(item) }
 end
 
 -- A drink counts by what was drunk: a can (0.33 L) is a whole serving, a sip
@@ -269,7 +270,7 @@ local function hookMeal(className, read)
         if meal then
             local portion = meal.portion
             if meal.fc then portion = math.min(1, math.max(0, meal.before - meal.fc:getAmount()) / SERVING_LITRES) end
-            if portion > 0 then S.ate(self.character, portion, meal.sugary) end
+            if portion > 0 then S.ate(self.character, portion, meal.sugary, meal.chewed) end
         end
         return result
     end

@@ -17,21 +17,28 @@ C.improvisedUnhappiness = 5
 C.extraFloss.HomemadeDentalFloss  = { gain = 0.06, uses = 10 }
 C.extraFloss.MakeshiftDentalFloss = { gain = 0.04, uses = 5 }
 
--- A toothpick picks out what's stuck: a little gain, worth it again after as long
--- as flossing (FlossRecoveryHours), and kept apart from flossing.
-C.pick = { gain = 0.02, uses = 1, actionTime = 120 }
+-- A toothpick picks out what's stuck after a meal you chewed: full effect within
+-- `mealHours` of it (once per meal), almost nothing otherwise. Apart from flossing.
+C.pick = { gain = 0.02, uses = 1, actionTime = 120, mealHours = 3, withoutMeal = 0.10 }
 
 -- Mouthwash: a rinse raises hygiene, up to `dailyLimit` a dental day, and helps a
--- mouth infection heal (once every `infectionCooldownHours`).
+-- mouth infection heal (once every `infectionCooldownHours`). From best to worst:
+-- store-bought, homemade, makeshift, improvised (salt water), and a swig of spirits
+-- straight from the bottle, which tastes awful and helps the infection half as much.
 C.mouthwash = {
     actionTime = 200,
     dailyLimit = 0.04,
     items = {
-        Mouthwash          = { gain = 0.06, uses = 25 },
-        HomemadeMouthwash  = { gain = 0.06, uses = 20 },
-        MakeshiftMouthwash = { gain = 0.02, uses = 5 },
+        Mouthwash           = { gain = 0.06, uses = 25, unhappiness = 0, heal = 1 },
+        HomemadeMouthwash   = { gain = 0.06, uses = 20, unhappiness = 0, heal = 1 },
+        MakeshiftMouthwash  = { gain = 0.04, uses = 10, unhappiness = 0, heal = 1 },
+        ImprovisedMouthwash = { gain = 0.03, uses = 5,  unhappiness = 3, heal = 1 },
     },
+    swig = { gain = 0.02, litres = 0.05, unhappiness = 15, heal = 0.5 },
 }
+-- Spirits a character will rinse their mouth with (fluid types).
+C.mouthwashSpirits = { whiskey = true, vodka = true, rum = true, gin = true, brandy = true,
+                       scotch = true, tequila = true }
 C.infection.healMouthwash = { 1.50, 0.50, 0.25, 0.15 }
 C.infection.healMouthwashMult = 1.0
 C.infection.mouthwashCooldownHours = 4
@@ -65,6 +72,9 @@ local function loadBase(sv, num, bool)
     C.pick.gain = num("ToothpickGain", C.pick.gain)
     C.pick.uses = math.max(1, num("ToothpickUses", C.pick.uses))
     C.pick.actionTime = num("ToothpickActionTime", C.pick.actionTime)
+    C.substituteUnhappiness = math.max(0, num("ToothpasteSubstituteUnhappiness", 15))
+    C.pick.mealHours = math.max(0, num("ToothpickMealHours", C.pick.mealHours))
+    C.pick.withoutMeal = num("ToothpickWithoutMeal", C.pick.withoutMeal)
 
     local m, items = C.mouthwash, C.mouthwash.items
     m.actionTime = num("MouthwashActionTime", m.actionTime)
@@ -75,6 +85,11 @@ local function loadBase(sv, num, bool)
     items.Mouthwash.uses = math.max(1, num("MouthwashUses", items.Mouthwash.uses))
     items.HomemadeMouthwash.uses = math.max(1, num("HomemadeMouthwashUses", items.HomemadeMouthwash.uses))
     items.MakeshiftMouthwash.uses = math.max(1, num("MakeshiftMouthwashUses", items.MakeshiftMouthwash.uses))
+    items.ImprovisedMouthwash.gain = num("ImprovisedMouthwashGain", items.ImprovisedMouthwash.gain)
+    items.ImprovisedMouthwash.uses = math.max(1, num("ImprovisedMouthwashUses", items.ImprovisedMouthwash.uses))
+    items.ImprovisedMouthwash.unhappiness = num("ImprovisedMouthwashUnhappiness", items.ImprovisedMouthwash.unhappiness)
+    m.swig.gain = num("SpiritsRinseGain", m.swig.gain)
+    m.swig.unhappiness = num("SpiritsRinseUnhappiness", m.swig.unhappiness)
     C.infection.healMouthwashMult = num("InfectionHealMouthwash", C.infection.healMouthwashMult)
     C.infection.mouthwashCooldownHours = num("InfectionMouthwashCooldownHours", C.infection.mouthwashCooldownHours)
 
@@ -89,6 +104,8 @@ local function loadBase(sv, num, bool)
     C.xp.pick = num("FirstAidXpToothpick", C.xp.pick)
 end
 
+-- Brushing straight from baking soda, salt, charcoal or mint tastes awful.
+C.substituteUnhappiness = 15
 C.loaders = C.loaders or {}
 table.insert(C.loaders, loadBase)
 if C.load then C.load() end
