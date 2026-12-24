@@ -1,0 +1,12 @@
+module Base
+{
+    /* Pouring a bowl out on the ground, like the game's "Pour on Ground". */
+    timedAction BYDT_PourBowlOnGround
+    {
+        metabolics = SedentaryActivity,
+        actionAnim = Pour,
+        animVarKey = PourType,
+        animVarVal = bowl,
+        sound = PourLiquidOnGround,
+    }
+}

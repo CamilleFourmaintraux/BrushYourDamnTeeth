@@ -228,11 +228,11 @@ module Base
     {
         time = 30,
         Tags = InHandCraft,
-        timedAction = MixingBowl,
+        timedAction = BYDT_PourBowlOnGround,
         category = Cooking,
         inputs
         {
-            item 1 [Base.ImprovisedMouthwash;Base.MakeshiftMouthwash;Base.HomemadeMouthwash] mode:destroy flags[ItemCount;Prop2],
+            item 1 [Base.ImprovisedMouthwash;Base.MakeshiftMouthwash;Base.HomemadeMouthwash] mode:destroy flags[ItemCount;Prop1],
         }
         outputs
         {
