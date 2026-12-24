@@ -1,0 +1,8 @@
+{
+  "Moodles_BYDT_Cavity_desc_lvl2": "La carie s'est installée. Trop profonde pour être grattée : plombez-la ou arrachez la dent.",
+  "Moodles_BYDT_Cavity_desc_lvl3": "Carie profonde et douloureuse. Plombez-la ou arrachez la dent rapidement, sinon elle va mourir.",
+  "Moodles_BYDT_MouthInfection_desc_lvl1": "Gencives douloureuses et enflammées. Un brossage régulier en viendra à bout. Le bain de bouche ou les antibiotiques agissent plus vite.",
+  "Moodles_BYDT_MouthInfection_desc_lvl2": "L'infection s'est installée. Le brossage seul ne suffira pas : rincez-vous au bain de bouche plusieurs fois dans les jours qui viennent, ou prenez des antibiotiques.",
+  "Moodles_BYDT_MouthInfection_desc_lvl3": "Un abcès se forme. Antibiotiques indispensables, et bain de bouche en plus.",
+  "Moodles_BYDT_MouthInfection_desc_lvl4": "L'infection est devenue septique. Sans antibiotiques ni bain de bouche, elle va vous tuer."
+}

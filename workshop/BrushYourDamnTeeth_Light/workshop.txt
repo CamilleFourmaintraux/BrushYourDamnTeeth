@@ -41,6 +41,7 @@ description=[*] An early cavity can be [b]scraped away[/b] with a scalpel at a m
 description=[*] [b]Treat another player[/b]: right-click them and choose Scrape or Extract. They get a yes/no window, like a trade. Your First Aid, tools and disinfection count; the pain and the result are theirs. It goes better than on yourself (+25% by default).
 description=[*] Very poor hygiene, a dead tooth or a botched operation can cause a [b]mouth infection[/b]. Good brushing days heal the early stages; worse ones need [b]antibiotics[/b], and the menu tells you when a dose will help. Left untreated, the last stage kills.
 description=[*] [b]Phantom pain[/b] can come and go in the weeks after a tooth is pulled. Nothing to treat: it fades on its own, and painkillers help.
+description=[*] Lost half your teeth (adjustable)? Your character speaks of their mouth instead, and flossing stops. Cavities and infections still threaten the teeth that are left.
 description=[/list]
 description=
 description=[h2]Settings[/h2]

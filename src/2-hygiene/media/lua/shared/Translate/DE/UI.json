@@ -72,5 +72,9 @@
   "UI_BYDT_Surgeon_extract_critsuccess": "Sauber gezogen. %1 ist glimpflich davongekommen.",
   "UI_BYDT_Surgeon_extract_success": "Er ist raus. %1 hat einen Zahn weniger.",
   "UI_BYDT_Surgeon_extract_fail": "Der Zahn von %1 lockert sich nicht.",
-  "UI_BYDT_Surgeon_extract_critfail": "Der Zahn ist angebrochen, hält aber. Arme(r) %1."
+  "UI_BYDT_Surgeon_extract_critfail": "Der Zahn ist angebrochen, hält aber. Arme(r) %1.",
+  "UI_BYDT_Trend_betterMouth": "Meinem Mund geht es in letzter Zeit besser.",
+  "UI_BYDT_Trend_worseMouth": "Meinem Mund geht es in letzter Zeit schlechter.",
+  "UI_BYDT_MissingTeeth_all": "Ich habe alle meine Zähne verloren.",
+  "UI_BYDT_Rollover_worseMouth": "Mein Mund fühlt sich schlechter an als gestern. Ich sollte ihn öfter reinigen."
 }

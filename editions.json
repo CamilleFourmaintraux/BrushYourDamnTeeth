@@ -20,7 +20,7 @@
     "BYDT_NoNewItems": {
       "name": "Brush Your Damn Teeth - Only Vanilla Items",
       "description": "Dental hygiene with only vanilla items: brush and floss to keep your teeth healthy, or deal with cavities, mouth infections and pulling your own teeth. Requires MoodleFramework.",
-      "version": "1.0.2",
+      "version": "1.0.3",
       "layers": [
         "1-animations",
         "2-hygiene"
@@ -40,7 +40,7 @@
     "BYDT_Light": {
       "name": "Brush Your Damn Teeth - Light",
       "description": "Everything in Only Vanilla Items, plus makeshift and homemade toothbrushes and toothpastes you can craft, and fur collected from animals. Requires MoodleFramework.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "layers": [
         "1-animations",
         "2-hygiene",

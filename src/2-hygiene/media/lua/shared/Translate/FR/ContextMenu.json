@@ -15,8 +15,16 @@
   "ContextMenu_BYDT_SetPhantom": "Définir le stade de la douleur fantôme",
   "ContextMenu_BYDT_BrushTeethNoPaste": "Se brosser les dents (sans dentifrice)",
   "ContextMenu_BYDT_DebugPlayer": "[BYDT] Debug - %1",
-  "ContextMenu_BYDT_LethalFast": "Infection mortelle, rapide (mort en quelques minutes)",
+  "ContextMenu_BYDT_LethalFast": "Infection mortelle, rapide (mort en quelques minutes ; recliquer pour arrêter)",
   "ContextMenu_BYDT_TreatOther": "Soigner les dents de %1",
   "ContextMenu_BYDT_ScrapeOther": "Gratter la dent",
-  "ContextMenu_BYDT_ExtractOther": "Arracher la dent"
+  "ContextMenu_BYDT_ExtractOther": "Arracher la dent",
+  "ContextMenu_BYDT_CleanMouth": "Nettoyer sa bouche",
+  "ContextMenu_BYDT_CleanMouthFinger": "Nettoyer sa bouche (avec le doigt)",
+  "ContextMenu_BYDT_CleanMouthNoPaste": "Nettoyer sa bouche (sans dentifrice)",
+  "ContextMenu_BYDT_CheckMouth": "Examiner sa bouche",
+  "ContextMenu_BYDT_CheckMouthMirror": "Examiner sa bouche dans le miroir",
+  "ContextMenu_BYDT_CheckMouthWindow": "Examiner sa bouche dans le reflet de la fenêtre",
+  "ContextMenu_BYDT_CheckMouthCar": "Examiner sa bouche dans le rétroviseur",
+  "ContextMenu_BYDT_CheckMouthCarWindow": "Examiner sa bouche dans le reflet de la vitre"
 }

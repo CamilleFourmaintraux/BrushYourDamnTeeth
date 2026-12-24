@@ -2,13 +2,13 @@
   "Tooltip_BYDT_Op_WrongStage": "Ce traitement ne convient pas à la carie actuelle.",
   "Tooltip_BYDT_Op_NeedFirstAid": "Votre niveau en Premiers soins est trop bas pour tenter ceci. Un niveau plus élevé rend aussi la réussite plus probable.",
   "Tooltip_BYDT_Op_NeedTool": "Vous n'avez pas le bon outil pour cette intervention.",
-  "Tooltip_BYDT_Op_NeedDisinfectant": "Il vous faut de quoi désinfecter : un chiffon ou un bandage désinfecté, des boules de coton imbibées d'alcool, des lingettes alcoolisées, ou une bouteille de désinfectant ou d'alcool fort.",
+  "Tooltip_BYDT_Op_NeedDisinfectant": "Il vous faut de quoi désinfecter : un chiffon ou un bandage désinfecté, des boules de coton imbibées d'alcool, des lingettes à l'alcool, du bain de bouche, ou une bouteille de désinfectant ou d'alcool fort.",
   "Tooltip_BYDT_Op_NeedSterileDressing": "Il vous faut un chiffon ou un bandage désinfecté, des boules de coton imbibées d'alcool, ou des lingettes alcoolisées.",
-  "Tooltip_BYDT_Op_NeedLiquidAntiseptic": "Il vous faut un antiseptique liquide : une bouteille de désinfectant ou d'alcool fort.",
+  "Tooltip_BYDT_Op_NeedLiquidAntiseptic": "Il vous faut un antiseptique liquide : du bain de bouche, ou une bouteille de désinfectant ou d'alcool fort.",
   "Tooltip_BYDT_Op_NeedMirror": "Il vous faut un miroir pour voir ce que vous faites : placez-vous près d'un miroir, asseyez-vous dans une voiture, ou portez-en un sur vous.",
   "Tooltip_BYDT_Op_NeedLight": "Il fait trop sombre. Il vous faut plus de lumière pour ça.",
   "Tooltip_BYDT_BrushNoPaste": "Pas de dentifrice sous la main : le brossage aide quand même, mais moins.",
-  "Tooltip_BYDT_HomemadePaste": "Substitut de dentifrice : il faut de l'eau à proximité, et c'est moins efficace qu'un vrai dentifrice.",
+  "Tooltip_BYDT_HomemadePaste": "Substitut de dentifrice : il faut de l'eau à proximité, c'est moins efficace qu'un vrai dentifrice, et ça rend triste. Le dentifrice improvisé rend bien moins triste.",
   "Tooltip_BYDT_NeedWater": "Il vous faut de l'eau à proximité : un évier, un récupérateur d'eau de pluie, ou une bouteille d'eau dans votre inventaire.",
   "Tooltip_BYDT_NeedCleanWater": "Il vous faut de l'eau propre à proximité : un évier, un récupérateur d'eau de pluie, ou une bouteille d'eau potable dans votre inventaire.",
   "Tooltip_BYDT_BrushesLeft": "Brossages restants : %1",
@@ -20,5 +20,8 @@
   "Tooltip_BYDT_AntibioticsIn": "Aidera à nouveau dans environ %1 h.",
   "Tooltip_BYDT_AfterMeal": "Vous venez de manger ou de boire : +%1%% d'efficacité",
   "Tooltip_BYDT_Op_AskFirst": "%1 sera d'abord consulté. Vos Premiers soins et vos outils comptent ; la douleur est pour lui.",
-  "Tooltip_BYDT_Op_OtherBonus": "Plus facile que sur soi-même : +%1%% de chances de réussite."
+  "Tooltip_BYDT_Op_OtherBonus": "Plus facile que sur soi-même : +%1%% de chances de réussite.",
+  "Tooltip_BYDT_NeedToothpasteMouth": "Il vous faut du dentifrice pour nettoyer votre bouche.",
+  "Tooltip_BYDT_DayFullMouth": "Votre bouche a eu tout le nettoyage dont elle a besoin aujourd'hui.",
+  "Tooltip_BYDT_NoTeethToFloss": "Plus de dents à passer au fil dentaire."
 }

@@ -1,0 +1,6 @@
+{
+  "Sandbox_BYDT_MissingTeethEatPenalty": "Dientes perdidos: comer más despacio",
+  "Sandbox_BYDT_MissingTeethEatPenalty_tooltip": "Tiempo extra para comer alimentos que se mastican una vez que tu personaje cuenta como desdentado (ver «Dientes perdidos antes de hablar de la boca»): 1.0 = el doble de tiempo. Aumenta con cada diente perdido hasta entonces. Beber, fumar y la comida blanda nunca se ralentizan. 0 lo desactiva.",
+  "Sandbox_BYDT_MissingTeethNoSolidFood": "Dientes perdidos: sin comida sólida al quedar desdentado",
+  "Sandbox_BYDT_MissingTeethNoSolidFood_tooltip": "Una vez que tu personaje cuenta como desdentado, ya no puede masticar: solo comida blanda (sopa, guiso, puré, yogur, mermelada, helado, salsas...) y bebidas. Las caries y las infecciones bucales siguen mientras queden dientes."
+}

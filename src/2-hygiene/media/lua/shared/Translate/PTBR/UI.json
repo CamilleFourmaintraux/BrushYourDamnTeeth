@@ -72,5 +72,9 @@
   "UI_BYDT_Surgeon_extract_critsuccess": "Uma extração limpa. %1 se saiu bem.",
   "UI_BYDT_Surgeon_extract_success": "Saiu. %1 tem um dente a menos.",
   "UI_BYDT_Surgeon_extract_fail": "O dente de %1 não solta.",
-  "UI_BYDT_Surgeon_extract_critfail": "O dente rachou, mas não saiu. Coitado de %1."
+  "UI_BYDT_Surgeon_extract_critfail": "O dente rachou, mas não saiu. Coitado de %1.",
+  "UI_BYDT_Trend_betterMouth": "Minha boca tem melhorado ultimamente.",
+  "UI_BYDT_Trend_worseMouth": "Minha boca tem piorado ultimamente.",
+  "UI_BYDT_MissingTeeth_all": "Perdi todos os meus dentes.",
+  "UI_BYDT_Rollover_worseMouth": "Sinto a boca pior do que ontem. Deveria limpá-la mais vezes."
 }

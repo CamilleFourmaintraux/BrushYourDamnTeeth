@@ -1,0 +1,23 @@
+{
+  "Tooltip_BYDT_Floss": "Passe entre os dentes para melhorar a higiene bucal a longo prazo.",
+  "Tooltip_BYDT_Toothpick": "Tira o que uma refeição mastigada deixou entre os teus dentes: vale a pena nas horas a seguir, quase inútil de resto. Muito menos eficaz do que o fio dental.",
+  "Tooltip_BYDT_OilCoconut": "Bom para cozinhar, e serve para fazer pasta de dentes caseira.",
+  "Tooltip_BYDT_Mouthwash": "Bochecha para refrescar a boca e melhorar a higiene dentária a longo prazo (uma vez por dia, soma-se ao fio dental). Ajuda a curar uma infeção na boca e desinfeta para operações dentárias.",
+  "Tooltip_BYDT_HomemadeMouthwash": "Um bochecho de álcool com ervas e bicarbonato, tão bom como o comprado. Melhora a higiene a longo prazo (soma-se ao fio dental), ajuda a curar uma infeção na boca e desinfeta para operações dentárias.",
+  "Tooltip_BYDT_MakeshiftMouthwash": "Bebida destilada com bicarbonato ou sal. Menos eficaz do que um enxaguante bucal a sério, mas ajuda na higiene, ajuda a curar uma infeção na boca e serve de antisséptico.",
+  "Tooltip_BYDT_ImprovisedToothpaste": "Carvão moído em água. Escovar com isto causa alguma infelicidade, muito menos do que escovar com carvão em bruto.",
+  "Tooltip_BYDT_DentalDrill": "Uma broca dentária para remover a cárie. Uma das três coisas necessárias para obturar uma cárie. Desgasta-se com o uso.",
+  "Tooltip_BYDT_ToothFiller": "Um instrumento para colocar e moldar uma obturação. Uma das três coisas necessárias para obturar uma cárie. Desgasta-se com o uso.",
+  "Tooltip_BYDT_ToothCement": "Cimento dentário, o material de uma obturação. Uma das três coisas necessárias para obturar uma cárie. Gasta-se um pouco de cada vez.",
+  "Tooltip_BYDT_Op_NeedFillItems": "Você precisa dos três: uma broca dentária, um obturador dentário e cimento dentário.",
+  "Tooltip_BYDT_MouthwashDayFull": "Hoje já bochechaste o suficiente para a tua higiene.",
+  "Tooltip_BYDT_MouthwashHelps": "Infeção na boca: este bochecho ajuda a curá-la.",
+  "Tooltip_BYDT_MouthwashTooSoon": "Infeção na boca: demasiado cedo depois do último bochecho, volta a ajudar daqui a %1 h.",
+  "Tooltip_BYDT_MouthwashHygiene": "Higiene dentária: %1%%",
+  "Tooltip_BYDT_NoTeethToPick": "Não sobrou nenhum dente para palitar.",
+  "Tooltip_BYDT_ImprovisedMouthwash": "Água salgada numa tigela. O bochecho mais fraco e causa alguma infelicidade, mas ajuda na higiene, ajuda a curar uma infeção na boca e serve de antisséptico suave.",
+  "Tooltip_BYDT_MouthwashHelpsLittle": "Infeção na boca: este bochecho ajuda um pouco a curá-la.",
+  "Tooltip_BYDT_PickAfterMeal": "Tens algo rijo preso entre os dentes: é agora.",
+  "Tooltip_BYDT_PickNoMeal": "Não há muito para tirar. Funciona melhor nas %1 h a seguir a uma refeição que tiveste de mastigar.",
+  "Tooltip_BYDT_CausesUnhappiness": "Causa infelicidade."
+}

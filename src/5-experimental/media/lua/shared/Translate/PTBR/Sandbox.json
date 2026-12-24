@@ -1,0 +1,6 @@
+{
+  "Sandbox_BYDT_MissingTeethEatPenalty": "Dentes perdidos: comer mais devagar",
+  "Sandbox_BYDT_MissingTeethEatPenalty_tooltip": "Tempo extra para comer alimentos mastigados quando seu personagem conta como banguela (veja \"Dentes perdidos antes de falar da boca\"): 1.0 = o dobro do tempo. Aumenta a cada dente perdido até lá. Beber, fumar e comida mole nunca ficam mais lentos. 0 desativa.",
+  "Sandbox_BYDT_MissingTeethNoSolidFood": "Dentes perdidos: sem comida sólida quando banguela",
+  "Sandbox_BYDT_MissingTeethNoSolidFood_tooltip": "Quando seu personagem conta como banguela, ele não consegue mais mastigar: só comida mole (sopa, ensopado, purê, iogurte, geleia, sorvete, molhos...) e bebidas. Cáries e infecções na boca continuam enquanto restarem dentes."
+}

@@ -1,0 +1,23 @@
+{
+  "Tooltip_BYDT_Floss": "Zwischen die Zähne führen, um die langfristige Zahnhygiene zu verbessern.",
+  "Tooltip_BYDT_Toothpick": "Holt heraus, was eine gekaute Mahlzeit zwischen deinen Zähnen gelassen hat: lohnt sich in den Stunden nach dem Essen, sonst fast nutzlos. Viel weniger wirksam als Zahnseide.",
+  "Tooltip_BYDT_OilCoconut": "Gut zum Kochen, und daraus lässt sich selbstgemachte Zahnpasta herstellen.",
+  "Tooltip_BYDT_Mouthwash": "Spülen erfrischt den Mund und verbessert die langfristige Zahnhygiene (einmal am Tag, zusätzlich zu Zahnseide). Hilft, eine Mundinfektion zu heilen, und desinfiziert für Zahnoperationen.",
+  "Tooltip_BYDT_HomemadeMouthwash": "Eine Kräuter-Alkohol-Spülung mit Natron, so gut wie gekaufte. Verbessert die langfristige Hygiene (zusätzlich zu Zahnseide), hilft, eine Mundinfektion zu heilen, und desinfiziert für Zahnoperationen.",
+  "Tooltip_BYDT_MakeshiftMouthwash": "Schnaps mit Natron oder Salz. Weniger wirksam als richtige Mundspülung, hilft aber trotzdem der Hygiene, hilft, eine Mundinfektion zu heilen, und wirkt antiseptisch.",
+  "Tooltip_BYDT_ImprovisedToothpaste": "In Wasser zerriebene Holzkohle. Damit zu putzen macht etwas unglücklich, viel weniger als mit roher Holzkohle.",
+  "Tooltip_BYDT_DentalDrill": "Ein Zahnbohrer, um Karies zu entfernen. Eines von drei Dingen, die man zum Füllen eines Lochs braucht. Nutzt sich mit der Zeit ab.",
+  "Tooltip_BYDT_ToothFiller": "Ein Instrument zum Einsetzen und Formen einer Füllung. Eines von drei Dingen, die man zum Füllen eines Lochs braucht. Nutzt sich mit der Zeit ab.",
+  "Tooltip_BYDT_ToothCement": "Zahnzement, aus dem eine Füllung besteht. Eines von drei Dingen, die man zum Füllen eines Lochs braucht. Wird jedes Mal etwas verbraucht.",
+  "Tooltip_BYDT_Op_NeedFillItems": "Du brauchst alle drei: einen Zahnbohrer, ein Füllinstrument und Zahnzement.",
+  "Tooltip_BYDT_MouthwashDayFull": "Für deine Hygiene hast du heute schon genug gespült.",
+  "Tooltip_BYDT_MouthwashHelps": "Mundinfektion: diese Spülung hilft beim Heilen.",
+  "Tooltip_BYDT_MouthwashTooSoon": "Mundinfektion: zu kurz nach der letzten Spülung, sie hilft wieder in %1 Std.",
+  "Tooltip_BYDT_MouthwashHygiene": "Zahnhygiene: %1%%",
+  "Tooltip_BYDT_NoTeethToPick": "Keine Zähne mehr für den Zahnstocher übrig.",
+  "Tooltip_BYDT_ImprovisedMouthwash": "Salzwasser in einer Schüssel. Die schwächste Spülung und sie macht etwas unglücklich, hilft aber trotzdem der Hygiene, hilft, eine Mundinfektion zu heilen, und wirkt leicht antiseptisch.",
+  "Tooltip_BYDT_MouthwashHelpsLittle": "Mundinfektion: diese Spülung hilft ein wenig beim Heilen.",
+  "Tooltip_BYDT_PickAfterMeal": "Etwas Zähes steckt zwischen deinen Zähnen: jetzt ist der richtige Moment.",
+  "Tooltip_BYDT_PickNoMeal": "Nicht viel herauszuholen. Wirkt am besten innerhalb von %1 Std. nach einer Mahlzeit, die du kauen musstest.",
+  "Tooltip_BYDT_CausesUnhappiness": "Macht unglücklich."
+}

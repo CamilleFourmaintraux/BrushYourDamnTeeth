@@ -1,0 +1,6 @@
+{
+  "Sandbox_BYDT_MissingTeethEatPenalty": "Fehlende Zähne: langsameres Essen",
+  "Sandbox_BYDT_MissingTeethEatPenalty_tooltip": "Zusätzliche Essenszeit für Essen, das gekaut werden muss, sobald deine Figur als zahnlos gilt (siehe „Verlorene Zähne, bevor vom Mund die Rede ist“): 1.0 = doppelt so lange. Bis dahin steigt sie mit jedem verlorenen Zahn. Trinken, Rauchen und weiches Essen werden nie verlangsamt. 0 deaktiviert es.",
+  "Sandbox_BYDT_MissingTeethNoSolidFood": "Fehlende Zähne: kein festes Essen, wenn zahnlos",
+  "Sandbox_BYDT_MissingTeethNoSolidFood_tooltip": "Sobald deine Figur als zahnlos gilt, kann sie nicht mehr kauen: nur noch weiches Essen (Suppe, Eintopf, Brei, Joghurt, Marmelade, Eis, Soßen...) und Getränke. Karies und Mundinfektionen gibt es weiter, solange Zähne übrig sind."
+}

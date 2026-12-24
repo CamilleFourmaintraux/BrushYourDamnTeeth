@@ -14,3 +14,11 @@ Added
 - Brushing straight from baking soda, salt, charcoal or mint can be turned off in Sandbox.
 - In English, French, German, Italian, Portuguese, Brazilian Portuguese, Russian and Spanish.
 [ ------ ]
+
+[ 12/24/26 v1.0.1 ]
+Added
+- Lost half your teeth (Sandbox: "Teeth lost before speaking of the mouth", 50% by default)? Your character speaks of their mouth instead: Clean Mouth, Check Mouth and the mouth-state moodle. Flossing stops, as there is little left to floss. Cavities and mouth infections still happen while teeth are left.
+- Check Teeth tells you when every tooth is gone.
+Changed
+- Admin menu: clicking "Lethal Infection, Fast" again stops it.
+[ ------ ]

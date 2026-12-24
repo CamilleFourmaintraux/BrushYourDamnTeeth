@@ -1,0 +1,23 @@
+{
+  "Tooltip_BYDT_Floss": "À passer entre les dents pour améliorer l'hygiène dentaire à long terme.",
+  "Tooltip_BYDT_Toothpick": "Retire ce qu'un repas mâché a laissé entre vos dents : utile dans les heures qui suivent, presque inutile sinon. Bien moins efficace que le fil dentaire.",
+  "Tooltip_BYDT_OilCoconut": "Bonne en cuisine, et sert à fabriquer du dentifrice artisanal.",
+  "Tooltip_BYDT_Mouthwash": "Rincez-vous pour rafraîchir votre bouche et améliorer l'hygiène dentaire à long terme (une fois par jour, s'ajoute au fil dentaire). Aide à guérir une infection de la bouche, et désinfecte pour les opérations dentaires.",
+  "Tooltip_BYDT_HomemadeMouthwash": "Un rinçage à l'alcool aux herbes et au bicarbonate, aussi bon que celui du commerce. Améliore l'hygiène à long terme (s'ajoute au fil dentaire), aide à guérir une infection de la bouche, et désinfecte pour les opérations dentaires.",
+  "Tooltip_BYDT_MakeshiftMouthwash": "De l'alcool fort avec du bicarbonate ou du sel. Moins efficace qu'un vrai bain de bouche, mais aide quand même l'hygiène, aide à guérir une infection de la bouche, et sert d'antiseptique.",
+  "Tooltip_BYDT_ImprovisedToothpaste": "Du charbon broyé dans de l'eau. S'en brosser les dents rend un peu triste, bien moins que se brosser avec du charbon brut.",
+  "Tooltip_BYDT_DentalDrill": "Une fraise dentaire pour retirer la carie. Un des trois objets nécessaires pour plomber une dent. S'use à l'usage.",
+  "Tooltip_BYDT_ToothFiller": "Un instrument pour poser et façonner un plombage. Un des trois objets nécessaires pour plomber une dent. S'use à l'usage.",
+  "Tooltip_BYDT_ToothCement": "Du ciment dentaire, la matière d'un plombage. Un des trois objets nécessaires pour plomber une dent. S'épuise un peu à chaque fois.",
+  "Tooltip_BYDT_Op_NeedFillItems": "Il vous faut les trois : une fraise dentaire, un fouloir dentaire et du ciment dentaire.",
+  "Tooltip_BYDT_MouthwashDayFull": "Vous vous êtes déjà assez rincé la bouche pour votre hygiène aujourd'hui.",
+  "Tooltip_BYDT_MouthwashHelps": "Infection de la bouche : ce rinçage aide à la guérir.",
+  "Tooltip_BYDT_MouthwashTooSoon": "Infection de la bouche : trop tôt après le dernier rinçage, il aidera de nouveau dans %1 h.",
+  "Tooltip_BYDT_MouthwashHygiene": "Hygiène dentaire : %1%%",
+  "Tooltip_BYDT_NoTeethToPick": "Plus de dents à curer.",
+  "Tooltip_BYDT_ImprovisedMouthwash": "De l'eau salée dans un bol. Le rinçage le plus faible, et il rend un peu triste, mais il aide quand même l'hygiène, aide à guérir une infection de la bouche, et sert d'antiseptique léger.",
+  "Tooltip_BYDT_MouthwashHelpsLittle": "Infection de la bouche : ce rinçage aide un peu à la guérir.",
+  "Tooltip_BYDT_PickAfterMeal": "Quelque chose de coriace est coincé entre vos dents : c'est le moment.",
+  "Tooltip_BYDT_PickNoMeal": "Pas grand-chose à retirer. Plus efficace dans les %1 h après un repas qu'il a fallu mâcher.",
+  "Tooltip_BYDT_CausesUnhappiness": "Rend triste."
+}

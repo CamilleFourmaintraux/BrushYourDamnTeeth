@@ -2,13 +2,13 @@
   "Tooltip_BYDT_Op_WrongStage": "Este tratamiento no se aplica a la caries actual.",
   "Tooltip_BYDT_Op_NeedFirstAid": "Tu habilidad de Primeros auxilios es demasiado baja para intentarlo. Una habilidad mayor también aumenta las probabilidades de éxito.",
   "Tooltip_BYDT_Op_NeedTool": "No tienes la herramienta adecuada para este procedimiento.",
-  "Tooltip_BYDT_Op_NeedDisinfectant": "Necesitas algo para desinfectar: un trapo o una venda desinfectados, bolas de algodón empapadas en alcohol, toallitas con alcohol, o una botella de desinfectante o de alcohol fuerte.",
+  "Tooltip_BYDT_Op_NeedDisinfectant": "Necesitas algo para desinfectar: un trapo o venda desinfectados, bolas de algodón con alcohol, toallitas con alcohol, enjuague bucal, o una botella de desinfectante o de alcohol fuerte.",
   "Tooltip_BYDT_Op_NeedSterileDressing": "Necesitas un trapo o una venda desinfectados, bolas de algodón empapadas en alcohol o toallitas con alcohol.",
   "Tooltip_BYDT_Op_NeedLiquidAntiseptic": "Necesitas un antiséptico líquido: una botella de desinfectante o de alcohol fuerte.",
   "Tooltip_BYDT_Op_NeedMirror": "Necesitas un espejo para ver lo que haces: ponte cerca de uno, siéntate en un coche o lleva uno encima.",
   "Tooltip_BYDT_Op_NeedLight": "Está demasiado oscuro. Necesitas más luz para esto.",
   "Tooltip_BYDT_BrushNoPaste": "No tienes pasta de dientes: cepillarse sigue ayudando, pero menos.",
-  "Tooltip_BYDT_HomemadePaste": "Sustituto de pasta de dientes: necesita agua cerca y funciona peor que la pasta de verdad.",
+  "Tooltip_BYDT_HomemadePaste": "Sustituto de pasta de dientes: necesita agua cerca, funciona peor que una pasta de verdad y causa infelicidad. La pasta de dientes rudimentaria causa mucha menos.",
   "Tooltip_BYDT_NeedWater": "Necesitas agua cerca: un lavabo, un barril de lluvia o una botella de agua en el inventario.",
   "Tooltip_BYDT_NeedCleanWater": "Necesitas agua limpia cerca: un lavabo, un barril de lluvia o una botella de agua potable en el inventario.",
   "Tooltip_BYDT_BrushesLeft": "Cepillados restantes: %1",
@@ -20,5 +20,8 @@
   "Tooltip_BYDT_AntibioticsIn": "Volverá a ayudar en unas %1 h.",
   "Tooltip_BYDT_AfterMeal": "Acabas de comer o beber algo: +%1%% de eficacia",
   "Tooltip_BYDT_Op_AskFirst": "Primero se le preguntará a %1. Cuentan tus Primeros auxilios y tus herramientas; el dolor es suyo.",
-  "Tooltip_BYDT_Op_OtherBonus": "Más fácil que en ti mismo: +%1%% de probabilidad de éxito."
+  "Tooltip_BYDT_Op_OtherBonus": "Más fácil que en ti mismo: +%1%% de probabilidad de éxito.",
+  "Tooltip_BYDT_NeedToothpasteMouth": "Necesitas pasta de dientes para limpiarte la boca.",
+  "Tooltip_BYDT_DayFullMouth": "Tu boca ya se ha limpiado todo lo que necesita hoy.",
+  "Tooltip_BYDT_NoTeethToFloss": "No quedan dientes para el hilo dental."
 }

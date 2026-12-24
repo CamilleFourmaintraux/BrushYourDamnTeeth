@@ -15,8 +15,16 @@
   "ContextMenu_BYDT_SetPhantom": "Establecer fase del dolor fantasma",
   "ContextMenu_BYDT_BrushTeethNoPaste": "Cepillarse los dientes (sin pasta)",
   "ContextMenu_BYDT_DebugPlayer": "[BYDT] Debug - %1",
-  "ContextMenu_BYDT_LethalFast": "Infección letal, rápida (muere en minutos)",
+  "ContextMenu_BYDT_LethalFast": "Infección letal, rápida (muere en minutos; otra vez para detener)",
   "ContextMenu_BYDT_TreatOther": "Tratar los dientes de %1",
   "ContextMenu_BYDT_ScrapeOther": "Raspar diente",
-  "ContextMenu_BYDT_ExtractOther": "Extraer diente"
+  "ContextMenu_BYDT_ExtractOther": "Extraer diente",
+  "ContextMenu_BYDT_CleanMouth": "Limpiarse la boca",
+  "ContextMenu_BYDT_CleanMouthFinger": "Limpiarse la boca (con el dedo)",
+  "ContextMenu_BYDT_CleanMouthNoPaste": "Limpiarse la boca (sin pasta)",
+  "ContextMenu_BYDT_CheckMouth": "Revisar la boca",
+  "ContextMenu_BYDT_CheckMouthMirror": "Revisar la boca en el espejo",
+  "ContextMenu_BYDT_CheckMouthWindow": "Revisar la boca en el reflejo de la ventana",
+  "ContextMenu_BYDT_CheckMouthCar": "Revisar la boca en el espejo del coche",
+  "ContextMenu_BYDT_CheckMouthCarWindow": "Revisar la boca en el reflejo de la ventanilla del coche"
 }

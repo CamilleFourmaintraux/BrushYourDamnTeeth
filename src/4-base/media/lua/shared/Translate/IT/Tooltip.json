@@ -1,0 +1,23 @@
+{
+  "Tooltip_BYDT_Floss": "Da passare tra i denti per migliorare l'igiene dentale a lungo termine.",
+  "Tooltip_BYDT_Toothpick": "Toglie ciò che un pasto masticato ha lasciato tra i tuoi denti: utile nelle ore dopo aver mangiato, quasi inutile altrimenti. Molto meno efficace del filo interdentale.",
+  "Tooltip_BYDT_OilCoconut": "Buono in cucina, e serve per fare il dentifricio fatto in casa.",
+  "Tooltip_BYDT_Mouthwash": "Sciacquati per rinfrescare la bocca e migliorare l'igiene dentale a lungo termine (una volta al giorno, si somma al filo interdentale). Aiuta a guarire un'infezione della bocca e disinfetta per le operazioni dentali.",
+  "Tooltip_BYDT_HomemadeMouthwash": "Un risciacquo alcolico alle erbe con bicarbonato, buono quanto quello comprato. Migliora l'igiene a lungo termine (si somma al filo interdentale), aiuta a guarire un'infezione della bocca e disinfetta per le operazioni dentali.",
+  "Tooltip_BYDT_MakeshiftMouthwash": "Superalcolico con bicarbonato o sale. Meno efficace di un vero collutorio, ma aiuta comunque l'igiene, aiuta a guarire un'infezione della bocca e fa da antisettico.",
+  "Tooltip_BYDT_ImprovisedToothpaste": "Carbone macinato nell'acqua. Lavarsi i denti con questo causa un po' di infelicità, molto meno che con il carbone grezzo.",
+  "Tooltip_BYDT_DentalDrill": "Un trapano dentale per rimuovere la carie. Una delle tre cose necessarie per otturare una carie. Si consuma con l'uso.",
+  "Tooltip_BYDT_ToothFiller": "Uno strumento per posare e modellare un'otturazione. Una delle tre cose necessarie per otturare una carie. Si consuma con l'uso.",
+  "Tooltip_BYDT_ToothCement": "Cemento dentale, il materiale di un'otturazione. Una delle tre cose necessarie per otturare una carie. Si consuma un po' ogni volta.",
+  "Tooltip_BYDT_Op_NeedFillItems": "Ti servono tutti e tre: un trapano dentale, un otturatore dentale e del cemento dentale.",
+  "Tooltip_BYDT_MouthwashDayFull": "Oggi ti sei già sciacquato abbastanza per la tua igiene.",
+  "Tooltip_BYDT_MouthwashHelps": "Infezione della bocca: questo risciacquo aiuta a guarirla.",
+  "Tooltip_BYDT_MouthwashTooSoon": "Infezione della bocca: troppo presto dopo l'ultimo risciacquo, aiuterà di nuovo tra %1 h.",
+  "Tooltip_BYDT_MouthwashHygiene": "Igiene dentale: %1%%",
+  "Tooltip_BYDT_NoTeethToPick": "Non hai più denti da pulire con lo stuzzicadenti.",
+  "Tooltip_BYDT_ImprovisedMouthwash": "Acqua salata in una ciotola. Il risciacquo più debole e causa un po' di infelicità, ma aiuta comunque l'igiene, aiuta a guarire un'infezione della bocca e fa da antisettico leggero.",
+  "Tooltip_BYDT_MouthwashHelpsLittle": "Infezione della bocca: questo risciacquo aiuta un po' a guarirla.",
+  "Tooltip_BYDT_PickAfterMeal": "Hai qualcosa di gommoso incastrato tra i denti: è il momento.",
+  "Tooltip_BYDT_PickNoMeal": "Non c'è molto da togliere. Funziona meglio entro %1 h da un pasto che hai dovuto masticare.",
+  "Tooltip_BYDT_CausesUnhappiness": "Causa infelicità."
+}

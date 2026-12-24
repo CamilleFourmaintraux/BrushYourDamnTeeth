@@ -1,0 +1,6 @@
+{
+  "Sandbox_BYDT_MissingTeethEatPenalty": "Denti mancanti: rallentamento del mangiare",
+  "Sandbox_BYDT_MissingTeethEatPenalty_tooltip": "Tempo extra per mangiare cibi da masticare una volta che il tuo personaggio conta come sdentato (vedi \"Denti persi prima di parlare della bocca\"): 1.0 = il doppio del tempo. Cresce a ogni dente perso fino ad allora. Bere, fumare e il cibo morbido non sono mai rallentati. 0 lo disattiva.",
+  "Sandbox_BYDT_MissingTeethNoSolidFood": "Denti mancanti: niente cibo solido da sdentato",
+  "Sandbox_BYDT_MissingTeethNoSolidFood_tooltip": "Una volta che il tuo personaggio conta come sdentato, non può più masticare: solo cibo morbido (zuppa, stufato, purè, yogurt, marmellata, gelato, salse...) e bevande. Carie e infezioni della bocca continuano finché restano denti."
+}

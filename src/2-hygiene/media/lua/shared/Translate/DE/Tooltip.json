@@ -2,13 +2,13 @@
   "Tooltip_BYDT_Op_WrongStage": "Diese Behandlung passt nicht zur aktuellen Karies.",
   "Tooltip_BYDT_Op_NeedFirstAid": "Deine Erste-Hilfe-Fertigkeit ist zu niedrig, um das zu versuchen. Eine höhere Fertigkeit erhöht außerdem die Erfolgschance.",
   "Tooltip_BYDT_Op_NeedTool": "Du hast nicht das richtige Werkzeug für diesen Eingriff.",
-  "Tooltip_BYDT_Op_NeedDisinfectant": "Du brauchst etwas zum Desinfizieren: einen desinfizierten Lappen oder Verband, alkoholgetränkte Wattebäusche, Alkoholtücher oder eine Flasche Desinfektionsmittel oder hochprozentigen Alkohol.",
+  "Tooltip_BYDT_Op_NeedDisinfectant": "Du brauchst etwas zum Desinfizieren: einen desinfizierten Lappen oder Verband, alkoholgetränkte Wattebäusche, Alkoholtücher, Mundspülung oder eine Flasche Desinfektionsmittel oder hochprozentigen Alkohol.",
   "Tooltip_BYDT_Op_NeedSterileDressing": "Du brauchst einen desinfizierten Lappen oder Verband, alkoholgetränkte Wattebäusche oder Alkoholtücher.",
   "Tooltip_BYDT_Op_NeedLiquidAntiseptic": "Du brauchst ein flüssiges Antiseptikum: eine Flasche Desinfektionsmittel oder starken Alkohol.",
   "Tooltip_BYDT_Op_NeedMirror": "Du brauchst einen Spiegel, um zu sehen, was du tust: Stell dich vor einen, setz dich in ein Auto oder trag einen bei dir.",
   "Tooltip_BYDT_Op_NeedLight": "Es ist zu dunkel. Du brauchst mehr Licht dafür.",
   "Tooltip_BYDT_BrushNoPaste": "Keine Zahnpasta zur Hand: Putzen hilft trotzdem, nur weniger.",
-  "Tooltip_BYDT_HomemadePaste": "Zahnpasta-Ersatz: braucht Wasser in der Nähe und wirkt schlechter als echte Zahnpasta.",
+  "Tooltip_BYDT_HomemadePaste": "Zahnpasta-Ersatz: braucht Wasser in der Nähe, wirkt schlechter als echte Zahnpasta und macht unglücklich. Improvisierte Zahnpasta macht viel weniger unglücklich.",
   "Tooltip_BYDT_NeedWater": "Du brauchst Wasser in der Nähe: ein Waschbecken, eine Regentonne oder eine Flasche Wasser im Inventar.",
   "Tooltip_BYDT_NeedCleanWater": "Du brauchst sauberes Wasser in der Nähe: ein Waschbecken, eine Regentonne oder eine Flasche Trinkwasser im Inventar.",
   "Tooltip_BYDT_BrushesLeft": "Verbleibende Putzvorgänge: %1",
@@ -20,5 +20,8 @@
   "Tooltip_BYDT_AntibioticsIn": "Hilft wieder in etwa %1 Std.",
   "Tooltip_BYDT_AfterMeal": "Gerade etwas gegessen oder getrunken: +%1%% Wirksamkeit",
   "Tooltip_BYDT_Op_AskFirst": "%1 wird zuerst gefragt. Deine Erste Hilfe und deine Werkzeuge zählen; der Schmerz ist seiner.",
-  "Tooltip_BYDT_Op_OtherBonus": "Leichter als bei dir selbst: +%1%% Erfolgschance."
+  "Tooltip_BYDT_Op_OtherBonus": "Leichter als bei dir selbst: +%1%% Erfolgschance.",
+  "Tooltip_BYDT_NeedToothpasteMouth": "Du brauchst Zahnpasta, um deinen Mund zu reinigen.",
+  "Tooltip_BYDT_DayFullMouth": "Dein Mund wurde heute so oft gereinigt, wie er es braucht.",
+  "Tooltip_BYDT_NoTeethToFloss": "Keine Zähne mehr für Zahnseide."
 }

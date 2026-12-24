@@ -72,5 +72,9 @@
   "UI_BYDT_Surgeon_extract_critsuccess": "Bien arrachée. %1 s'en tire à bon compte.",
   "UI_BYDT_Surgeon_extract_success": "Elle est sortie. %1 a une dent de moins.",
   "UI_BYDT_Surgeon_extract_fail": "La dent de %1 ne veut pas venir.",
-  "UI_BYDT_Surgeon_extract_critfail": "La dent s'est fendue mais a tenu. Pauvre %1."
+  "UI_BYDT_Surgeon_extract_critfail": "La dent s'est fendue mais a tenu. Pauvre %1.",
+  "UI_BYDT_Trend_betterMouth": "Ma bouche va de mieux en mieux ces derniers temps.",
+  "UI_BYDT_Trend_worseMouth": "Ma bouche va de plus en plus mal ces derniers temps.",
+  "UI_BYDT_MissingTeeth_all": "J'ai perdu toutes mes dents.",
+  "UI_BYDT_Rollover_worseMouth": "Ma bouche va moins bien qu'hier. Je devrais la nettoyer plus souvent."
 }

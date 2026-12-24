@@ -336,7 +336,7 @@ Fixed
 - Items could sometimes vanish from the inventory screen after brushing, flossing, rinsing, checking teeth or an operation, until something else refreshed the inventory (most visible with inventory UI mods). The inventory now refreshes after every action from this mod.
 [ ------ ]
 
-[ 12/23/26 v2.0.0 ]
+[ 12/24/26 v2.0.0 ]
 Rebuilt from the ground up, now for multiplayer too. Your saves carry over.
 Added
 - Multiplayer: the server keeps everyone's dental state, and time offline doesn't count. Other players see the animations and hear brushing up close.
@@ -351,10 +351,19 @@ Added
 - Experimental: chewing gets slower with each tooth lost, up to twice as long once your character counts as toothless. Past that, they can't chew anymore: soft food only (soup, stew, mash, yoghurt, jam, ice cream...) and drinks. Smoking and drinking are never slowed. Two Sandbox settings (the old "max eating slowdown" is gone).
 - Admins can right-click a player to change their dental state for testing.
 - Lost half your teeth (Sandbox)? Your character speaks of their mouth instead (Clean Mouth, Check Mouth, the moodle), and flossing and toothpicks stop. Check Mouth tells you when every tooth is gone.
+- Toothpicks work best within 3 hours of a meal you had to chew (once per meal); after soup or a drink there is nothing to pick out.
+- Every dental item now comes in tiers: toothpaste (straight from baking soda, salt, charcoal or mint; improvised; makeshift; homemade; store-bought) and mouthwash (a swig of spirits, spat out; improvised; makeshift; homemade; store-bought). The rougher the tier, the less it does and the worse it tastes.
+- Improvised mouthwash: salt water in a bowl. Or rinse with a swig of whiskey, vodka, rum, gin, brandy, scotch or tequila straight from the bottle.
+- Brushing straight from baking soda, salt, charcoal or mint now causes a lot of unhappiness, improvised toothpaste a little, real toothpaste none (Sandbox).
+- Baking soda world loot multiplier (Sandbox, 1.5 by default): it goes into toothpaste and mouthwash.
+- New icons and textures for makeshift and homemade mouthwash; throwing mouthwash away pours it on the ground.
+- In English, French, German, Italian, Portuguese, Brazilian Portuguese, Russian and Spanish (French is new).
 Changed
 - Cleaner, quieter sounds heard only close by; reworked sitting animations.
 - Fewer, clearer Sandbox settings for the new rules. Your old settings are kept where the setting still exists.
 - Toothbrushes and toothpastes from 1.x keep their wear, floss and mouthwash keep what is left.
+- Makeshift mouthwash is now spirits with baking soda or salt (the old salt-water recipe makes the new improvised mouthwash), and homemade mouthwash uses baking soda instead of salt.
+- One mouthwash rinse a day counts for hygiene, whatever the mouthwash.
 Removed
 - The once-a-day floss and brush bonus limits (replaced by the gradual recovery above).
 - "Mouthwash only" as a disinfection mode for operations: mouthwash counts as a liquid antiseptic.

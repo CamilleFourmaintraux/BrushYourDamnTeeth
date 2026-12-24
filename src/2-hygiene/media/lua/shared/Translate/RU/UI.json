@@ -72,5 +72,9 @@
   "UI_BYDT_Surgeon_extract_critsuccess": "Чистое удаление. %1 легко отделался.",
   "UI_BYDT_Surgeon_extract_success": "Удалён. У игрока %1 на один зуб меньше.",
   "UI_BYDT_Surgeon_extract_fail": "Зуб игрока %1 не поддаётся.",
-  "UI_BYDT_Surgeon_extract_critfail": "Зуб раскололся, но держится. Бедняга %1."
+  "UI_BYDT_Surgeon_extract_critfail": "Зуб раскололся, но держится. Бедняга %1.",
+  "UI_BYDT_Trend_betterMouth": "В последнее время во рту стало лучше.",
+  "UI_BYDT_Trend_worseMouth": "В последнее время во рту стало хуже.",
+  "UI_BYDT_MissingTeeth_all": "Все мои зубы потеряны.",
+  "UI_BYDT_Rollover_worseMouth": "Во рту хуже, чем вчера. Надо чистить его чаще."
 }

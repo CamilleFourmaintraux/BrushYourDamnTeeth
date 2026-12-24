@@ -1,0 +1,6 @@
+{
+  "Sandbox_BYDT_MissingTeethEatPenalty": "Dents manquantes : ralentissement des repas",
+  "Sandbox_BYDT_MissingTeethEatPenalty_tooltip": "Temps de repas supplémentaire pour les aliments à mâcher une fois votre personnage considéré comme édenté (voir « Dents perdues avant de parler de la bouche ») : 1.0 = deux fois plus long. Il augmente à chaque dent perdue jusque-là. Boire, fumer et les aliments mous ne sont jamais ralentis. 0 désactive.",
+  "Sandbox_BYDT_MissingTeethNoSolidFood": "Dents manquantes : plus d'aliments solides une fois édenté",
+  "Sandbox_BYDT_MissingTeethNoSolidFood_tooltip": "Une fois votre personnage considéré comme édenté, il ne peut plus mâcher : seulement des aliments mous (soupe, ragoût, purée, yaourt, confiture, glace, sauces...) et des boissons. Caries et infections de la bouche continuent tant qu'il reste des dents."
+}

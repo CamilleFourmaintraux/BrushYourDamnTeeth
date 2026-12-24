@@ -15,8 +15,16 @@
   "ContextMenu_BYDT_SetPhantom": "Задать стадию фантомной боли",
   "ContextMenu_BYDT_BrushTeethNoPaste": "Почистить зубы (без пасты)",
   "ContextMenu_BYDT_DebugPlayer": "[BYDT] Debug - %1",
-  "ContextMenu_BYDT_LethalFast": "Смертельная инфекция, быстро (смерть за минуты)",
+  "ContextMenu_BYDT_LethalFast": "Смертельная инфекция, быстро (смерть за минуты; ещё раз - остановить)",
   "ContextMenu_BYDT_TreatOther": "Лечить зубы: %1",
   "ContextMenu_BYDT_ScrapeOther": "Зачистить зуб",
-  "ContextMenu_BYDT_ExtractOther": "Удалить зуб"
+  "ContextMenu_BYDT_ExtractOther": "Удалить зуб",
+  "ContextMenu_BYDT_CleanMouth": "Почистить рот",
+  "ContextMenu_BYDT_CleanMouthFinger": "Почистить рот (пальцем)",
+  "ContextMenu_BYDT_CleanMouthNoPaste": "Почистить рот (без пасты)",
+  "ContextMenu_BYDT_CheckMouth": "Осмотреть рот",
+  "ContextMenu_BYDT_CheckMouthMirror": "Осмотреть рот в зеркале",
+  "ContextMenu_BYDT_CheckMouthWindow": "Осмотреть рот в отражении окна",
+  "ContextMenu_BYDT_CheckMouthCar": "Осмотреть рот в зеркале машины",
+  "ContextMenu_BYDT_CheckMouthCarWindow": "Осмотреть рот в отражении окна машины"
 }

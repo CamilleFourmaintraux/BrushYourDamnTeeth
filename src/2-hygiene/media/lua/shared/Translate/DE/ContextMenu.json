@@ -15,8 +15,16 @@
   "ContextMenu_BYDT_SetPhantom": "Stufe der Phantomschmerzen festlegen",
   "ContextMenu_BYDT_BrushTeethNoPaste": "Zähne putzen (ohne Zahnpasta)",
   "ContextMenu_BYDT_DebugPlayer": "[BYDT] Debug - %1",
-  "ContextMenu_BYDT_LethalFast": "Tödliche Infektion, schnell (stirbt in Minuten)",
+  "ContextMenu_BYDT_LethalFast": "Tödliche Infektion, schnell (stirbt in Minuten; erneut zum Stoppen)",
   "ContextMenu_BYDT_TreatOther": "Zähne von %1 behandeln",
   "ContextMenu_BYDT_ScrapeOther": "Zahn auskratzen",
-  "ContextMenu_BYDT_ExtractOther": "Zahn ziehen"
+  "ContextMenu_BYDT_ExtractOther": "Zahn ziehen",
+  "ContextMenu_BYDT_CleanMouth": "Mund reinigen",
+  "ContextMenu_BYDT_CleanMouthFinger": "Mund reinigen (mit dem Finger)",
+  "ContextMenu_BYDT_CleanMouthNoPaste": "Mund reinigen (ohne Zahnpasta)",
+  "ContextMenu_BYDT_CheckMouth": "Mund prüfen",
+  "ContextMenu_BYDT_CheckMouthMirror": "Mund im Spiegel prüfen",
+  "ContextMenu_BYDT_CheckMouthWindow": "Mund in der Spiegelung des Fensters prüfen",
+  "ContextMenu_BYDT_CheckMouthCar": "Mund im Autospiegel prüfen",
+  "ContextMenu_BYDT_CheckMouthCarWindow": "Mund in der Spiegelung des Autofensters prüfen"
 }

@@ -116,6 +116,8 @@
   "Sandbox_BYDT_DentalProblems": "Brush Your Damn Teeth - Problemas Dentários",
   "Sandbox_BYDT_MaxTeethPulledOut": "Máximo de dentes que podem ser perdidos",
   "Sandbox_BYDT_MaxTeethPulledOut_tooltip": "Quantos dentes podem ser extraídos antes que novas cáries deixem de surgir (não sobram dentes para apodrecer). Defina como 0 para desativar totalmente a mecânica de cáries. Outros problemas dentários, se forem adicionados depois, não são afetados por isso.",
+  "Sandbox_BYDT_ToothlessPercent": "Dentes perdidos antes de falar da boca (%%)",
+  "Sandbox_BYDT_ToothlessPercent_tooltip": "Parte dos dentes perdidos a partir da qual seu personagem fala da boca em vez dos dentes (Limpar a boca, Examinar a boca...) e não pode mais usar fio dental nem palito. Cáries e infecções na boca continuam enquanto restarem dentes. 100 = só quando todos os dentes forem perdidos.",
   "Sandbox_BYDT_DentalRiskThreshold": "Risco de cárie: limiar de higiene",
   "Sandbox_BYDT_DentalRiskThreshold_tooltip": "Higiene bucal a longo prazo (0.0-1.0) abaixo da qual uma cárie pode começar a se desenvolver. Igual ou acima desse valor, a higiene baixa nunca causa cárie. Padrão 0.50.",
   "Sandbox_BYDT_DentalRiskChance": "Risco de cárie: chance por verificação",

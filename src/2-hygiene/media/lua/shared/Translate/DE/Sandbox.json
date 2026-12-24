@@ -116,6 +116,8 @@
   "Sandbox_BYDT_DentalProblems": "Brush Your Damn Teeth - Zahnprobleme",
   "Sandbox_BYDT_MaxTeethPulledOut": "Max. Anzahl verlierbarer Zähne",
   "Sandbox_BYDT_MaxTeethPulledOut_tooltip": "Wie viele Zähne gezogen werden können, bevor sich keine neue Karies mehr bildet (keine Zähne mehr übrig, die faulen könnten). Auf 0 setzen, um die Karies-Mechanik komplett zu deaktivieren. Andere Zahnprobleme, falls später hinzugefügt, sind davon nicht betroffen.",
+  "Sandbox_BYDT_ToothlessPercent": "Verlorene Zähne, bevor vom Mund die Rede ist (%%)",
+  "Sandbox_BYDT_ToothlessPercent_tooltip": "Anteil verlorener Zähne, ab dem deine Figur von ihrem Mund statt von ihren Zähnen spricht (Mund reinigen, Mund prüfen...) und keine Zahnseide und keinen Zahnstocher mehr benutzen kann. Karies und Mundinfektionen gibt es weiter, solange Zähne übrig sind. 100 = erst wenn alle Zähne weg sind.",
   "Sandbox_BYDT_DentalRiskThreshold": "Kariesrisiko: Hygieneschwelle",
   "Sandbox_BYDT_DentalRiskThreshold_tooltip": "Langfristige Zahnhygiene (0.0-1.0), unterhalb derer sich Karies entwickeln kann. Auf oder über diesem Wert verursacht niedrige Hygiene nie Karies. Standard 0.50.",
   "Sandbox_BYDT_DentalRiskChance": "Kariesrisiko: Chance pro Prüfung",

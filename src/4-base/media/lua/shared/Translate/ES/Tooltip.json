@@ -1,0 +1,23 @@
+{
+  "Tooltip_BYDT_Floss": "Pásalo entre los dientes para mejorar la higiene dental a largo plazo.",
+  "Tooltip_BYDT_Toothpick": "Saca lo que una comida masticada dejó entre tus dientes: vale la pena en las horas siguientes, casi inútil si no. Mucho menos eficaz que el hilo dental.",
+  "Tooltip_BYDT_OilCoconut": "Buena para cocinar, y sirve para hacer pasta de dientes casera.",
+  "Tooltip_BYDT_Mouthwash": "Enjuágate para refrescar la boca y mejorar la higiene dental a largo plazo (una vez al día, se suma al hilo dental). Ayuda a curar una infección bucal y desinfecta para operaciones dentales.",
+  "Tooltip_BYDT_HomemadeMouthwash": "Un enjuague de alcohol con hierbas y bicarbonato, tan bueno como el comprado. Mejora la higiene a largo plazo (se suma al hilo dental), ayuda a curar una infección bucal y desinfecta para operaciones dentales.",
+  "Tooltip_BYDT_MakeshiftMouthwash": "Licor con bicarbonato o sal. Menos eficaz que un enjuague bucal de verdad, pero ayuda a la higiene, ayuda a curar una infección bucal y sirve de antiséptico.",
+  "Tooltip_BYDT_ImprovisedToothpaste": "Carbón molido en agua. Cepillarse con él causa algo de infelicidad, mucha menos que cepillarse con carbón crudo.",
+  "Tooltip_BYDT_DentalDrill": "Un torno dental para quitar la caries. Una de las tres cosas necesarias para empastar una caries. Se desgasta con el uso.",
+  "Tooltip_BYDT_ToothFiller": "Un instrumento para colocar y dar forma a un empaste. Una de las tres cosas necesarias para empastar una caries. Se desgasta con el uso.",
+  "Tooltip_BYDT_ToothCement": "Cemento dental, el material de un empaste. Una de las tres cosas necesarias para empastar una caries. Se gasta un poco cada vez.",
+  "Tooltip_BYDT_Op_NeedFillItems": "Necesitas las tres cosas: un torno dental, un obturador dental y cemento dental.",
+  "Tooltip_BYDT_MouthwashDayFull": "Ya te has enjuagado lo suficiente por tu higiene hoy.",
+  "Tooltip_BYDT_MouthwashHelps": "Infección bucal: este enjuague ayuda a curarla.",
+  "Tooltip_BYDT_MouthwashTooSoon": "Infección bucal: demasiado pronto tras el último enjuague, volverá a ayudar en %1 h.",
+  "Tooltip_BYDT_MouthwashHygiene": "Higiene dental: %1%%",
+  "Tooltip_BYDT_NoTeethToPick": "No te quedan dientes que limpiar con palillo.",
+  "Tooltip_BYDT_ImprovisedMouthwash": "Agua con sal en un cuenco. El enjuague más débil y causa algo de infelicidad, pero ayuda a la higiene, ayuda a curar una infección bucal y sirve de antiséptico suave.",
+  "Tooltip_BYDT_MouthwashHelpsLittle": "Infección bucal: este enjuague ayuda un poco a curarla.",
+  "Tooltip_BYDT_PickAfterMeal": "Tienes algo correoso atascado entre los dientes: es el momento.",
+  "Tooltip_BYDT_PickNoMeal": "No hay mucho que sacar. Funciona mejor en las %1 h siguientes a una comida que hubo que masticar.",
+  "Tooltip_BYDT_CausesUnhappiness": "Causa infelicidad."
+}
