@@ -136,6 +136,9 @@ C.cavity = {
 C.totalTeeth = 32
 C.maxTeethLost = 32
 C.startingTeethLost = 0
+-- From this share of teeth lost (percent), the character speaks of their mouth, and
+-- flossing and toothpicks stop.
+C.toothlessPercent = 50
 
 -- ---------------------------------------------------------- phantom pain
 C.phantom = {
@@ -326,6 +329,7 @@ function C.load()
     C.totalTeeth = math.max(1, num("TotalTeeth", C.totalTeeth))
     C.maxTeethLost = clamp(num("MaxTeethPulledOut", C.maxTeethLost), 0, C.totalTeeth)
     C.startingTeethLost = clamp(num("StartingTeethPulled", C.startingTeethLost), 0, C.maxTeethLost)
+    C.toothlessPercent = clamp(num("ToothlessPercent", C.toothlessPercent), 1, 100)
 
     local ph = C.phantom
     ph.enabled = bool("PhantomEnabled", ph.enabled)

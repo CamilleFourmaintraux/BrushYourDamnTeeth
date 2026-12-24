@@ -20,6 +20,7 @@ luajit tests/animations.lua  # run after a build
 luajit tests/hygiene.lua     # rules, server and client warnings of the Only Vanilla Items mod
 luajit tests/light.lua       # item values, sandbox loading, fur and item priority of the Light mod
 luajit tests/base.lua        # 1.x saves, toothpicks, floss, mouthwash, charcoal paste and filling of the main mod
+luajit tests/experimental.lua # chewing slowdown and soft food only of the Experimental mod
 python3 build.py --deploy    # also copy to ~/Zomboid/Workshop to test in game
 ```
 

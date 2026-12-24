@@ -116,6 +116,8 @@
   "Sandbox_BYDT_DentalProblems": "Brush Your Damn Teeth - Dental Problems",
   "Sandbox_BYDT_MaxTeethPulledOut": "Max teeth that can be lost",
   "Sandbox_BYDT_MaxTeethPulledOut_tooltip": "How many teeth can be extracted before no new cavities form (no teeth left to decay). Set to 0 to disable the cavity mechanic entirely. Other dental problems, if added later, are not affected by this.",
+  "Sandbox_BYDT_ToothlessPercent": "Teeth lost before speaking of the mouth (%%)",
+  "Sandbox_BYDT_ToothlessPercent_tooltip": "Share of teeth lost from which your character speaks of their mouth instead of their teeth (Clean Mouth, Check Mouth...) and can no longer floss or use a toothpick. Cavities and mouth infections still happen while teeth are left. 100 = only once every tooth is gone.",
   "Sandbox_BYDT_DentalRiskThreshold": "Cavity risk: hygiene threshold",
   "Sandbox_BYDT_DentalRiskThreshold_tooltip": "Long-term dental hygiene (0.0-1.0) below which a cavity can start to develop. At or above it, low hygiene never causes a cavity. Default 0.50.",
   "Sandbox_BYDT_DentalRiskChance": "Cavity risk: chance per check",

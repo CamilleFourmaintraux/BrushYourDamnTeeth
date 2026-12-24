@@ -525,6 +525,16 @@ do
     check(keys["UI_BYDT_Advice_routine"], "check teeth gives the brushing advice")
 end
 
+-- Toothless from half the teeth lost (sandbox), only all of them at 100 %.
+do
+    check(not R.toothless({ teethPulled = 15 }) and R.toothless({ teethPulled = 16 }) and not R.toothless({}),
+          "toothless from half the teeth lost")
+    local saved = C.toothlessPercent
+    C.toothlessPercent = 100
+    check(not R.toothless({ teethPulled = 31 }) and R.toothless({ teethPulled = 32 }), "100 %: only all teeth")
+    C.toothlessPercent = saved
+end
+
 -- With no teeth left, every line speaks of the mouth, and says all the teeth are gone.
 do
     sent = {}

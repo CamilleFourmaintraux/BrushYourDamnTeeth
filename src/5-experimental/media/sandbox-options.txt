@@ -10,12 +10,10 @@ option BYDT.MissingTeethEatPenalty
     translation = BYDT_MissingTeethEatPenalty,
 }
 
-option BYDT.MissingTeethEatSlowMax
+option BYDT.MissingTeethNoSolidFood
 {
-    type = double,
-    min = 0.0,
-    max = 20.0,
-    default = 5.0,
+    type = boolean,
+    default = true,
     page = BYDT_DentalProblems,
-    translation = BYDT_MissingTeethEatSlowMax,
+    translation = BYDT_MissingTeethNoSolidFood,
 }

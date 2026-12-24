@@ -152,6 +152,16 @@ option BYDT.MaxTeethPulledOut
     translation = BYDT_MaxTeethPulledOut,
 }
 
+option BYDT.ToothlessPercent
+{
+    type = integer,
+    min = 1,
+    max = 100,
+    default = 50,
+    page = BYDT_DentalProblems,
+    translation = BYDT_ToothlessPercent,
+}
+
 option BYDT.PhantomEnabled
 {
     type = boolean,

@@ -394,7 +394,7 @@ end
 function S.floss(player, args)
     local d = S.ensure(player)
     local floss = S.findItem(player, args.floss)
-    if not floss or R.allTeethLost(d) then return end
+    if not floss or R.toothless(d) then return end
     local def = C.flossDef(floss:getType())
     local value = R.flossWith(d, now(), def.gain)
     S.useDrainable(floss, def.uses)
@@ -417,7 +417,7 @@ S.ADVICE = {
 function S.check(player)
     local d = S.ensure(player)
     local lines = {}
-    local toothless = R.allTeethLost(d)
+    local toothless = R.toothless(d)
     if toothless then
         lines[#lines + 1] = { key = "UI_BYDT_CheckMouth_" .. R.hygieneTier(d) }
     else
@@ -431,7 +431,7 @@ function S.check(player)
         lines[#lines + 1] = { key = "UI_BYDT_Trend_worse" .. mouth }
     end
     local lost = d.teethPulled or 0
-    if toothless then
+    if R.allTeethLost(d) then
         lines[#lines + 1] = { key = "UI_BYDT_MissingTeeth_all" }
     elseif lost > 0 then
         if lost == 1 then

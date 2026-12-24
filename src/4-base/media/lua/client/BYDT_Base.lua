@@ -161,7 +161,7 @@ local function onFillInventoryMenu(playerNum, context, items)
         local label = getText("ContextMenu_BYDT_PickTeeth")
         local option = context:addOption(label, player, onPick, pick)
         local state = Client.state(player)
-        if R.allTeethLost(state) then
+        if R.toothless(state) then
             option.notAvailable = true
             setTooltip(option, label, getText("Tooltip_BYDT_NoTeethToPick"))
         else

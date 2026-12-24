@@ -280,6 +280,17 @@ function R.allTeethLost(d)
     return (d.teethPulled or 0) >= C.totalTeeth
 end
 
+-- Teeth lost, 0 to 1.
+function R.teethLostShare(d)
+    return math.min(1, (d.teethPulled or 0) / math.max(1, C.totalTeeth))
+end
+
+-- Too few teeth left to speak of teeth (sandbox ToothlessPercent, 50 by default):
+-- the character speaks of their mouth, and can no longer floss or pick their teeth.
+function R.toothless(d)
+    return (d.teethPulled or 0) > 0 and R.teethLostShare(d) * 100 >= C.toothlessPercent - 1e-9
+end
+
 function R.hasTeethLeft(d)
     return (d.teethPulled or 0) < C.maxTeethLost
 end

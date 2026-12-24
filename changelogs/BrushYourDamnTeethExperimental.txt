@@ -348,8 +348,9 @@ Added
 - Out of toothpaste? Brush straight from baking soda, salt, charcoal or a mint leaf with water nearby (servers can turn this off).
 - Operations show your chance of success and the First Aid level for 90%.
 - Mod Options: reading speed, and each sound on or off.
-- Experimental: eating gets slower the more teeth you have lost (two Sandbox settings). Now changes only how long eating takes, nothing else of the eating action.
+- Experimental: chewing gets slower with each tooth lost, up to twice as long once your character counts as toothless. Past that, they can't chew anymore: soft food only (soup, stew, mash, yoghurt, jam, ice cream...) and drinks. Smoking and drinking are never slowed. Two Sandbox settings (the old "max eating slowdown" is gone).
 - Admins can right-click a player to change their dental state for testing.
+- Lost half your teeth (Sandbox)? Your character speaks of their mouth instead (Clean Mouth, Check Mouth, the moodle), and flossing and toothpicks stop. Check Mouth tells you when every tooth is gone.
 Changed
 - Cleaner, quieter sounds heard only close by; reworked sitting animations.
 - Fewer, clearer Sandbox settings for the new rules. Your old settings are kept where the setting still exists.

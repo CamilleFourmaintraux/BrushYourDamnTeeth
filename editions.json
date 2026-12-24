@@ -82,7 +82,7 @@
     },
     "BrushYourDamnTeethExperimental": {
       "name": "Brush Your Damn Teeth - Experimental",
-      "description": "Brush Your Damn Teeth plus features still being tested (eating gets slower the more teeth you have lost). Use it instead of the main mod, not alongside it. Requires MoodleFramework.",
+      "description": "Brush Your Damn Teeth plus features still being tested: chewing gets slower with each tooth lost, and too few teeth means soft food only. Use it instead of the main mod, not alongside it. Requires MoodleFramework.",
       "version": "2.0.0",
       "layers": [
         "1-animations",

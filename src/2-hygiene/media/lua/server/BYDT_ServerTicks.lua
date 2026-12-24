@@ -143,7 +143,7 @@ local function everyHour()
         if change > 0.001 then
             S.note(player, "UI_BYDT_Rollover_better")
         elseif change < -0.001 then
-            S.note(player, R.allTeethLost(d) and "UI_BYDT_Rollover_worseMouth" or "UI_BYDT_Rollover_worse")
+            S.note(player, R.toothless(d) and "UI_BYDT_Rollover_worseMouth" or "UI_BYDT_Rollover_worse")
         end
         local cavity = R.cavityRisk(d, t, rand)
         local infection = R.infectionRisk(d, t, rand)

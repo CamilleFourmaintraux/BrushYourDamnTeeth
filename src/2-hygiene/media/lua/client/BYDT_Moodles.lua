@@ -30,7 +30,7 @@ local setUpToothless = {}
 
 local function titles(player, which, level)
     if which == "mouth" then
-        local mouth = R.allTeethLost(Client.state(player)) and "Mouth" or ""
+        local mouth = R.toothless(Client.state(player)) and "Mouth" or ""
         return getText("Moodles_BYDT_lvl" .. level .. mouth), getText("Moodles_BYDT_desc_lvl" .. level .. mouth)
     elseif which == "cavity" then
         return getText("Moodles_BYDT_Cavity_lvl" .. level), getText("Moodles_BYDT_Cavity_desc_lvl" .. level)
@@ -43,7 +43,7 @@ local function titles(player, which, level)
 end
 
 local function setup(player)
-    setUpToothless[player:getPlayerNum()] = R.allTeethLost(Client.state(player))
+    setUpToothless[player:getPlayerNum()] = R.toothless(Client.state(player))
     for which, m in pairs(MOODLES) do
         local moodle = MF.getMoodle(m.name, player:getPlayerNum())
         if moodle then
@@ -74,7 +74,7 @@ end
 
 local function update(player)
     if not player then return end
-    if setUpToothless[player:getPlayerNum()] ~= R.allTeethLost(Client.state(player)) then setup(player) end
+    if setUpToothless[player:getPlayerNum()] ~= R.toothless(Client.state(player)) then setup(player) end
     local current = levels(player)
     for which, m in pairs(MOODLES) do
         local moodle = MF.getMoodle(m.name, player:getPlayerNum())

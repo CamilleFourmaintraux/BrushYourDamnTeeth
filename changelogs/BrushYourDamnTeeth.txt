@@ -351,6 +351,7 @@ Added
 - Operations show your chance of success and the First Aid level for 90%.
 - Mod Options: reading speed, and each sound on or off.
 - Admins can right-click a player to change their dental state for testing.
+- Lost half your teeth (Sandbox)? Your character speaks of their mouth instead (Clean Mouth, Check Mouth, the moodle), and flossing and toothpicks stop. Check Mouth tells you when every tooth is gone.
 Changed
 - Cleaner, quieter sounds heard only close by; reworked sitting animations.
 - Fewer, clearer Sandbox settings for the new rules. Your old settings are kept where the setting still exists.

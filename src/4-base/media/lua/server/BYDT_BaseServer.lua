@@ -55,7 +55,7 @@ S.COMMANDS.brush = S.brush
 function S.pick(player, args)
     local d = S.ensure(player)
     local pick = S.findItem(player, args.item)
-    if not pick or pick:getType() ~= "Toothpick" or R.allTeethLost(d) then return end
+    if not pick or pick:getType() ~= "Toothpick" or R.toothless(d) then return end
     local value = R.pick(d, now())
     wear(pick, C.pick.uses)
     S.addXp(player, "pick", value)

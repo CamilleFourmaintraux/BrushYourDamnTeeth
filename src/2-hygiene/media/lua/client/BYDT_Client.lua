@@ -317,7 +317,7 @@ end)
 
 BYDT.on("flossOption", function(player, option, label)
     local state = Client.state(player)
-    if R.allTeethLost(state) then
+    if R.toothless(state) then
         option.notAvailable = true
         addTooltipText(option, label, getText("Tooltip_BYDT_NoTeethToFloss"))
         return
@@ -361,7 +361,7 @@ end
 Events.OnFillInventoryObjectContextMenu.Add(onFillInventoryMenu)
 
 -- With no teeth left, menus and tooltips speak of the mouth.
-function BYDT.Core.isToothless(player) return R.allTeethLost(Client.state(player)) end
+function BYDT.Core.isToothless(player) return R.toothless(Client.state(player)) end
 local MOUTH = BYDT.Core.MOUTH_TEXTS
 MOUTH.ContextMenu_BYDT_BrushTeeth = "ContextMenu_BYDT_CleanMouth"
 MOUTH.ContextMenu_BYDT_BrushTeethFinger = "ContextMenu_BYDT_CleanMouthFinger"
