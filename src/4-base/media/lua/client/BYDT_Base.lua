@@ -145,10 +145,9 @@ local function mouthwashText(player, def)
     -- Two separate effects, each on its own line: hygiene (once a day), infection (cooldown).
     local lines = { " " .. Client.valueColor(value) .. " " .. getText("Tooltip_BYDT_MouthwashHygiene", math.floor(value * 100 + 0.5)) }
     if value <= 0 then lines[#lines + 1] = " <RGB:1,1,1> " .. getText("Tooltip_BYDT_MouthwashDayFull") end
-    if (def.unhappiness or 0) >= 10 then
-        lines[#lines + 1] = " " .. Client.valueColor(0) .. " " .. getText("Tooltip_BYDT_TastesAwful")
-    elseif (def.unhappiness or 0) > 0 then
-        lines[#lines + 1] = " " .. Client.valueColor(0.5) .. " " .. getText("Tooltip_BYDT_TastesBad")
+    if (def.unhappiness or 0) > 0 then
+        local color = def.unhappiness >= 10 and Client.valueColor(0) or Client.valueColor(0.5)
+        lines[#lines + 1] = " " .. color .. " " .. getText("Tooltip_BYDT_CausesUnhappiness")
     end
     if (state.infectionStage or 0) > 0 then
         local last = state.infectionLastMouthwash

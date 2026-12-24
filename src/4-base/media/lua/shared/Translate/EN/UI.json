@@ -1,7 +1,8 @@
 {
   "UI_BYDT_Pick_Done": "That's better. I picked the bits out of my teeth.",
   "UI_BYDT_Pick_NoEffect": "Didn't do much, my teeth were already picked.",
-  "UI_BYDT_Mouthwash_Done": "Ahh, minty. My mouth feels cleaner.",
+  "UI_BYDT_Mouthwash_Done": "Ahh. My mouth feels cleaner.",
+  "UI_BYDT_Mouthwash_DoneMinty": "Ahh, minty. My mouth feels cleaner.",
   "UI_BYDT_Mouthwash_NoEffect": "Didn't do much, I already rinsed today.",
   "UI_BYDT_Infection_mouthwash_effective": "The rinse helps, I'll need to keep at it over the next while.",
   "UI_BYDT_Infection_mouthwash_ineffective": "No point rinsing again so soon for the infection, I'll wait a while before the next one.",

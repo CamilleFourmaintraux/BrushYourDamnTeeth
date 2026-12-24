@@ -105,7 +105,8 @@ function S.mouthwash(player, args)
     elseif infection == "ineffective" then
         S.note(player, "UI_BYDT_Infection_mouthwash_ineffective")
     elseif gained > 0 then
-        S.note(player, "UI_BYDT_Mouthwash_Done")
+        -- Only the store-bought kind is minty.
+        S.note(player, (not fc and item:getType() == "Mouthwash") and "UI_BYDT_Mouthwash_DoneMinty" or "UI_BYDT_Mouthwash_Done")
     else
         S.note(player, "UI_BYDT_Mouthwash_NoEffect")
     end

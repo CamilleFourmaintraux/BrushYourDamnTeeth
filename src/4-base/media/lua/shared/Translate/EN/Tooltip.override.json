@@ -1,5 +1,5 @@
 {
   "Tooltip_BYDT_Op_NeedDisinfectant": "You need something to disinfect with: a disinfected rag or bandage, alcohol-soaked cotton balls, alcohol wipes, mouthwash, or a bottle of disinfectant or strong alcohol.",
   "Tooltip_BYDT_Op_NeedLiquidAntiseptic": "You need a liquid antiseptic: mouthwash, or a bottle of disinfectant or strong alcohol.",
-  "Tooltip_BYDT_HomemadePaste": "Toothpaste substitute: needs water nearby, works less well than real toothpaste, and tastes awful (unhappiness). Improvised toothpaste is much nicer."
+  "Tooltip_BYDT_HomemadePaste": "Toothpaste substitute: needs water nearby, works less well than real toothpaste, and causes unhappiness. Improvised toothpaste causes much less."
 }

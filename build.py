@@ -8,6 +8,8 @@ A layer may only ADD to the ones below it. Two layers providing the same file,
 sandbox option or translation key is an error. Only sandbox-options.txt and the
 Translate/*.json files are merged; a Translate/<File>.override.json replaces texts
 a lower layer wrote (in the same language) that no longer fit the edition.
+In sandbox-options.txt, a line "@after BYDT.Name" before an option places it right
+after that option of a lower layer (the sandbox menu keeps the file's order).
 """
 import argparse
 import json
@@ -37,11 +39,28 @@ def merge_layers(mod_id, layers, media):
             rel = file.relative_to(src)
             if rel.as_posix() == "sandbox-options.txt":
                 text = re.sub(r"^\s*VERSION\s*=\s*1\s*,", "", file.read_text("utf-8"))
-                for name in re.findall(r"^\s*option\s+(\S+)", text, re.M):
+                blocks = re.findall(r"((?:^[ \t]*@after[ \t]+\S+[ \t]*\n)?^[ \t]*option\s+\S+\s*\{.*?^\}[ \t]*$)",
+                                    text, re.M | re.S)
+                rest = text
+                for block in blocks:
+                    rest = rest.replace(block, "", 1)
+                if rest.strip():
+                    raise BuildError(f"{mod_id}: {layer}/sandbox-options.txt has text outside options: {rest.strip()[:60]}")
+                for block in blocks:
+                    after = re.match(r"^[ \t]*@after[ \t]+(\S+)[ \t]*\n", block)
+                    if after:
+                        block = block[after.end():]
+                    name = re.search(r"option\s+(\S+)", block).group(1)
                     if name in option_owner:
                         raise BuildError(f"{mod_id}: option {name} in both {option_owner[name]} and {layer}")
                     option_owner[name] = layer
-                options.append(text.strip())
+                    if after:
+                        names = [re.search(r"option\s+(\S+)", b).group(1) for b in options]
+                        if after.group(1) not in names:
+                            raise BuildError(f"{mod_id}: {name} placed after unknown option {after.group(1)}")
+                        options.insert(names.index(after.group(1)) + 1, block.strip())
+                    else:
+                        options.append(block.strip())
             elif "Translate" in rel.parts and file.name.endswith(".override.json"):
                 # Texts a lower layer wrote that no longer fit this edition (UI.override.json).
                 target = rel.with_name(file.name.replace(".override.json", ".json"))

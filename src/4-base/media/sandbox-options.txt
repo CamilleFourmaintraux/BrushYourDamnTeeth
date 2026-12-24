@@ -514,6 +514,7 @@ option BYDT.ToothpasteSubstituteUnhappiness
     translation = BYDT_ToothpasteSubstituteUnhappiness,
 }
 
+@after BYDT.DentalFlossProcMultiplier
 option BYDT.BakingSodaProcMultiplier
 {
     type = double,

@@ -62,11 +62,12 @@ function R.mouthwashValue(d, today)
     return (d.mouthwashGainToday or 0) < C.mouthwash.dailyLimit and 1 or 0
 end
 
--- Returns the hygiene gained.
+-- Returns the hygiene gained. Every rinse takes a full rinse's share of the day's
+-- limit (store mouthwash gain), so weaker rinses don't stack up to it.
 function R.mouthwash(d, today, gain)
     if R.mouthwashValue(d, today) <= 0 then return 0 end
     d.dentalHygiene = clamp01((d.dentalHygiene or 1) + gain)
-    d.mouthwashGainToday = (d.mouthwashGainToday or 0) + gain
+    d.mouthwashGainToday = (d.mouthwashGainToday or 0) + math.max(gain, C.mouthwash.items.Mouthwash.gain)
     return gain
 end
 

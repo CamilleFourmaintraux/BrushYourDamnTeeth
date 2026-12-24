@@ -64,6 +64,63 @@ module Base
         scale = 0.4,
     }
 
+    model BYDT_ImprovisedMouthwash
+    {
+        mesh = WorldItems/BowlSoup,
+        texture = WorldItems/BowlWater,
+        scale = 0.4,
+        attachment Bip01_Prop1
+        {
+            offset = 0.0 0.0542 0.0,
+            rotate = 0.0 0.0 0.0,
+            scale = 0.8424,
+        }
+        attachment Bip01_Prop2
+        {
+            offset = -0.025 0.0 -0.035,
+            rotate = 0.0 0.0 0.0,
+            scale = 0.8424,
+        }
+    }
+
+    model BYDT_MakeshiftMouthwash
+    {
+        mesh = WorldItems/BowlRamen,
+        texture = BYDT_MakeshiftMouthwash,
+        scale = 0.4,
+        attachment Bip01_Prop1
+        {
+            offset = 0.0 0.0542 0.0,
+            rotate = 0.0 0.0 0.0,
+            scale = 0.8424,
+        }
+        attachment Bip01_Prop2
+        {
+            offset = -0.025 0.0 -0.035,
+            rotate = 0.0 0.0 0.0,
+            scale = 0.8424,
+        }
+    }
+
+    model BYDT_HomemadeMouthwash
+    {
+        mesh = WorldItems/BowlRamen,
+        texture = BYDT_HomemadeMouthwash,
+        scale = 0.4,
+        attachment Bip01_Prop1
+        {
+            offset = 0.0 0.0542 0.0,
+            rotate = 0.0 0.0 0.0,
+            scale = 0.8424,
+        }
+        attachment Bip01_Prop2
+        {
+            offset = -0.025 0.0 -0.035,
+            rotate = 0.0 0.0 0.0,
+            scale = 0.8424,
+        }
+    }
+
     item ImprovisedToothpaste
     {
         DisplayCategory      = Household,
@@ -138,9 +195,9 @@ module Base
         UseWhileEquipped     = false,
         cantBeConsolided     = true,
         Weight               = 2.0,
-        Icon                 = BYDT_HomemadeToothpaste,
-        StaticModel          = BYDT_HomemadeToothpaste,
-        WorldStaticModel     = BYDT_HomemadeToothpaste,
+        Icon                 = BYDT_HomemadeMouthwash,
+        StaticModel          = BYDT_HomemadeMouthwash,
+        WorldStaticModel     = BYDT_HomemadeMouthwash,
         Tooltip              = Tooltip_BYDT_HomemadeMouthwash,
         Tags                 = base:Disinfectant,
     }
@@ -154,8 +211,8 @@ module Base
         cantBeConsolided     = true,
         Weight               = 2.0,
         Icon                 = BowlFull,
-        StaticModel          = BYDT_MakeshiftToothpaste,
-        WorldStaticModel     = BYDT_MakeshiftToothpaste,
+        StaticModel          = BYDT_ImprovisedMouthwash,
+        WorldStaticModel     = BYDT_ImprovisedMouthwash,
         Tooltip              = Tooltip_BYDT_ImprovisedMouthwash,
         Tags                 = base:Disinfectant,
     }
@@ -168,9 +225,9 @@ module Base
         UseWhileEquipped     = false,
         cantBeConsolided     = true,
         Weight               = 2.0,
-        Icon                 = BYDT_MakeshiftToothpaste,
-        StaticModel          = BYDT_MakeshiftToothpaste,
-        WorldStaticModel     = BYDT_MakeshiftToothpaste,
+        Icon                 = BYDT_MakeshiftMouthwash,
+        StaticModel          = BYDT_MakeshiftMouthwash,
+        WorldStaticModel     = BYDT_MakeshiftMouthwash,
         Tooltip              = Tooltip_BYDT_MakeshiftMouthwash,
         Tags                 = base:Disinfectant,
     }

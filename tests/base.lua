@@ -266,7 +266,7 @@ do
     local d = S.ensure(p)
     d.dentalHygiene = 0.5
     S.mouthwash(p, { item = wash.id })
-    check(near(d.dentalHygiene, 0.56) and lastNote() == "UI_BYDT_Mouthwash_Done", "a rinse adds its gain")
+    check(near(d.dentalHygiene, 0.56) and lastNote() == "UI_BYDT_Mouthwash_DoneMinty", "a rinse adds its gain")
     check(wash.md.BYDT_owed > 0, "a rinse uses the bottle (25 rinses in 20 doses)")
     S.mouthwash(p, { item = wash.id })
     check(near(d.dentalHygiene, 0.56) and lastNote() == "UI_BYDT_Mouthwash_NoEffect", "once a day")
@@ -336,6 +336,8 @@ do
     S.mouthwash(p2, { item = vodka.id, swig = true })
     check(near(d.dentalHygiene, 0.52) and near(vodka.fc.amount, 0.45) and p2.unhappy == 15,
           "a swig of vodka: a little hygiene, 50 ml, awful taste")
+    check(lastNote() == "UI_BYDT_Mouthwash_Done", "spirits aren't minty")
+    check(R.mouthwashValue(d, R.today(getGameTime())) == 0, "a weak rinse uses up the day too")
     d.infectionStage, d.infectionHealing = 2, 0
     hours = hours + 5
     S.mouthwash(p2, { item = vodka.id, swig = true })

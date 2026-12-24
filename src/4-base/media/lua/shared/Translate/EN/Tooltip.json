@@ -5,7 +5,7 @@
   "Tooltip_BYDT_Mouthwash": "Rinse to freshen your mouth and improve long-term dental hygiene (once a day, adds to flossing). Helps heal a mouth infection, and disinfects for dental operations.",
   "Tooltip_BYDT_HomemadeMouthwash": "A herbal alcohol rinse with baking soda, as good as the store-bought kind. Improves long-term hygiene (adds to flossing), helps heal a mouth infection, and disinfects for dental operations.",
   "Tooltip_BYDT_MakeshiftMouthwash": "Spirits with baking soda or salt. Less effective than proper mouthwash, but still helps hygiene, helps heal a mouth infection, and works as an antiseptic.",
-  "Tooltip_BYDT_ImprovisedToothpaste": "Charcoal ground into water. Tastes bad and brushing with it dampens your mood a little, but much less than brushing with raw charcoal.",
+  "Tooltip_BYDT_ImprovisedToothpaste": "Charcoal ground into water. Brushing with it causes a little unhappiness, much less than brushing with raw charcoal.",
   "Tooltip_BYDT_DentalDrill": "A dental drill for removing decay. One of three things needed to fill a cavity. Wears down with use.",
   "Tooltip_BYDT_ToothFiller": "An instrument for placing and shaping a filling. One of three things needed to fill a cavity. Wears down with use.",
   "Tooltip_BYDT_ToothCement": "Dental cement, what a filling is made of. One of three things needed to fill a cavity. Used up a little each time.",
@@ -15,10 +15,9 @@
   "Tooltip_BYDT_MouthwashTooSoon": "Mouth infection: too soon after the last rinse, it will help again in %1 h.",
   "Tooltip_BYDT_MouthwashHygiene": "Dental hygiene: %1%%",
   "Tooltip_BYDT_NoTeethToPick": "No teeth left to pick.",
-  "Tooltip_BYDT_ImprovisedMouthwash": "Salt water in a bowl. The weakest rinse, and it tastes bad, but it still helps hygiene, helps heal a mouth infection, and works as a mild antiseptic.",
-  "Tooltip_BYDT_TastesBad": "Tastes bad (a little unhappiness).",
-  "Tooltip_BYDT_TastesAwful": "Tastes awful (unhappiness).",
+  "Tooltip_BYDT_ImprovisedMouthwash": "Salt water in a bowl. The weakest rinse and it causes a little unhappiness, but it still helps hygiene, helps heal a mouth infection, and works as a mild antiseptic.",
   "Tooltip_BYDT_MouthwashHelpsLittle": "Mouth infection: this rinse helps it heal a little.",
   "Tooltip_BYDT_PickAfterMeal": "Something chewy is stuck between your teeth: now is the time.",
-  "Tooltip_BYDT_PickNoMeal": "Nothing much to pick out. Works best within %1 h of a meal you had to chew."
+  "Tooltip_BYDT_PickNoMeal": "Nothing much to pick out. Works best within %1 h of a meal you had to chew.",
+  "Tooltip_BYDT_CausesUnhappiness": "Causes unhappiness."
 }
