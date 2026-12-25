@@ -23,6 +23,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent
 DIST = ROOT / "dist"
 WORKSHOP = Path.home() / "Zomboid" / "Workshop"
+# What the last deploy wrote to each page, to tell the user's in-game edits from ours.
+SNAPSHOTS = ROOT / ".deployed"
 
 
 class BuildError(Exception):
@@ -157,6 +159,53 @@ def keep_workshop_id(page):
             text = text.replace(ours[0], chosen[0], 1)
             print(f"kept {chosen[0]} from the deployed {page}/workshop.txt")
     source.write_text(text, "utf-8")
+    keep_edits_made_in_game(page)
+
+
+def text_field(text, field):
+    """The lines of a workshop.txt field (the description spans several lines)."""
+    return [line for line in text.splitlines() if line.startswith(field + "=")]
+
+
+def set_text_field(text, field, new):
+    lines = text.splitlines()
+    at = next(i for i, line in enumerate(lines) if line.startswith(field + "="))
+    lines = [line for line in lines if not line.startswith(field + "=")]
+    return "\n".join(lines[:at] + new + lines[at:]) + "\n"
+
+
+def keep_edits_made_in_game(page):
+    """Title, description and preview may be changed in the game before publishing: keep them.
+
+    SNAPSHOTS holds what the last deploy wrote. A part that differs from it was edited in the
+    game and replaces the repo's; if the repo changed that part too, stop rather than lose one.
+    Without a snapshot, the deployed copy (what was published) wins."""
+    folder, source, snapshot = WORKSHOP / page, ROOT / "workshop" / page, SNAPSHOTS / page
+    deployed_txt, source_txt = (folder / "workshop.txt").read_text("utf-8"), (source / "workshop.txt").read_text("utf-8")
+    snap_txt = (snapshot / "workshop.txt").read_text("utf-8") if (snapshot / "workshop.txt").is_file() else None
+    for field in ("title", "description"):
+        shown, ours = text_field(deployed_txt, field), text_field(source_txt, field)
+        last = text_field(snap_txt, field) if snap_txt is not None else ours
+        if shown and shown != last and shown != ours:
+            if snap_txt is not None and ours != last:
+                raise BuildError(f"{page}: the {field} was edited both in the game and in the repo; merge them by hand")
+            source_txt = set_text_field(source_txt, field, shown)
+            print(f"kept the {field} edited in the game for {page}")
+    (source / "workshop.txt").write_text(source_txt, "utf-8")
+    shown, ours, last = folder / "preview.png", source / "preview.png", snapshot / "preview.png"
+    if shown.is_file() and shown.read_bytes() != ours.read_bytes():
+        if last.is_file() and shown.read_bytes() == last.read_bytes():
+            return  # the repo has a new preview: it will be deployed
+        if last.is_file() and ours.read_bytes() != last.read_bytes():
+            raise BuildError(f"{page}: the preview was changed both in the game and in the repo; pick one by hand")
+        shutil.copyfile(shown, ours)
+        print(f"kept the preview chosen in the game for {page}")
+
+
+def save_snapshot(page):
+    (SNAPSHOTS / page).mkdir(parents=True, exist_ok=True)
+    for name in ("workshop.txt", "preview.png"):
+        shutil.copyfile(WORKSHOP / page / name, SNAPSHOTS / page / name)
 
 
 def main():
@@ -180,6 +229,7 @@ def main():
             if target.exists():
                 shutil.rmtree(target)
             shutil.copytree(DIST / page, target)
+            save_snapshot(page)
             print(f"deployed to {target}")
 
 

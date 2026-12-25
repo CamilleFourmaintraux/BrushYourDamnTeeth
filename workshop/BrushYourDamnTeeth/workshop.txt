@@ -56,5 +56,5 @@ description=[*] Languages: English, French, German, Italian, Portuguese, Brazili
 description=[/list]
 description=
 description=Mouth Infection Moodle Bad teeth icon created by Magnific - Flaticon: https://www.flaticon.com/free-icons/bad-teeth
-tags=Build 42;Items;Models;Multiplayer;Realistic
+tags=Build 42;Items;Multiplayer;Realistic
 visibility=public
