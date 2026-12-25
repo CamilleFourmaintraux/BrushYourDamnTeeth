@@ -19,5 +19,6 @@
   "Tooltip_BYDT_MouthwashHelpsLittle": "Infeção na boca: este bochecho ajuda um pouco a curá-la.",
   "Tooltip_BYDT_PickAfterMeal": "Tens algo rijo preso entre os dentes: é agora.",
   "Tooltip_BYDT_PickNoMeal": "Não há muito para tirar. Funciona melhor nas %1 h a seguir a uma refeição que tiveste de mastigar.",
-  "Tooltip_BYDT_CausesUnhappiness": "Causa infelicidade."
+  "Tooltip_BYDT_CausesUnhappiness": "Causa infelicidade.",
+  "Tooltip_BYDT_Op_NeedMouthwash": "Precisas de enxaguante bucal."
 }

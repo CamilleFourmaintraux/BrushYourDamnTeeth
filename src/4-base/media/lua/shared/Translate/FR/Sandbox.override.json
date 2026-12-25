@@ -1,0 +1,5 @@
+{
+  "Sandbox_BYDT_OpDisinfection_tooltip": "Ce qu'il faut aux opérations dentaires pour désinfecter. Aucune : rien n'est nécessaire et la main secondaire reste vide. Pansement : un chiffon ou un bandage désinfecté (rendu sale), des boules de coton imbibées d'alcool ou des lingettes alcoolisées. Liquide : du bain de bouche, ou un récipient dont le liquide principal est du désinfectant, de l'alcool ou un spiritueux (une petite dose est versée). Bain de bouche uniquement : un bain de bouche du commerce, artisanal, de fortune ou improvisé. Au choix : un pansement ou un liquide.",
+  "Sandbox_BYDT_OpDisinfection_Values_option3": "Liquide (alcool, désinfectant, bain de bouche)",
+  "Sandbox_BYDT_OpDisinfection_Values_option4": "Bain de bouche uniquement"
+}

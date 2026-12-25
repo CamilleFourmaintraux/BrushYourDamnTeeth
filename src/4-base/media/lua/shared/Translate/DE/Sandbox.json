@@ -106,5 +106,6 @@
   "Sandbox_BYDT_ToothpasteSubstituteUnhappiness": "Unglücklichkeit durch Zahnpasta-Ersatz",
   "Sandbox_BYDT_ToothpasteSubstituteUnhappiness_tooltip": "Direkt mit Natron, Salz, Holzkohle oder Minze zu putzen schmeckt furchtbar: Unglücklichkeit bei jedem Mal. Improvisierte Zahnpasta gibt etwas, echte Zahnpasta (Behelfs-, selbstgemachte oder gekaufte) keine. 0 deaktiviert es.",
   "Sandbox_BYDT_BakingSodaProcMultiplier": "Multiplikator Weltbeute Natron",
-  "Sandbox_BYDT_BakingSodaProcMultiplier_tooltip": "Multipliziert die bestehenden Beutetabellen-Chancen des Natrons aus dem Grundspiel überall, wo es erscheint: es kommt in Zahnpasta und Mundspülung. 1.0 = Standard des Grundspiels, 0 = Natron erscheint nicht mehr als Weltbeute."
+  "Sandbox_BYDT_BakingSodaProcMultiplier_tooltip": "Multipliziert die bestehenden Beutetabellen-Chancen des Natrons aus dem Grundspiel überall, wo es erscheint: es kommt in Zahnpasta und Mundspülung. 1.0 = Standard des Grundspiels, 0 = Natron erscheint nicht mehr als Weltbeute.",
+  "Sandbox_BYDT_OpDisinfection_Values_option5": "Beliebig"
 }

@@ -19,5 +19,6 @@
   "Tooltip_BYDT_MouthwashHelpsLittle": "Mouth infection: this rinse helps it heal a little.",
   "Tooltip_BYDT_PickAfterMeal": "Something chewy is stuck between your teeth: now is the time.",
   "Tooltip_BYDT_PickNoMeal": "Nothing much to pick out. Works best within %1 h of a meal you had to chew.",
-  "Tooltip_BYDT_CausesUnhappiness": "Causes unhappiness."
+  "Tooltip_BYDT_CausesUnhappiness": "Causes unhappiness.",
+  "Tooltip_BYDT_Op_NeedMouthwash": "You need some mouthwash."
 }

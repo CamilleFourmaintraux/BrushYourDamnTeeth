@@ -19,5 +19,6 @@
   "Tooltip_BYDT_MouthwashHelpsLittle": "Infección bucal: este enjuague ayuda un poco a curarla.",
   "Tooltip_BYDT_PickAfterMeal": "Tienes algo correoso atascado entre los dientes: es el momento.",
   "Tooltip_BYDT_PickNoMeal": "No hay mucho que sacar. Funciona mejor en las %1 h siguientes a una comida que hubo que masticar.",
-  "Tooltip_BYDT_CausesUnhappiness": "Causa infelicidad."
+  "Tooltip_BYDT_CausesUnhappiness": "Causa infelicidad.",
+  "Tooltip_BYDT_Op_NeedMouthwash": "Necesitas enjuague bucal."
 }

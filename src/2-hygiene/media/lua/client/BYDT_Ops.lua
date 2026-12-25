@@ -61,6 +61,8 @@ local function eachItem(player, fn)
     visit(player:getInventory())
     return found
 end
+-- The first carried item (bags included) for which fn(item) is true.
+Ops.eachItem = eachItem
 
 function Ops.findTool(player, op)
     return eachItem(player, function(item) return Ops.TOOLS[op][item:getType()] == true end)
@@ -98,6 +100,8 @@ local DISINFECTION_TOOLTIPS = {
     liquid = "Tooltip_BYDT_Op_NeedLiquidAntiseptic",
     any = "Tooltip_BYDT_Op_NeedDisinfectant",
 }
+-- [disinfection mode] = tooltip key when it's missing (an upper layer may add modes).
+Ops.DISINFECTION_TOOLTIPS = DISINFECTION_TOOLTIPS
 
 local function nameIsMirror(s)
     return type(s) == "string" and string.find(string.lower(s), "mirror", 1, true) ~= nil

@@ -106,5 +106,6 @@
   "Sandbox_BYDT_ToothpasteSubstituteUnhappiness": "Toothpaste substitute unhappiness",
   "Sandbox_BYDT_ToothpasteSubstituteUnhappiness_tooltip": "Brushing straight from baking soda, salt, charcoal or mint tastes awful: unhappiness added each time. Improvised toothpaste adds a little, real toothpaste (makeshift, homemade or store-bought) none. 0 disables it.",
   "Sandbox_BYDT_BakingSodaProcMultiplier": "Baking soda world loot multiplier",
-  "Sandbox_BYDT_BakingSodaProcMultiplier_tooltip": "Multiplies the vanilla baking soda's existing loot-table chances everywhere it spawns: it goes into toothpaste and mouthwash. 1.0 = vanilla default, 0 = baking soda no longer spawns as world loot."
+  "Sandbox_BYDT_BakingSodaProcMultiplier_tooltip": "Multiplies the vanilla baking soda's existing loot-table chances everywhere it spawns: it goes into toothpaste and mouthwash. 1.0 = vanilla default, 0 = baking soda no longer spawns as world loot.",
+  "Sandbox_BYDT_OpDisinfection_Values_option5": "Any"
 }

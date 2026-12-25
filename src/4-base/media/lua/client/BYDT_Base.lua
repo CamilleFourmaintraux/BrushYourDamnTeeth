@@ -45,6 +45,16 @@ Ops.LABELS.fill = "ContextMenu_BYDT_Fill"
 Ops.OTHER_LABELS.fill = "ContextMenu_BYDT_FillOther"
 for itemType in pairs(C.mouthwash.items) do Ops.LIQUID_ITEMS[itemType] = true end
 
+-- "Mouthwash only" disinfection, as on the server.
+Ops.DISINFECTION_TOOLTIPS.mouthwash = "Tooltip_BYDT_Op_NeedMouthwash"
+local baseFindDisinfection = Ops.findDisinfection
+function Ops.findDisinfection(player)
+    if C.ops.disinfection == "mouthwash" then
+        return Ops.eachItem(player, function(item) return C.mouthwash.items[item:getType()] ~= nil end)
+    end
+    return baseFindDisinfection(player)
+end
+
 Ops.EXTRA_BLOCK.fill = function(player)
     local inv = player:getInventory()
     if not inv:getFirstTypeRecurse("ToothFiller") or not inv:getFirstTypeRecurse("ToothCement") then

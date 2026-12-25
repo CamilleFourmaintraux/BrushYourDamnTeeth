@@ -94,6 +94,8 @@ local function loadBase(sv, num, bool)
     C.infection.mouthwashCooldownHours = num("InfectionMouthwashCooldownHours", C.infection.mouthwashCooldownHours)
 
     local ops = C.ops
+    -- 1.x's five choices: mouthwash is an item of this edition only.
+    ops.disinfection = C.DISINFECTION_MODES[num("OpDisinfection", 5)] or ops.disinfection
     ops.firstAidMin.fill = num("OpFillFirstAidMin", ops.firstAidMin.fill)
     ops.firstAidRec.fill = num("OpFillFirstAidRec", ops.firstAidRec.fill)
     ops.time.fill = num("OpFillActionTime", ops.time.fill)
@@ -106,6 +108,7 @@ end
 
 -- Brushing straight from baking soda, salt, charcoal or mint tastes awful.
 C.substituteUnhappiness = 15
+C.DISINFECTION_MODES = { "none", "dressing", "liquid", "mouthwash", "any" }
 C.loaders = C.loaders or {}
 table.insert(C.loaders, loadBase)
 if C.load then C.load() end

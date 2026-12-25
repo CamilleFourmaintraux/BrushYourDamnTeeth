@@ -20,6 +20,17 @@ option BYDT.InfectionMouthwashCooldownHours
     translation = BYDT_InfectionMouthwashCooldownHours,
 }
 
+@replace
+option BYDT.OpDisinfection
+{
+    type = enum,
+    numValues = 5,
+    default = 5,
+    page = BYDT_Operations,
+    translation = BYDT_OpDisinfection,
+    valueTranslation = BYDT_OpDisinfection_Values,
+}
+
 option BYDT.OpFillFirstAidMin
 {
     type = integer,

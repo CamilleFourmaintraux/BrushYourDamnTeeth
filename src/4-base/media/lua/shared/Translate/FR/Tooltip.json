@@ -19,5 +19,6 @@
   "Tooltip_BYDT_MouthwashHelpsLittle": "Infection de la bouche : ce rinçage aide un peu à la guérir.",
   "Tooltip_BYDT_PickAfterMeal": "Quelque chose de coriace est coincé entre vos dents : c'est le moment.",
   "Tooltip_BYDT_PickNoMeal": "Pas grand-chose à retirer. Plus efficace dans les %1 h après un repas qu'il a fallu mâcher.",
-  "Tooltip_BYDT_CausesUnhappiness": "Rend triste."
+  "Tooltip_BYDT_CausesUnhappiness": "Rend triste.",
+  "Tooltip_BYDT_Op_NeedMouthwash": "Il vous faut du bain de bouche."
 }

@@ -373,6 +373,31 @@ do
     check(string.find(lastNote() or "", "^UI_BYDT_Fill_") ~= nil, "fill message: " .. tostring(lastNote()))
 end
 
+-- ------------------------------------------------------------ disinfection, 1.x's five choices
+do
+    local saved = C.ops.disinfection
+    SandboxVars.BYDT.OpDisinfection = 4
+    C.load()
+    check(C.ops.disinfection == "mouthwash", "choice 4 is mouthwash only, as in 1.x: " .. tostring(C.ops.disinfection))
+    SandboxVars.BYDT.OpDisinfection = 5
+    C.load()
+    check(C.ops.disinfection == "any", "choice 5 is any, as in 1.x")
+    SandboxVars.BYDT.OpDisinfection = 3
+    C.load()
+    check(C.ops.disinfection == "liquid", "choice 3 is still liquid")
+    SandboxVars.BYDT.OpDisinfection = nil
+    C.load()
+    local p = newPlayer()
+    local wipes, homemade = newPlayer_give(p, "AlcoholWipes"), newPlayer_give(p, "HomemadeMouthwash")
+    local improvised = newPlayer_give(p, "ImprovisedMouthwash")
+    check(S.isDisinfection(homemade, "mouthwash") and S.isDisinfection(improvised, "mouthwash")
+          and not S.isDisinfection(wipes, "mouthwash") and not S.isDisinfection(nil, "mouthwash"),
+          "mouthwash only takes any mouthwash and nothing else")
+    check(S.isDisinfection(homemade, "liquid") and S.isDisinfection(wipes, "any") and S.isDisinfection(homemade, "any"),
+          "the other choices still work")
+    C.ops.disinfection = saved
+end
+
 -- ------------------------------------------------------------ no teeth left
 do
     local p = newPlayer()

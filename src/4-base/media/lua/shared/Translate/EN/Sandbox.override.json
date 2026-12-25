@@ -1,0 +1,5 @@
+{
+  "Sandbox_BYDT_OpDisinfection_tooltip": "What dental operations need to disinfect with. None: nothing is needed and the off hand stays empty. Dressing: a disinfected rag or bandage (handed back dirty), alcohol-soaked cotton balls or alcohol wipes. Liquid: mouthwash, or a container whose main liquid is disinfectant, alcohol or a spirit (a small dose is poured). Mouthwash only: store-bought, homemade, makeshift or improvised mouthwash. Any: a dressing or a liquid.",
+  "Sandbox_BYDT_OpDisinfection_Values_option3": "Liquid (alcohol, disinfectant, mouthwash)",
+  "Sandbox_BYDT_OpDisinfection_Values_option4": "Mouthwash only"
+}

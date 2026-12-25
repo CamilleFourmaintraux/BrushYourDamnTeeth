@@ -106,5 +106,6 @@
   "Sandbox_BYDT_ToothpasteSubstituteUnhappiness": "Substitut de dentifrice : tristesse",
   "Sandbox_BYDT_ToothpasteSubstituteUnhappiness_tooltip": "Se brosser directement avec du bicarbonate, du sel, du charbon ou de la menthe a un goût horrible : tristesse ajoutée à chaque fois. Le dentifrice improvisé en ajoute un peu, un vrai dentifrice (de fortune, artisanal ou du commerce) aucune. 0 désactive.",
   "Sandbox_BYDT_BakingSodaProcMultiplier": "Multiplicateur de butin : bicarbonate de soude",
-  "Sandbox_BYDT_BakingSodaProcMultiplier_tooltip": "Multiplie les chances d'apparition du bicarbonate de soude vanilla partout où il apparaît : il sert au dentifrice et au bain de bouche. 1.0 = vanilla, 0 = le bicarbonate n'apparaît plus comme butin."
+  "Sandbox_BYDT_BakingSodaProcMultiplier_tooltip": "Multiplie les chances d'apparition du bicarbonate de soude vanilla partout où il apparaît : il sert au dentifrice et au bain de bouche. 1.0 = vanilla, 0 = le bicarbonate n'apparaît plus comme butin.",
+  "Sandbox_BYDT_OpDisinfection_Values_option5": "Au choix"
 }

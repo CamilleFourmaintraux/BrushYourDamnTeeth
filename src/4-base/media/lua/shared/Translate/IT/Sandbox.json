@@ -106,5 +106,6 @@
   "Sandbox_BYDT_ToothpasteSubstituteUnhappiness": "Infelicità del sostituto del dentifricio",
   "Sandbox_BYDT_ToothpasteSubstituteUnhappiness_tooltip": "Lavarsi i denti direttamente con bicarbonato, sale, carbone o menta ha un sapore orribile: infelicità aggiunta ogni volta. Il dentifricio improvvisato ne aggiunge un po', un vero dentifricio (di fortuna, fatto in casa o comprato) nessuna. 0 la disattiva.",
   "Sandbox_BYDT_BakingSodaProcMultiplier": "Moltiplicatore bottino nel mondo: bicarbonato",
-  "Sandbox_BYDT_BakingSodaProcMultiplier_tooltip": "Moltiplica le probabilità già presenti nelle tabelle del bottino del gioco base per il bicarbonato ovunque compaia: serve per dentifricio e collutorio. 1.0 = valore predefinito del gioco base, 0 = il bicarbonato non compare più come bottino nel mondo."
+  "Sandbox_BYDT_BakingSodaProcMultiplier_tooltip": "Moltiplica le probabilità già presenti nelle tabelle del bottino del gioco base per il bicarbonato ovunque compaia: serve per dentifricio e collutorio. 1.0 = valore predefinito del gioco base, 0 = il bicarbonato non compare più come bottino nel mondo.",
+  "Sandbox_BYDT_OpDisinfection_Values_option5": "Qualsiasi"
 }

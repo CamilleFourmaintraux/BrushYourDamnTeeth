@@ -106,5 +106,6 @@
   "Sandbox_BYDT_ToothpasteSubstituteUnhappiness": "Infelicidade do substituto de pasta de dentes",
   "Sandbox_BYDT_ToothpasteSubstituteUnhappiness_tooltip": "Escovar diretamente com bicarbonato, sal, carvão ou hortelã sabe horrivelmente: infelicidade acrescentada de cada vez. A pasta de dentes rudimentar acrescenta um pouco, uma pasta a sério (improvisada, caseira ou comprada) nenhuma. 0 desativa.",
   "Sandbox_BYDT_BakingSodaProcMultiplier": "Multiplicador de saque: bicarbonato de sódio",
-  "Sandbox_BYDT_BakingSodaProcMultiplier_tooltip": "Multiplica as probabilidades já existentes do bicarbonato de sódio vanilla nas tabelas de saque, em todos os sítios onde aparece: serve para pasta de dentes e enxaguante bucal. 1.0 = vanilla, 0 = o bicarbonato deixa de aparecer como saque."
+  "Sandbox_BYDT_BakingSodaProcMultiplier_tooltip": "Multiplica as probabilidades já existentes do bicarbonato de sódio vanilla nas tabelas de saque, em todos os sítios onde aparece: serve para pasta de dentes e enxaguante bucal. 1.0 = vanilla, 0 = o bicarbonato deixa de aparecer como saque.",
+  "Sandbox_BYDT_OpDisinfection_Values_option5": "Qualquer"
 }

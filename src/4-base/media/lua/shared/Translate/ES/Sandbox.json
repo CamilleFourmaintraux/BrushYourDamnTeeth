@@ -106,5 +106,6 @@
   "Sandbox_BYDT_ToothpasteSubstituteUnhappiness": "Infelicidad del sustituto de pasta de dientes",
   "Sandbox_BYDT_ToothpasteSubstituteUnhappiness_tooltip": "Cepillarse directamente con bicarbonato, sal, carbón o menta sabe horrible: infelicidad añadida cada vez. La pasta de dientes rudimentaria añade un poco, una pasta de verdad (improvisada, casera o comprada) nada. 0 lo desactiva.",
   "Sandbox_BYDT_BakingSodaProcMultiplier": "Multiplicador de botín de bicarbonato en el mundo",
-  "Sandbox_BYDT_BakingSodaProcMultiplier_tooltip": "Multiplica las probabilidades de botín existentes del bicarbonato del juego base en todos los lugares donde aparece: se usa en pasta de dientes y enjuague bucal. 1.0 = valor por defecto del juego base, 0 = el bicarbonato deja de aparecer como botín en el mundo."
+  "Sandbox_BYDT_BakingSodaProcMultiplier_tooltip": "Multiplica las probabilidades de botín existentes del bicarbonato del juego base en todos los lugares donde aparece: se usa en pasta de dientes y enjuague bucal. 1.0 = valor por defecto del juego base, 0 = el bicarbonato deja de aparecer como botín en el mundo.",
+  "Sandbox_BYDT_OpDisinfection_Values_option5": "Cualquiera"
 }

@@ -19,5 +19,6 @@
   "Tooltip_BYDT_MouthwashHelpsLittle": "Infezione della bocca: questo risciacquo aiuta un po' a guarirla.",
   "Tooltip_BYDT_PickAfterMeal": "Hai qualcosa di gommoso incastrato tra i denti: è il momento.",
   "Tooltip_BYDT_PickNoMeal": "Non c'è molto da togliere. Funziona meglio entro %1 h da un pasto che hai dovuto masticare.",
-  "Tooltip_BYDT_CausesUnhappiness": "Causa infelicità."
+  "Tooltip_BYDT_CausesUnhappiness": "Causa infelicità.",
+  "Tooltip_BYDT_Op_NeedMouthwash": "Ti serve del collutorio."
 }

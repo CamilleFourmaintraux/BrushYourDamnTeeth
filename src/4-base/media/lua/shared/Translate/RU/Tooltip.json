@@ -19,5 +19,6 @@
   "Tooltip_BYDT_MouthwashHelpsLittle": "Инфекция рта: это полоскание немного помогает её вылечить.",
   "Tooltip_BYDT_PickAfterMeal": "Между зубами застряло что-то жёсткое: самое время.",
   "Tooltip_BYDT_PickNoMeal": "Вынимать почти нечего. Лучше всего действует в течение %1 ч после еды, которую пришлось жевать.",
-  "Tooltip_BYDT_CausesUnhappiness": "Вызывает уныние."
+  "Tooltip_BYDT_CausesUnhappiness": "Вызывает уныние.",
+  "Tooltip_BYDT_Op_NeedMouthwash": "Нужен ополаскиватель для рта."
 }

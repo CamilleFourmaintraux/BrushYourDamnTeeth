@@ -9,7 +9,9 @@ sandbox option or translation key is an error. Only sandbox-options.txt and the
 Translate/*.json files are merged; a Translate/<File>.override.json replaces texts
 a lower layer wrote (in the same language) that no longer fit the edition.
 In sandbox-options.txt, a line "@after BYDT.Name" before an option places it right
-after that option of a lower layer (the sandbox menu keeps the file's order).
+after that option of a lower layer (the sandbox menu keeps the file's order), and a
+line "@replace" before an option replaces the lower layer's option of that name, in
+place (its texts then come from Sandbox.override.json).
 """
 import argparse
 import json
@@ -39,7 +41,7 @@ def merge_layers(mod_id, layers, media):
             rel = file.relative_to(src)
             if rel.as_posix() == "sandbox-options.txt":
                 text = re.sub(r"^\s*VERSION\s*=\s*1\s*,", "", file.read_text("utf-8"))
-                blocks = re.findall(r"((?:^[ \t]*@after[ \t]+\S+[ \t]*\n)?^[ \t]*option\s+\S+\s*\{.*?^\}[ \t]*$)",
+                blocks = re.findall(r"((?:^[ \t]*@(?:after[ \t]+\S+|replace)[ \t]*\n)?^[ \t]*option\s+\S+\s*\{.*?^\}[ \t]*$)",
                                     text, re.M | re.S)
                 rest = text
                 for block in blocks:
@@ -50,7 +52,17 @@ def merge_layers(mod_id, layers, media):
                     after = re.match(r"^[ \t]*@after[ \t]+(\S+)[ \t]*\n", block)
                     if after:
                         block = block[after.end():]
+                    replace = re.match(r"^[ \t]*@replace[ \t]*\n", block)
+                    if replace:
+                        block = block[replace.end():]
                     name = re.search(r"option\s+(\S+)", block).group(1)
+                    if replace:
+                        names = [re.search(r"option\s+(\S+)", b).group(1) for b in options]
+                        if name not in names:
+                            raise BuildError(f"{mod_id}: {layer} replaces {name}, which no lower layer has")
+                        options[names.index(name)] = block.strip()
+                        option_owner[name] = layer
+                        continue
                     if name in option_owner:
                         raise BuildError(f"{mod_id}: option {name} in both {option_owner[name]} and {layer}")
                     option_owner[name] = layer

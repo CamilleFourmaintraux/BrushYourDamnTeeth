@@ -21,6 +21,13 @@ S.ADVICE.cavityFill = "UI_BYDT_Advice_cavityFill"
 -- Mouthwash disinfects an operation like a bottle of alcohol.
 for itemType in pairs(C.mouthwash.items) do S.LIQUID_ITEMS[itemType] = true end
 
+-- "Mouthwash only" disinfection: any of the mouthwashes, nothing else.
+local baseIsDisinfection = S.isDisinfection
+function S.isDisinfection(item, mode)
+    if mode == "mouthwash" then return item ~= nil and C.mouthwash.items[item:getType()] ~= nil end
+    return baseIsDisinfection(item, mode)
+end
+
 local function removeItem(item)
     local container = item:getContainer()
     if not container then return end

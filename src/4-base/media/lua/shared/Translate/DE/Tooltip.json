@@ -19,5 +19,6 @@
   "Tooltip_BYDT_MouthwashHelpsLittle": "Mundinfektion: diese Spülung hilft ein wenig beim Heilen.",
   "Tooltip_BYDT_PickAfterMeal": "Etwas Zähes steckt zwischen deinen Zähnen: jetzt ist der richtige Moment.",
   "Tooltip_BYDT_PickNoMeal": "Nicht viel herauszuholen. Wirkt am besten innerhalb von %1 Std. nach einer Mahlzeit, die du kauen musstest.",
-  "Tooltip_BYDT_CausesUnhappiness": "Macht unglücklich."
+  "Tooltip_BYDT_CausesUnhappiness": "Macht unglücklich.",
+  "Tooltip_BYDT_Op_NeedMouthwash": "Du brauchst etwas Mundspülung."
 }
