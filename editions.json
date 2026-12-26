@@ -102,6 +102,19 @@
         "BYDT_NoNewItems",
         "BYDT_Light"
       ]
+    },
+    "BYDT_Traits": {
+      "name": "Brush Your Damn Teeth - Traits",
+      "description": "Dental traits and a Dentist profession for Brush Your Damn Teeth. Needs Only Vanilla Items, Light, Brush Your Damn Teeth or Experimental.",
+      "version": "1.0.0",
+      "layers": [
+        "traits"
+      ],
+      "require": [],
+      "incompatible": [
+        "BYDT_AnimationsOnly",
+        "BYDTLight_AnimationsOnly"
+      ]
     }
   },
   "pages": {
@@ -117,6 +130,9 @@
     "BrushYourDamnTeeth": [
       "BrushYourDamnTeeth",
       "BrushYourDamnTeethExperimental"
+    ],
+    "BrushYourDamnTeeth_Traits": [
+      "BYDT_Traits"
     ]
   }
 }

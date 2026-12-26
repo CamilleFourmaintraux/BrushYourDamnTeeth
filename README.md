@@ -11,6 +11,7 @@ Editions, smallest first: Only Animations, Only Vanilla Items, Light, Brush Your
 | `3-light` | makeshift and homemade toothbrushes and toothpastes (crafted), Collect Fur on animals (mod `BYDT_Light`, page Light) | done |
 | `4-base` | everything of 1.x: charcoal toothpaste, crafted floss, toothpicks, mouthwash (hygiene and infection), filling a cavity, coconut oil; reads 1.x saves (mod `BrushYourDamnTeeth`, the main page 3794105078) | done |
 | `5-experimental` | eating gets slower the more teeth are missing (mod `BrushYourDamnTeethExperimental`, same page) | done |
+| `traits` | addon, its own page: dental traits (Good/Bad Brusher, Few Teeth Left, Strong Teeth, Weak Enamel, Sweet Tooth, Teeth Grinder, Meticulous Flosser, Dentophobia), the Dentist profession, Smoker and Brawler effects; works with any edition but Only Animations by wrapping the public `R`/`S`/`Ops` functions (mod `BYDT_Traits`) | written, to test in game |
 
 ## Build and test
 
@@ -21,6 +22,7 @@ luajit tests/hygiene.lua     # rules, server and client warnings of the Only Van
 luajit tests/light.lua       # item values, sandbox loading, fur and item priority of the Light mod
 luajit tests/base.lua        # 1.x saves, toothpicks, floss, mouthwash, charcoal paste and filling of the main mod
 luajit tests/experimental.lua # chewing slowdown and soft food only of the Experimental mod
+luajit tests/traits.lua      # the traits addon, on Only Vanilla Items
 python3 build.py --deploy    # also copy to ~/Zomboid/Workshop to test in game
 ```
 

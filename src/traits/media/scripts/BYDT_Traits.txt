@@ -1,0 +1,118 @@
+module Base
+{
+    character_trait_definition BYDT:goodbrusher
+    {
+        IsProfessionTrait = false,
+        DisabledInMultiplayer = false,
+        CharacterTrait = BYDT:goodbrusher,
+        Cost = 3,
+        UIName = UI_trait_BYDT_goodbrusher,
+        UIDescription = UI_trait_BYDT_goodbrusherDesc,
+        MutuallyExclusiveTraits = BYDT:badbrusher,
+    }
+
+    character_trait_definition BYDT:badbrusher
+    {
+        IsProfessionTrait = false,
+        DisabledInMultiplayer = false,
+        CharacterTrait = BYDT:badbrusher,
+        Cost = -3,
+        UIName = UI_trait_BYDT_badbrusher,
+        UIDescription = UI_trait_BYDT_badbrusherDesc,
+        MutuallyExclusiveTraits = BYDT:goodbrusher,
+    }
+
+    character_trait_definition BYDT:toothless
+    {
+        IsProfessionTrait = false,
+        DisabledInMultiplayer = false,
+        CharacterTrait = BYDT:toothless,
+        Cost = -8,
+        UIName = UI_trait_BYDT_toothless,
+        UIDescription = UI_trait_BYDT_toothlessDesc,
+    }
+
+    character_trait_definition BYDT:strongteeth
+    {
+        IsProfessionTrait = false,
+        DisabledInMultiplayer = false,
+        CharacterTrait = BYDT:strongteeth,
+        Cost = 3,
+        UIName = UI_trait_BYDT_strongteeth,
+        UIDescription = UI_trait_BYDT_strongteethDesc,
+        MutuallyExclusiveTraits = BYDT:weakenamel,
+    }
+
+    character_trait_definition BYDT:weakenamel
+    {
+        IsProfessionTrait = false,
+        DisabledInMultiplayer = false,
+        CharacterTrait = BYDT:weakenamel,
+        Cost = -3,
+        UIName = UI_trait_BYDT_weakenamel,
+        UIDescription = UI_trait_BYDT_weakenamelDesc,
+        MutuallyExclusiveTraits = BYDT:strongteeth,
+    }
+
+    character_trait_definition BYDT:sweettooth
+    {
+        IsProfessionTrait = false,
+        DisabledInMultiplayer = false,
+        CharacterTrait = BYDT:sweettooth,
+        Cost = -2,
+        UIName = UI_trait_BYDT_sweettooth,
+        UIDescription = UI_trait_BYDT_sweettoothDesc,
+    }
+
+    character_trait_definition BYDT:teethgrinder
+    {
+        IsProfessionTrait = false,
+        DisabledInMultiplayer = false,
+        CharacterTrait = BYDT:teethgrinder,
+        Cost = -1,
+        UIName = UI_trait_BYDT_teethgrinder,
+        UIDescription = UI_trait_BYDT_teethgrinderDesc,
+    }
+
+    character_trait_definition BYDT:meticulousflosser
+    {
+        IsProfessionTrait = false,
+        DisabledInMultiplayer = false,
+        CharacterTrait = BYDT:meticulousflosser,
+        Cost = 1,
+        UIName = UI_trait_BYDT_meticulousflosser,
+        UIDescription = UI_trait_BYDT_meticulousflosserDesc,
+    }
+
+    character_trait_definition BYDT:dentophobia
+    {
+        IsProfessionTrait = false,
+        DisabledInMultiplayer = false,
+        CharacterTrait = BYDT:dentophobia,
+        Cost = -2,
+        UIName = UI_trait_BYDT_dentophobia,
+        UIDescription = UI_trait_BYDT_dentophobiaDesc,
+        MutuallyExclusiveTraits = BYDT:dentist,
+    }
+
+    character_trait_definition BYDT:dentist
+    {
+        IsProfessionTrait = true,
+        DisabledInMultiplayer = false,
+        CharacterTrait = BYDT:dentist,
+        Cost = 0,
+        UIName = UI_trait_BYDT_dentist,
+        UIDescription = UI_trait_BYDT_dentistDesc,
+    }
+
+    character_profession_definition BYDT:dentist
+    {
+        CharacterProfession = BYDT:dentist,
+        Cost = 0,
+        UIName = UI_prof_BYDT_Dentist,
+        UIDescription = UI_profdesc_BYDT_Dentist,
+        IconPathName = profession_doctor2,
+        GrantedTraits = BYDT:dentist,
+        XPBoosts = Doctor=4,
+    }
+}

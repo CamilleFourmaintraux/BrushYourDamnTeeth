@@ -1,0 +1,9 @@
+[ ALERT_CONFIG ]
+link1 = Workshop = https://steamcommunity.com/profiles/76561198166686168/myworkshopfiles/?appid=108600,
+[ ------ ]
+
+[ 12/26/26 v1.0.0 ]
+Added
+- First release: Good Brusher, Bad Brusher, Few Teeth Left, Strong Teeth, Weak Enamel, Sweet Tooth, Teeth Grinder, Meticulous Flosser and Dentophobia traits, and the Dentist profession.
+- Smoker starts one dental hygiene level lower; Brawler (and Tavern Brawler from More Traits) starts with one tooth missing.
+[ ------ ]
