@@ -288,14 +288,14 @@ option BYDTTraits.DentophobiaCanOperateOthers
     translation = BYDTTraits_DentophobiaCanOperateOthers,
 }
 
-option BYDTTraits.DentistPoints
+option BYDTTraits.DentistCost
 {
     type = integer,
-    min = -20,
+    min = 0,
     max = 20,
-    default = 0,
+    default = 8,
     page = BYDTTraits,
-    translation = BYDTTraits_DentistPoints,
+    translation = BYDTTraits_DentistCost,
 }
 
 option BYDTTraits.DentistFirstAid
