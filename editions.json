@@ -104,8 +104,8 @@
       ]
     },
     "BYDT_Traits": {
-      "name": "Brush Your Damn Teeth - Traits Addon [EXPERIMENTAL]",
-      "description": "Experimental addon: dental traits and a Dentist profession for Brush Your Damn Teeth. Needs Only Vanilla Items, Light, Brush Your Damn Teeth or Experimental.",
+      "name": "Brush Your Damn Teeth - Traits Addon [ALPHA]",
+      "description": "Alpha addon: dental traits and a Dentist profession for Brush Your Damn Teeth. Needs Only Vanilla Items, Light, Brush Your Damn Teeth or Experimental.",
       "version": "1.0.0",
       "layers": [
         "traits"

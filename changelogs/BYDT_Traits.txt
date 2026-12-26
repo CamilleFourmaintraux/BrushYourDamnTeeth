@@ -8,5 +8,5 @@ Added
 - Smoker starts one dental hygiene level lower; Brawler (and Tavern Brawler from More Traits) starts with one tooth missing.
 - Sandbox page "Brush Your Damn Teeth - Traits": every cost and effect can be changed.
 - Translated into French, German, Spanish, Italian, Portuguese, Brazilian Portuguese and Russian.
-- Experimental: costs and effects may change with feedback.
+- Alpha: costs and effects may change with feedback.
 [ ------ ]

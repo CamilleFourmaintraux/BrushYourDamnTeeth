@@ -11,7 +11,7 @@ Editions, smallest first: Only Animations, Only Vanilla Items, Light, Brush Your
 | `3-light` | makeshift and homemade toothbrushes and toothpastes (crafted), Collect Fur on animals (mod `BYDT_Light`, page Light) | done |
 | `4-base` | everything of 1.x: charcoal toothpaste, crafted floss, toothpicks, mouthwash (hygiene and infection), filling a cavity, coconut oil; reads 1.x saves (mod `BrushYourDamnTeeth`, the main page 3794105078) | done |
 | `5-experimental` | eating gets slower the more teeth are missing (mod `BrushYourDamnTeethExperimental`, same page) | done |
-| `traits` | addon, its own page: dental traits (Good/Bad Brusher, Few Teeth Left, Strong Teeth, Weak Enamel, Sweet Tooth, Teeth Grinder, Meticulous and Negligent Flosser, Dentophobia), the Dentist profession (no trait of its own, like vanilla), Smoker and Brawler effects, all set on its sandbox page (costs through a Lua `getCost` patch); works with any edition but Only Animations by wrapping the public `R`/`S`/`Ops` functions (mod `BYDT_Traits`) | experimental, ready to publish |
+| `traits` | addon, its own page: dental traits (Good/Bad Brusher, Few Teeth Left, Strong Teeth, Weak Enamel, Sweet Tooth, Teeth Grinder, Meticulous and Negligent Flosser, Dentophobia), the Dentist profession (no trait of its own, like vanilla), Smoker and Brawler effects, all set on its sandbox page (costs through a Lua `getCost` patch); works with any edition but Only Animations by wrapping the public `R`/`S`/`Ops` functions (mod `BYDT_Traits`) | alpha, ready to publish |
 
 ## Build and test
 

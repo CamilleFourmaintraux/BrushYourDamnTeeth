@@ -1,9 +1,9 @@
 version=1
-title=Brush Your Damn Teeth - Traits Addon [EXPERIMENTAL]
-description=[h1]Brush Your Damn Teeth - Traits Addon [EXPERIMENTAL][/h1]
+title=Brush Your Damn Teeth - Traits Addon [ALPHA]
+description=[h1]Brush Your Damn Teeth - Traits Addon [ALPHA][/h1]
 description=[b]Dental traits and a Dentist profession.[/b] An addon: it needs one of Only Vanilla Items, Light, Brush Your Damn Teeth or Experimental (not Only Animations).
 description=
-description=[b]EXPERIMENTAL:[/b] this addon is brand new. Costs and effects may still change with feedback; please report bugs and balance issues in the comments.
+description=[b]ALPHA:[/b] this addon is brand new. Costs and effects may still change with feedback; please report bugs and balance issues in the comments.
 description=
 description=[h2]Traits[/h2]
 description=[list]
