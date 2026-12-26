@@ -227,6 +227,7 @@ local function flossGain(...)
     return d.dentalHygiene - 0.5
 end
 check(near(flossGain("BYDT:meticulousflosser"), flossGain() * 1.5), "meticulous flosser gains 50 % more")
+check(near(flossGain("BYDT:negligentflosser"), flossGain() * 0.5), "negligent flosser gains half")
 
 -- Cavities and infections.
 local function cavityStarts(r, ...)
@@ -280,6 +281,29 @@ do
     q.asleep, q.stress = true, 0.8
     T.grindTick(q)
     check(e.dentalHygiene == 0.5, "no grinding without the trait")
+end
+
+-- Sandbox page: costs and effects.
+check(T.cost("goodbrusher") == 3 and T.cost("badbrusher") == -3 and T.cost("toothless") == -8, "default costs, game's signs")
+check(T.keyOf("BYDT:dentophobia") == "dentophobia" and T.keyOf("base:smoker") == nil, "our traits are recognised")
+SandboxVars.BYDTTraits = { GoodBrusherPoints = 5, BadBrusherPoints = 4, GoodBrusherStart = 2, SmokerLevelsLower = 2,
+                           BrawlerTeethMissing = 3, FewTeethLeftMin = 4, FewTeethLeftMax = 6, DentistSelfBonus = 20,
+                           DentophobiaCanOperateOthers = true, NegligentFlosserGain = 0.25, TeethGrinderStress = 90 }
+T.load()
+check(T.cost("goodbrusher") == 5 and T.cost("badbrusher") == -4, "costs from the sandbox")
+check(T.DENTIST_SELF == 0.20 and T.FLOSS.negligentflosser == 0.25 and T.GRIND_STRESS == 0.9, "effects from the sandbox")
+check(not T.blocksOperatingOthers({ dentophobia = true }), "a dentophobe may operate on others if allowed")
+do
+    local _, d = fresh("BYDT:goodbrusher", "base:smoker")
+    check(near(d.dentalHygiene, C.hygieneTiers.healthy - 0.4), "sandbox start level and smoker levels")
+    local _, b = fresh("base:brawler")
+    check(b.teethPulled == 3, "sandbox brawler teeth")
+    for _, r in ipairs({ 0, 0.9999 }) do
+        randValue = r
+        local _, o = fresh("BYDT:toothless")
+        local left = C.totalTeeth - o.teethPulled
+        check(left >= 4 and left <= 6, "sandbox few teeth left range: " .. left)
+    end
 end
 
 if failures == 0 then print("traits: all checks passed") else print("traits: " .. failures .. " failure(s)"); os.exit(1) end

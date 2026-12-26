@@ -15,6 +15,6 @@ end
 
 local baseBlockReasonOther = Ops.blockReasonOther
 function Ops.blockReasonOther(player, op)
-    if T.flags(player).dentophobia then return "Tooltip_BYDT_Traits_PhobiaNoOther" end
+    if T.blocksOperatingOthers(T.flags(player)) then return "Tooltip_BYDT_Traits_PhobiaNoOther" end
     return baseBlockReasonOther(player, op)
 end

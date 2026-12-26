@@ -99,14 +99,14 @@ local current
 
 local baseOpAsk = S.opAsk
 function S.opAsk(surgeon, args)
-    if T.flags(surgeon).dentophobia then return S.note(surgeon, "UI_BYDT_Traits_PhobiaNoOther") end
+    if T.blocksOperatingOthers(T.flags(surgeon)) then return S.note(surgeon, "UI_BYDT_Traits_PhobiaNoOther") end
     return baseOpAsk(surgeon, args)
 end
 
 local baseOp = S.op
 function S.op(player, args)
     local onOther = args.targetId ~= nil or args.targetNum ~= nil
-    if onOther and T.flags(player).dentophobia then return S.note(player, "UI_BYDT_Traits_PhobiaNoOther") end
+    if onOther and T.blocksOperatingOthers(T.flags(player)) then return S.note(player, "UI_BYDT_Traits_PhobiaNoOther") end
     current = { flags = T.flags(player), onOther = onOther }
     local ok, err = pcall(baseOp, player, args)
     current = nil

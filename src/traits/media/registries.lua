@@ -8,6 +8,7 @@ BYDTTraitsRegistry = {
     sweettooth = CharacterTrait.register("BYDT:sweettooth"),
     teethgrinder = CharacterTrait.register("BYDT:teethgrinder"),
     meticulousflosser = CharacterTrait.register("BYDT:meticulousflosser"),
+    negligentflosser = CharacterTrait.register("BYDT:negligentflosser"),
     dentophobia = CharacterTrait.register("BYDT:dentophobia"),
     dentist = CharacterTrait.register("BYDT:dentist"),
 }

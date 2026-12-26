@@ -82,6 +82,18 @@ module Base
         Cost = 1,
         UIName = UI_trait_BYDT_meticulousflosser,
         UIDescription = UI_trait_BYDT_meticulousflosserDesc,
+        MutuallyExclusiveTraits = BYDT:negligentflosser,
+    }
+
+    character_trait_definition BYDT:negligentflosser
+    {
+        IsProfessionTrait = false,
+        DisabledInMultiplayer = false,
+        CharacterTrait = BYDT:negligentflosser,
+        Cost = -1,
+        UIName = UI_trait_BYDT_negligentflosser,
+        UIDescription = UI_trait_BYDT_negligentflosserDesc,
+        MutuallyExclusiveTraits = BYDT:meticulousflosser,
     }
 
     character_trait_definition BYDT:dentophobia
@@ -111,7 +123,7 @@ module Base
         Cost = 0,
         UIName = UI_prof_BYDT_Dentist,
         UIDescription = UI_profdesc_BYDT_Dentist,
-        IconPathName = profession_doctor2,
+        IconPathName = BYDT_Dentist,
         GrantedTraits = BYDT:dentist,
         XPBoosts = Doctor=4,
     }

@@ -22,5 +22,7 @@
   "UI_prof_BYDT_Dentist": "Dentist",
   "UI_profdesc_BYDT_Dentist": "Knows teeth inside out.<br>Dental operations are more likely to succeed, even more so on someone else.",
   "UI_BYDT_Traits_PhobiaNoOther": "No way. I can't bring myself to work on someone else's teeth.",
-  "UI_BYDT_Traits_GrinderJaw": "My jaw aches... I must have been grinding my teeth again."
+  "UI_BYDT_Traits_GrinderJaw": "My jaw aches... I must have been grinding my teeth again.",
+  "UI_trait_BYDT_negligentflosser": "Negligent Flosser",
+  "UI_trait_BYDT_negligentflosserDesc": "Flossing? Only when something gets stuck.<br>Flossing improves dental hygiene less."
 }
