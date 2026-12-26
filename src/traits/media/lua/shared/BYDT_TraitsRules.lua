@@ -119,6 +119,13 @@ function T.keyOf(trait)
     return nil
 end
 
+function T.isDentist(player)
+    local registered = BYDTTraitsRegistry and BYDTTraitsRegistry.dentistProfession
+    if registered == nil then return false end
+    local ok, profession = pcall(function() return player:getDescriptor():getCharacterProfession() end)
+    return ok and profession ~= nil and (profession == registered or tostring(profession) == tostring(registered))
+end
+
 -- The character's traits that matter here: [key] = true.
 function T.flags(player)
     local flags = {}
@@ -126,6 +133,8 @@ function T.flags(player)
     for key, trait in pairs(T.traits()) do
         if trait and player:hasTrait(trait) then flags[key] = true end
     end
+    -- The Dentist is a profession, with no trait of its own (like the game's professions).
+    if T.isDentist(player) then flags.dentist = true end
     return flags
 end
 

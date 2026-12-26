@@ -17,8 +17,6 @@
   "UI_trait_BYDT_meticulousflosserDesc": "Flosses between every single tooth.<br>Flossing improves dental hygiene more.",
   "UI_trait_BYDT_dentophobia": "Dentophobia",
   "UI_trait_BYDT_dentophobiaDesc": "Terrified of anything dental.<br>Dental operations are more stressful and less likely to succeed on yourself. Can't operate on someone else.",
-  "UI_trait_BYDT_dentist": "Dentist",
-  "UI_trait_BYDT_dentistDesc": "Dental operations are more likely to succeed, even more so on someone else.",
   "UI_prof_BYDT_Dentist": "Dentist",
   "UI_profdesc_BYDT_Dentist": "Knows teeth inside out.<br>Dental operations are more likely to succeed, even more so on someone else.",
   "UI_BYDT_Traits_PhobiaNoOther": "No way. I can't bring myself to work on someone else's teeth.",

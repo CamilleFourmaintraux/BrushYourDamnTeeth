@@ -10,6 +10,5 @@ BYDTTraitsRegistry = {
     meticulousflosser = CharacterTrait.register("BYDT:meticulousflosser"),
     negligentflosser = CharacterTrait.register("BYDT:negligentflosser"),
     dentophobia = CharacterTrait.register("BYDT:dentophobia"),
-    dentist = CharacterTrait.register("BYDT:dentist"),
 }
 BYDTTraitsRegistry.dentistProfession = CharacterProfession.register("BYDT:dentist")

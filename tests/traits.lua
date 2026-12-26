@@ -254,6 +254,17 @@ check(T.opBonus({ dentist = true }, false) == T.DENTIST_SELF and T.opBonus({ den
       "dentist bonus, bigger on someone else")
 check(T.opBonus({ dentophobia = true }, false) < 0, "dentophobe: worse on yourself")
 do
+    local function withProfession(name)
+        local p = withTraits({})
+        function p:getDescriptor() return { getCharacterProfession = function() return name end } end
+        return p
+    end
+    check(T.flags(withProfession("BYDT:dentist")).dentist == true, "the Dentist profession gives its bonus, without a trait")
+    check(not T.flags(withProfession("base:doctor")).dentist, "another profession is not a dentist")
+    check(not T.flags(withTraits({})).dentist, "no descriptor: not a dentist")
+    check(BYDTTraitsRegistry.dentist == nil, "no Dentist trait")
+end
+do
     local seen
     local baseResult = R.opResult
     local spy = function(op, firstAid, random, bonus) seen = bonus; return 0.6 end

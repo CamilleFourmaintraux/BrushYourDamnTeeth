@@ -104,17 +104,6 @@ module Base
         Cost = -2,
         UIName = UI_trait_BYDT_dentophobia,
         UIDescription = UI_trait_BYDT_dentophobiaDesc,
-        MutuallyExclusiveTraits = BYDT:dentist,
-    }
-
-    character_trait_definition BYDT:dentist
-    {
-        IsProfessionTrait = true,
-        DisabledInMultiplayer = false,
-        CharacterTrait = BYDT:dentist,
-        Cost = 0,
-        UIName = UI_trait_BYDT_dentist,
-        UIDescription = UI_trait_BYDT_dentistDesc,
     }
 
     character_profession_definition BYDT:dentist
@@ -124,7 +113,6 @@ module Base
         UIName = UI_prof_BYDT_Dentist,
         UIDescription = UI_profdesc_BYDT_Dentist,
         IconPathName = BYDT_Dentist,
-        GrantedTraits = BYDT:dentist,
         XPBoosts = Doctor=4,
     }
 }
