@@ -10,9 +10,9 @@ BYDT.Traits = T
 T.POSITIVE = { goodbrusher = true, strongteeth = true, meticulousflosser = true }
 T.POINTS = { goodbrusher = 3, badbrusher = 3, toothless = 8, strongteeth = 3, weakenamel = 3, sweettooth = 2,
              teethgrinder = 1, meticulousflosser = 1, negligentflosser = 1, dentophobia = 2 }
--- Points the Dentist profession gives (negative: it costs points), like the game's professions.
-T.DENTIST_COST = 8 -- points taken compared with Unemployed (vanilla Doctor: 8)
+T.DENTIST_COST = 7 -- points taken compared with Unemployed (vanilla Doctor: 8)
 T.DENTIST_FIRST_AID = 4
+T.DENTIST_SHORT_BLADE = 1
 
 -- Starting dental hygiene level of Good and Bad Brusher (C.hygieneTiers names).
 T.START = { goodbrusher = "pristine", badbrusher = "poor" }
@@ -56,6 +56,7 @@ function T.load()
     for key, option in pairs(SANDBOX_POINTS) do T.POINTS[key] = num(option, T.POINTS[key]) end
     T.DENTIST_COST = num("DentistCost", T.DENTIST_COST)
     T.DENTIST_FIRST_AID = num("DentistFirstAid", T.DENTIST_FIRST_AID)
+    T.DENTIST_SHORT_BLADE = num("DentistShortBlade", T.DENTIST_SHORT_BLADE)
     T.START.goodbrusher = T.TIER_ORDER[num("GoodBrusherStart", 1)] or T.START.goodbrusher
     T.START.badbrusher = T.TIER_ORDER[num("BadBrusherStart", 4)] or T.START.badbrusher
     T.DECLINE.goodbrusher = num("GoodBrusherDecline", T.DECLINE.goodbrusher)

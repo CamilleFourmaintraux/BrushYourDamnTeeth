@@ -293,7 +293,7 @@ option BYDTTraits.DentistCost
     type = integer,
     min = 0,
     max = 20,
-    default = 8,
+    default = 7,
     page = BYDTTraits,
     translation = BYDTTraits_DentistCost,
 }
@@ -306,6 +306,16 @@ option BYDTTraits.DentistFirstAid
     default = 4,
     page = BYDTTraits,
     translation = BYDTTraits_DentistFirstAid,
+}
+
+option BYDTTraits.DentistShortBlade
+{
+    type = integer,
+    min = 0,
+    max = 10,
+    default = 1,
+    page = BYDTTraits,
+    translation = BYDTTraits_DentistShortBlade,
 }
 
 option BYDTTraits.DentistSelfBonus

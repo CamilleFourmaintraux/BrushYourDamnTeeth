@@ -30,9 +30,19 @@ local function label(cost)
     return (cost > 0 and "-" or "+") .. tostring(math.abs(cost))
 end
 
--- First Aid of the Dentist: the profession's XP boost is replaced, not added to.
-local function applyDentistFirstAid(def)
-    pcall(function() def:addXPBoost(Perks.Doctor, math.floor(T.DENTIST_FIRST_AID + 0.5)) end)
+-- Skills of the Dentist (First Aid, Short Blade): an XP boost is replaced, not added to.
+local function setBoost(def, perk, level)
+    level = math.floor(level + 0.5)
+    if level > 0 then
+        pcall(function() def:addXPBoost(perk, level) end)
+    else -- 0: no line for this skill in the profession's description
+        pcall(function() def:getXpBoosts():remove(perk) end)
+    end
+end
+
+local function applyDentistSkills(def)
+    setBoost(def, Perks.Doctor, T.DENTIST_FIRST_AID)
+    setBoost(def, Perks.SmallBlade, T.DENTIST_SHORT_BLADE)
 end
 
 local function isDentist(def)
@@ -61,7 +71,7 @@ local ok = pcall(function()
         patchMethod(professions, "getCost", function(def)
             if not isDentist(def) then return nil end
             T.load()
-            applyDentistFirstAid(def)
+            applyDentistSkills(def)
             -- The game counts a profession's points from Unemployed (8): Doctor is 0, Veteran -8.
             return 8 - math.floor(T.DENTIST_COST + 0.5)
         end)

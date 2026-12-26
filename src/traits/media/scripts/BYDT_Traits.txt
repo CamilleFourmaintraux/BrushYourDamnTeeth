@@ -109,10 +109,10 @@ module Base
     character_profession_definition BYDT:dentist
     {
         CharacterProfession = BYDT:dentist,
-        Cost = 0,
+        Cost = 1,
         UIName = UI_prof_BYDT_Dentist,
         UIDescription = UI_profdesc_BYDT_Dentist,
         IconPathName = BYDT_Dentist,
-        XPBoosts = Doctor=4,
+        XPBoosts = Doctor=4;SmallBlade=1,
     }
 }
